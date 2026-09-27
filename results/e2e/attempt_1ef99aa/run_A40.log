@@ -1,0 +1,64 @@
+[16:23:58] start, commit 1ef99aaab6b5bb6f20c0bd451e79205f0f01336c; NVIDIA A40, 570.211.01
+[16:24:01] qwen3-0.6b
+  import pkg_resources
+`torch_dtype` is deprecated! Use `dtype` instead!
+Total model size: 1.2229 GB
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Allocated 15728640 bf16 on device cuda:0
+official {"prefill_ms": 29.837775975465775, "ms_per_token": 26.73130690699487, "gpu_peak_GB": 1.071623168}
+Total model size: 1.2229 GB
+new {"prefill_ms": 29.36716005206108, "ms_per_token": 27.305809971619777, "weights": {"modules": 28, "identical": 28, "mutant_identical": 0}, "gpu_peak_GB": 1.072677888}
+{
+ "gpu": "NVIDIA A40",
+ "date": "2026-09-27",
+ "versions": {
+  "torch": "2.9.1+cu128",
+  "transformers": "4.57.6",
+  "dfloat11": "0.5.0 (pinned)",
+  "python": "3.12.3"
+ },
+ "prompt_tokens": 512,
+ "new_tokens": 128,
+ "bits": 11,
+ "same_tokens": true,
+ "weights": {
+  "modules": 28,
+  "identical": 28,
+  "mutant_identical": 0
+ },
+ "official_ms_per_token": 26.73130690699487,
+ "new_ms_per_token": 27.305809971619777,
+ "official_over_new": 0.9789604093333245
+}
+[16:24:29] qwen3-8b
+  import pkg_resources
+`torch_dtype` is deprecated! Use `dtype` instead!
+Total model size: 11.1565 GB
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Allocated 622329856 bf16 on device cuda:0
+official {"prefill_ms": 178.41676622629166, "ms_per_token": 106.8594673663143, "gpu_peak_GB": 12.545060864}
+Total model size: 11.1565 GB
+new {"prefill_ms": 154.45837005972862, "ms_per_token": 85.02236037977099, "weights": {"modules": 38, "identical": 38, "mutant_identical": 0}, "gpu_peak_GB": 15.529904128}
+{
+ "gpu": "NVIDIA A40",
+ "date": "2026-09-27",
+ "versions": {
+  "torch": "2.9.1+cu128",
+  "transformers": "4.57.6",
+  "dfloat11": "0.5.0 (pinned)",
+  "python": "3.12.3"
+ },
+ "prompt_tokens": 512,
+ "new_tokens": 128,
+ "bits": 11,
+ "same_tokens": true,
+ "weights": {
+  "modules": 38,
+  "identical": 38,
+  "mutant_identical": 0
+ },
+ "official_ms_per_token": 106.8594673663143,
+ "new_ms_per_token": 85.02236037977099,
+ "official_over_new": 1.2568395759539384
+}
+[16:25:56] ALL DONE

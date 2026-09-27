@@ -72,3 +72,23 @@ prompt, 128 new tokens. Written before any run of the integration on a GPU.
   (bench), plus about 30-40 ms for the rest of the step. Prediction: official / patched
   about 1.25x (range 1.1-1.45).
 - Qwen3-0.6B: the rest of the step (Python, launches) dominates; 1.05-1.2x.
+
+### Check of the end-to-end predictions (added 2026-09-27, after the run)
+
+The pod was an NVIDIA A40 (Secure Cloud; no RTX 3090 available). Files:
+`results/e2e/e2e_qwen3-8b_A40.json`, `..._0.6b_...` (commit 2abb3da); a first complete
+run (commit 1ef99aa, `results/e2e/attempt_1ef99aa/`) gave times within 2%. Session:
+`results/e2e/SESSION.md`.
+
+| prediction | result | |
+|---|---|---|
+| same tokens, patched and not, both models | same, both models (128 new tokens each) | right |
+| every module identical; none with the mutant | 38/38 and 28/28 identical; 0 with the mutant | right |
+| Qwen3-8B: official / patched about 1.25x (1.1-1.45) | 1.26x (107.05 against 85.01 ms/token) | right |
+| Qwen3-0.6B: 1.05-1.2x | 0.98x (26.20 against 26.84 ms/token) | wrong |
+
+The 0.6B miss, a hypothesis not yet tested: at this size the step waits on the CPU
+(launches, Python) rather than on the decoder, so a faster kernel saves nothing and the
+adapter's extra Python per launch (argument conversion, table lookup; about 23 µs per
+module if it accounts for the whole 0.64 ms over 28 modules) shows. A profile of one
+step would tell.

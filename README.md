@@ -5,13 +5,22 @@ compressor or [df11pack](https://github.com/ArnauFerma/df11pack) writes, read un
 The aim is a decoder that is faster than DFloat11's own kernel, gives the same weights
 bit for bit, and can later run on more GPUs than NVIDIA's.
 
-**Status (2026-09-27):** measured on one GPU. On an NVIDIA GeForce RTX 3090, the new
-decoder (version 2, 11-bit tables) decodes the whole of Qwen3-8B in 40.4 ms against
-63.5 ms for the official kernel (1.57x faster), and Qwen3-0.6B
-1.47x faster; every unit bit for bit against the source weights, as the
-official kernel's (`results/bench_qwen3-8b_GeForce_RTX_3090_v2.json`, `..._0.6b_...`).
-One GPU, one model family, kernel time only; the first version was slower (0.82x on an
-A40, `results/bench_qwen3-8b_A40.json`) until its shared memory was cut, see below.
+**Status (2026-09-27):** measured on two GPUs, one model family.
+
+- **Kernel alone**, NVIDIA GeForce RTX 3090: the new decoder (version 2, 11-bit tables)
+  decodes the whole of Qwen3-8B in 40.4 ms against 63.5 ms for the official kernel (1.57x
+  faster), and Qwen3-0.6B 1.47x faster; every unit bit for bit against the source
+  weights, as the official kernel's (`results/bench_qwen3-8b_GeForce_RTX_3090_v2.json`,
+  `..._0.6b_...`). The first version was slower (0.82x on an A40,
+  `results/bench_qwen3-8b_A40.json`) until its shared memory was cut, see below.
+- **Inside the official `dfloat11` package** (0.5.0, `integration.py`), NVIDIA A40,
+  greedy generation, 512-token prompt, 128 new tokens: Qwen3-8B 85.0 ms per token
+  against 107.1 with the package's own kernel (official / patched 1.26x); same tokens,
+  and all 38 compressed modules decoded bit for bit as the package's kernel decodes
+  them; same peak GPU memory (12.5 GB). Qwen3-0.6B: 0.98x, the patched package 2%
+  slower (26.8 against 26.2 ms per token), same tokens; our hypothesis, not yet
+  profiled, is that at this size a step waits on the CPU, not on the decoder, and the
+  adapter adds Python per launch (`results/e2e/`, `results/PREDICTIONS.md`).
 
 | decoder (Qwen3-8B, RTX 3090) | ms | official / this |
 |---|---|---|
@@ -48,7 +57,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
   and weight injection stay the package's. `test_integration.py` checks the plumbing on
   the CPU; `e2e_dfloat11.py` checks it on a GPU:
   same tokens, every module's weights bit for bit against the package's kernel, time
-  per token. Not yet run on a GPU.
+  per token (results above).
 - `reference.py`: a CPU reference of DF11 decoding, window by window, and of the new
   kernel's window logic (`window_symbols_multi`).
 - `df11format.py`, `tables.py`: reading DF11 units from safetensors, and the lookup tables
