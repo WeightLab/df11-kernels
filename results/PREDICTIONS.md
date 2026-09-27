@@ -11,3 +11,19 @@ and Result 7 (A100: idx8 v4, with the same multi-code lookup, 1.98x the official
   windows are short (about 24 codes each), so each thread's fixed costs weigh more, and
   the 512-window groups cannot be tuned.
 - The ratio on Qwen3-0.6B (layers only) is within 10% of the 8B's.
+
+## Check against the results (added 2026-09-27, after the run)
+
+`bench_qwen3-8b_A40.json`, `bench_qwen3-0.6b_A40.json` (A40, 15:17-15:20 UTC, commit 5246442).
+
+| prediction | result | |
+|---|---|---|
+| every unit bit for bit, both decoders | all units of both models, both decoders | right |
+| Df11Fast 1.8x faster on Qwen3-8B (1.4-2.3) | 0.82x: 84.02 ms against 69.09 ms, slower | wrong |
+| 0.6B ratio within 10% of the 8B's | 0.85x against 0.82x | right |
+
+Why, from the per-unit data: the units whose shared memory is under 50,000 bytes
+(2 of 38, about 49.4-49.5 KB: two CUDA blocks fit in the A40's 100 KB per SM)
+run at 1.14x the official kernel; the others (55-57 KB, one block per SM) at
+0.81x. The official kernel uses about 28 KB (three blocks). Next: cut the
+shared memory (smaller lookup tables, no second table at the window's end) and run again.

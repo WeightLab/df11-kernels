@@ -1,0 +1,100 @@
+[15:17:31] start, commit 5246442fde02bec37b337ed1958b891155a92489; NVIDIA A40, 570.195.03
+  wrote 39 -> /root/w/df11_8b
+[15:18:29] Qwen3-8B
+lm_head                      n=622,329,856  official   5.506 ms  fast   6.244 ms  x 0.88  ok=True
+model.embed_tokens           n=622,329,856  official   5.402 ms  fast   6.181 ms  x 0.87  ok=True
+model.layers.0               n=192,937,984  official   1.630 ms  fast   2.001 ms  x 0.81  ok=True
+model.layers.1               n=192,937,984  official   1.588 ms  fast   1.406 ms  x 1.13  ok=True
+model.layers.2               n=192,937,984  official   1.626 ms  fast   1.426 ms  x 1.14  ok=True
+model.layers.3               n=192,937,984  official   1.640 ms  fast   2.198 ms  x 0.75  ok=True
+model.layers.4               n=192,937,984  official   1.591 ms  fast   1.987 ms  x 0.80  ok=True
+model.layers.5               n=192,937,984  official   1.616 ms  fast   2.028 ms  x 0.80  ok=True
+model.layers.6               n=192,937,984  official   1.608 ms  fast   2.005 ms  x 0.80  ok=True
+model.layers.7               n=192,937,984  official   1.610 ms  fast   2.006 ms  x 0.80  ok=True
+model.layers.8               n=192,937,984  official   1.602 ms  fast   2.026 ms  x 0.79  ok=True
+model.layers.9               n=192,937,984  official   1.641 ms  fast   2.000 ms  x 0.82  ok=True
+model.layers.10              n=192,937,984  official   1.613 ms  fast   2.024 ms  x 0.80  ok=True
+model.layers.11              n=192,937,984  official   1.638 ms  fast   2.014 ms  x 0.81  ok=True
+model.layers.12              n=192,937,984  official   1.649 ms  fast   2.018 ms  x 0.82  ok=True
+model.layers.13              n=192,937,984  official   1.612 ms  fast   2.032 ms  x 0.79  ok=True
+model.layers.14              n=192,937,984  official   1.615 ms  fast   2.029 ms  x 0.80  ok=True
+model.layers.15              n=192,937,984  official   1.622 ms  fast   2.042 ms  x 0.79  ok=True
+model.layers.16              n=192,937,984  official   1.609 ms  fast   2.031 ms  x 0.79  ok=True
+model.layers.17              n=192,937,984  official   1.619 ms  fast   2.028 ms  x 0.80  ok=True
+model.layers.18              n=192,937,984  official   1.613 ms  fast   2.036 ms  x 0.79  ok=True
+model.layers.19              n=192,937,984  official   1.615 ms  fast   2.018 ms  x 0.80  ok=True
+model.layers.20              n=192,937,984  official   1.611 ms  fast   1.997 ms  x 0.81  ok=True
+model.layers.21              n=192,937,984  official   1.610 ms  fast   2.032 ms  x 0.79  ok=True
+model.layers.22              n=192,937,984  official   1.673 ms  fast   2.005 ms  x 0.83  ok=True
+model.layers.23              n=192,937,984  official   1.609 ms  fast   2.001 ms  x 0.80  ok=True
+model.layers.24              n=192,937,984  official   1.609 ms  fast   1.993 ms  x 0.81  ok=True
+model.layers.25              n=192,937,984  official   1.606 ms  fast   2.022 ms  x 0.79  ok=True
+model.layers.26              n=192,937,984  official   1.602 ms  fast   2.013 ms  x 0.80  ok=True
+model.layers.27              n=192,937,984  official   1.607 ms  fast   2.025 ms  x 0.79  ok=True
+model.layers.28              n=192,937,984  official   1.608 ms  fast   2.040 ms  x 0.79  ok=True
+model.layers.29              n=192,937,984  official   1.607 ms  fast   2.031 ms  x 0.79  ok=True
+model.layers.30              n=192,937,984  official   1.604 ms  fast   2.027 ms  x 0.79  ok=True
+model.layers.31              n=192,937,984  official   1.632 ms  fast   2.005 ms  x 0.81  ok=True
+model.layers.32              n=192,937,984  official   1.616 ms  fast   1.998 ms  x 0.81  ok=True
+model.layers.33              n=192,937,984  official   1.607 ms  fast   2.002 ms  x 0.80  ok=True
+model.layers.34              n=192,937,984  official   1.611 ms  fast   2.014 ms  x 0.80  ok=True
+model.layers.35              n=192,937,984  official   1.613 ms  fast   2.037 ms  x 0.79  ok=True
+{
+ "gpu": "NVIDIA A40",
+ "date": "2026-09-27",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "units": 38,
+ "weights": 8190427136,
+ "all_bit_identical": true,
+ "total_ms": {
+  "official": 69.08929640054703,
+  "fast": 84.02339166402817
+ },
+ "official_over_fast": 0.8222626465354328
+}
+  wrote 29 -> /root/w/df11_06
+[15:19:18] Qwen3-0.6B
+model.layers.0               n= 15,728,640  official   0.155 ms  fast   0.183 ms  x 0.85  ok=True
+model.layers.1               n= 15,728,640  official   0.161 ms  fast   0.186 ms  x 0.87  ok=True
+model.layers.2               n= 15,728,640  official   0.155 ms  fast   0.183 ms  x 0.85  ok=True
+model.layers.3               n= 15,728,640  official   0.157 ms  fast   0.188 ms  x 0.83  ok=True
+model.layers.4               n= 15,728,640  official   0.161 ms  fast   0.190 ms  x 0.85  ok=True
+model.layers.5               n= 15,728,640  official   0.155 ms  fast   0.183 ms  x 0.84  ok=True
+model.layers.6               n= 15,728,640  official   0.154 ms  fast   0.181 ms  x 0.85  ok=True
+model.layers.7               n= 15,728,640  official   0.155 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.8               n= 15,728,640  official   0.157 ms  fast   0.182 ms  x 0.86  ok=True
+model.layers.9               n= 15,728,640  official   0.154 ms  fast   0.184 ms  x 0.84  ok=True
+model.layers.10              n= 15,728,640  official   0.155 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.11              n= 15,728,640  official   0.154 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.12              n= 15,728,640  official   0.155 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.13              n= 15,728,640  official   0.154 ms  fast   0.184 ms  x 0.84  ok=True
+model.layers.14              n= 15,728,640  official   0.149 ms  fast   0.179 ms  x 0.83  ok=True
+model.layers.15              n= 15,728,640  official   0.154 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.16              n= 15,728,640  official   0.150 ms  fast   0.179 ms  x 0.84  ok=True
+model.layers.17              n= 15,728,640  official   0.155 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.18              n= 15,728,640  official   0.155 ms  fast   0.181 ms  x 0.85  ok=True
+model.layers.19              n= 15,728,640  official   0.154 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.20              n= 15,728,640  official   0.155 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.21              n= 15,728,640  official   0.155 ms  fast   0.182 ms  x 0.85  ok=True
+model.layers.22              n= 15,728,640  official   0.154 ms  fast   0.180 ms  x 0.86  ok=True
+model.layers.23              n= 15,728,640  official   0.154 ms  fast   0.181 ms  x 0.85  ok=True
+model.layers.24              n= 15,728,640  official   0.154 ms  fast   0.181 ms  x 0.85  ok=True
+model.layers.25              n= 15,728,640  official   0.155 ms  fast   0.181 ms  x 0.86  ok=True
+model.layers.26              n= 15,728,640  official   0.158 ms  fast   0.182 ms  x 0.87  ok=True
+model.layers.27              n= 15,728,640  official   0.154 ms  fast   0.182 ms  x 0.84  ok=True
+{
+ "gpu": "NVIDIA A40",
+ "date": "2026-09-27",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "units": 28,
+ "weights": 440401920,
+ "all_bit_identical": true,
+ "total_ms": {
+  "official": 4.337920002639294,
+  "fast": 5.111920021474361
+ },
+ "official_over_fast": 0.8485891767508847
+}
+[15:19:20] ALL DONE
