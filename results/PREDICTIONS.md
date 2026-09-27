@@ -41,3 +41,19 @@ allowed two blocks per SM) and before any run of version 2.
 - 12-bit tables (about 38.5 KB, two blocks per SM): slower than 11-bit; 10-bit (about
   20 KB): within 5% of 11-bit.
 - Version 1 again: about 0.82x, as in the first run.
+
+### Check of the version 2 predictions (added 2026-09-27, after the run)
+
+The pod was an NVIDIA GeForce RTX 3090 (Community Cloud; no A40 in stock); every
+variant and the official kernel were timed in the same run
+(`bench_qwen3-8b_GeForce_RTX_3090_v2.json`, `..._0.6b_...`, commit 0823fe0).
+
+| prediction | result | |
+|---|---|---|
+| every variant bit for bit | all units, both models, all variants | right |
+| version 2, 11-bit: 1.4x the official kernel on Qwen3-8B (1.15-1.8) | 1.57x (40.42 ms against 63.46) | right |
+| 12-bit slower than 11-bit; 10-bit within 5% of 11-bit | 12-bit 1.30x; 10-bit 1.56x (+0.8%) | right |
+| version 1 again about 0.82x | 0.87x | right |
+
+Shared memory per block, one layer unit: {'1:12': 55474, '2:12': 37554, '2:11': 25266, '2:10': 19122}. Qwen3-0.6B: version 2, 11-bit,
+1.47x.
