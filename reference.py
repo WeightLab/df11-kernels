@@ -73,9 +73,9 @@ def decode_group(t_units, grp):
 
 
 def window_symbols_multi(words, L, t, g, mlut, mcum, bits=FAST_BITS):
-    """window_symbols as the fast kernel decodes them: units.multi_lut (3 symbols per
-    lookup) and, near the window's end, units.multi_lut_prefix to keep only the codes
-    that start inside the window; DF11's tables for codes longer than 12 bits."""
+    """window_symbols as the fast kernel decodes them: tables.multi_lut (3 symbols per
+    lookup) and, near the window's end, tables.multi_lut_prefix to keep only the codes
+    that start inside the window; DF11's tables for codes longer than `bits` bits."""
     p, end = t * WINDOW_BITS + g, (t + 1) * WINDOW_BITS
     out = []
     while p < end:

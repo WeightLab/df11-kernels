@@ -41,6 +41,14 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 - `kernels.py`, `Df11Official`: launches the official kernel (`decode.ptx` from the
   `dfloat11` package, not redistributed here) exactly as `dfloat11` 0.5.0 does, for
   comparisons.
+- `integration.py`: the new decoder inside the official `dfloat11` package (0.5.0),
+  without changing its files: `integration.patch_dfloat11()` before
+  `DFloat11Model.from_pretrained(...)`, and every compressed module decodes with the new
+  kernel. It wraps the package's hook factory and replaces its kernel launch; offloading
+  and weight injection stay the package's. `test_integration.py` checks the plumbing on
+  the CPU; `e2e_dfloat11.py` checks it on a GPU:
+  same tokens, every module's weights bit for bit against the package's kernel, time
+  per token. Not yet run on a GPU.
 - `reference.py`: a CPU reference of DF11 decoding, window by window, and of the new
   kernel's window logic (`window_symbols_multi`).
 - `df11format.py`, `tables.py`: reading DF11 units from safetensors, and the lookup tables
@@ -62,13 +70,16 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 - The new window logic (three codes per lookup, cut at the window's end) gives the same
   codes as the plain decoding on 1,200 windows, over 100 of them with a lookup that
   crosses the window's end.
-- The tests fail on six one-line mutants, run 2026-09-27: the gap's bit offset, the
-  window's end, the mantissa mask, the two end-of-window conditions, and the
-  end-of-window test itself.
+- The tests fail on every one of 13 one-line mutants (`run_mutants.py`, output in
+  `results/mutants.txt`, 2026-09-27): six in `reference.py` (the gap's bit offset, the
+  window's end, the mantissa mask, the two end-of-window conditions, the end-of-window
+  test itself) and seven in `integration.py` (argument order, gap count, which module's
+  tables, the fallback outside a hook, patch and unpatch).
 
 ## Planned
 
-1. More GPUs (A100, H100, an A40 again) and the whole decoder in a runtime.
+1. More GPUs (A100, H100, an A40 again) and the decoder in a runtime: the official
+   `dfloat11` package first (`integration.py`, above).
 2. A fused DF11 decode + matrix-vector product reading standard DF11 files, as
    `../idx8-decode` did for its own index (README Result 8 there: 1.12x BF16's time per
    token on an A40, Qwen3-8B).
@@ -77,12 +88,16 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 ## Reproduce
 
     DF11_DIR=<df11pack output> SOURCE_DIR=<source model> python -m unittest -v test_reference
+    python -m unittest -v test_integration
+    DF11_DIR=... SOURCE_DIR=... python run_mutants.py | tee results/mutants.txt
     python bench.py --df11 DIR --source DIR --out results/X.json        # needs a CUDA GPU
     W=/root/w X=/root/x bash pod/run.sh                                  # on a rented GPU
+    python e2e_dfloat11.py --df11 DIR --tokenizer SOURCE_DIR --out results/e2e/X.json   # dfloat11 package, patched and not
+    W=/root/w X=/root/x bash pod/run_e2e.sh                              # the same, on a rented GPU
     VARIANTS="1:12 2:12 2:11 2:10" TAG=_v2 W=/root/w X=/root/x bash pod/run.sh   # the table above (commit 0823fe0)
 
 Needs numpy; the GPU parts need cupy, and `dfloat11` 0.5.0 (`--no-deps`) for the official
-kernel.
+kernel; `e2e_dfloat11.py` needs `dfloat11` 0.5.0 with its dependencies (torch, transformers).
 
 ## How this was made
 

@@ -2,7 +2,7 @@
 DF11 units (df11pack's default output): bit for bit, and each window group's count
 landing on the next group's output_positions.
 
-    python -m unittest test_df11dec      (needs DF11_DIR and SOURCE_DIR)
+    python -m unittest test_reference      (needs DF11_DIR and SOURCE_DIR)
 """
 import os, unittest
 

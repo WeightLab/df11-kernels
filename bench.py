@@ -2,7 +2,7 @@
 kernels.Df11Fast on the same standard DF11 files, unit by unit: both checked bit
 for bit against the source weights, both timed (CUDA events, median of 20).
 
-    python bench_df11.py --df11 DIR --source DIR [--units N] [--out results/X.json]
+    python bench.py --df11 DIR --source DIR [--units N] [--variants 2:11 ...] [--out results/X.json]
 """
 import argparse, json, platform, time
 from pathlib import Path

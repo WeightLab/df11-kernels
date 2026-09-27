@@ -1,0 +1,17 @@
+# 2026-09-27T15:59Z, commit b10ce77 plus the uncommitted run_mutants.py/integration.py; DF11 = df11pack 0.1.0 default output of Qwen3-0.6B
+unchanged test_integration: OK
+unchanged test_reference: OK
+CAUGHT  reference.py: gap bit offset: FAILED (failures=1)
+CAUGHT  reference.py: window end: FAILED (failures=2)
+CAUGHT  reference.py: mantissa mask: FAILED (failures=1)
+CAUGHT  reference.py: 2nd code end test: FAILED (failures=1)
+CAUGHT  reference.py: 3rd code end test: FAILED (failures=1)
+CAUGHT  reference.py: no end-of-window cut: FAILED (failures=1)
+CAUGHT  integration.py: codes <-> sign_mantissa: FAILED (failures=1)
+CAUGHT  integration.py: n_gaps = 0: FAILED (failures=1)
+CAUGHT  integration.py: module not cleared after hook: FAILED (failures=1, errors=1)
+CAUGHT  integration.py: no fallback outside a hook: FAILED (errors=1)
+CAUGHT  integration.py: unpatch does nothing: FAILED (failures=1)
+CAUGHT  integration.py: second patch saves the patched functions: FAILED (failures=1)
+CAUGHT  integration.py: tables of the wrong object: FAILED (failures=1)
+all mutants caught

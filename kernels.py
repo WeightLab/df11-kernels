@@ -5,16 +5,18 @@ for comparisons. _target, _launch, time_kernel and Df11Official are copied from
 
 Df11Fast: a faster decoder for standard DFloat11 files: same inputs as DFloat11's own kernel
 (decode.cu: luts, encoded_exponent, sign_mantissa, output_positions, gaps), same output,
-bit for bit. df11dec.py is its CPU reference.
+bit for bit. reference.py is its CPU reference.
 
-What differs from decode.cu (Apache-2.0, LeanModels/DFloat11), which this does not copy:
-- each window is decoded once, not twice (decode.cu counts, then decodes again): the
-  exponents go to a per-thread row in shared memory while they are counted;
-- up to three codes per 12-bit lookup (units.multi_lut), with units.multi_lut_prefix to
-  keep only the codes that start inside the window; DF11's tables for longer codes;
+What differs from decode.cu (Apache-2.0, LeanModels/DFloat11), which this does not copy
+(version 2, df11_decode_fast2, the default):
+- up to three codes per lookup of `bits` bits (tables.multi_lut), in both passes (count,
+  then decode), with tables.multi_lut_prefix to keep only the codes that start inside
+  the window; DF11's tables for longer codes;
 - a warp-shuffle prefix sum instead of a scan over shared memory;
 - sign/mantissa bytes are read in a coalesced write-out, four weights per 8-byte store,
   instead of by each thread at its own position.
+Version 1 (df11_decode_fast) decodes each window once, keeping each thread's exponents
+in a row of shared memory while it counts them; the rows cost occupancy (README).
 The grouping is the format's: one thread per 8-byte window, 512 windows per CUDA block,
 the block's first output at output_positions[block].
 """
@@ -277,7 +279,7 @@ extern "C" __global__ void df11_decode_fast2(
     const u8*  __restrict__ gaps,
     u16* __restrict__ outputs, i64 n_elements,
     const u32* __restrict__ mlut, const u16* __restrict__ mcum,
-    int bits, int stage_len)
+    int bits, int stage_len, i64 n_gaps)
 {
     extern __shared__ __align__(16) u8 smem[];
     const int T = blockDim.x, tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
@@ -307,7 +309,10 @@ extern "C" __global__ void df11_decode_fast2(
         }
     }
     const i64 gi = t * 5 / 8;
-    const u32 two = ((u32)gaps[gi] << 8) | gaps[gi + 1];
+    // decode.cu reads gaps[gi + 1] even for the last window, one byte past the array;
+    // here that byte counts as 0 (it only ever holds padding bits).
+    const u32 lo = gi + 1 < n_gaps ? gaps[gi + 1] : 0u;
+    const u32 two = gi < n_gaps ? (((u32)gaps[gi] << 8) | lo) : 0u;
     const int gap = (two >> (11 - (int)(t * 5 % 8))) & 0x1F;
     __syncthreads();                                            // tables loaded
 
@@ -422,12 +427,15 @@ class Df11Fast:
             if self._out is None:
                 self._out = cp.empty(self.n, cp.uint16)
             out = self._out
-        last = np.int32(self.row_len) if self.version == 1 else np.int32(self.bits)
-        _launch(kernel("df11_decode_fast" if self.version == 1 else "df11_decode_fast2"), self.grid,
-                (self.THREADS,),
-                (self.luts, np.int32(self.n_luts), self.codes, np.int64(self.n_bytes), self.sm, self.op,
-                 self.gaps, out, np.int64(self.n), self.mlut, self.mcum, last,
-                 np.int32(self.stage_len)), self.shared, stream)
+        args = (self.luts, np.int32(self.n_luts), self.codes, np.int64(self.n_bytes), self.sm, self.op,
+                self.gaps, out, np.int64(self.n), self.mlut, self.mcum)
+        if self.version == 1:
+            _launch(kernel("df11_decode_fast"), self.grid, (self.THREADS,),
+                    args + (np.int32(self.row_len), np.int32(self.stage_len)), self.shared, stream)
+        else:
+            _launch(kernel("df11_decode_fast2"), self.grid, (self.THREADS,),
+                    args + (np.int32(self.bits), np.int32(self.stage_len), np.int64(self.gaps.size)),
+                    self.shared, stream)
         return out
 
 
