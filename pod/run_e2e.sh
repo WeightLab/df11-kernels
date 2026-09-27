@@ -12,7 +12,7 @@ log "start, commit $(cat COMMIT 2>/dev/null || echo unknown); $(nvidia-smi --que
 nvidia-smi --query-gpu=timestamp,clocks.sm,clocks.mem,temperature.gpu,power.draw,utilization.gpu \
     --format=csv -l 2 > $R/gpu_monitor_$G.csv 2>&1 &
 [ -x $X/venv/bin/python ] || python3 -m venv --system-site-packages $X/venv
-$X/venv/bin/pip install -q numpy cupy-cuda12x huggingface_hub accelerate 'transformers==5.17.0' "dfloat11==0.5.0" 2>&1 | tail -1
+$X/venv/bin/pip install -q numpy cupy-cuda12x huggingface_hub accelerate 'transformers==4.57.6' "dfloat11==0.5.0"   # dfloat11 0.5.0 does not import with transformers 5 2>&1 | tail -1
 PY=$X/venv/bin/python
 $X/venv/bin/pip freeze > $R/pip_freeze_$G.txt
 BIN=$X/bin/df11pack
