@@ -216,6 +216,155 @@ extern "C" __global__ void df11_decode_fast(
         }
     }
 }
+
+// Version 2: two passes, like decode.cu, so no per-thread rows: count the codes of the
+// window (up to three per lookup), prefix-sum, then decode again straight into the
+// staging buffer. Lookup tables of `bits` bits (11 by default: 8 + 4 KiB), so a block
+// needs about 26 KiB of shared memory for Qwen3 units, as few as decode.cu's.
+template <bool WRITE>
+__device__ __forceinline__ int window_pass(u64 hi, u32 margin, int gap, int bits,
+    const u32* s_mlut, const u16* s_mcum, const u8* s_lut, const u8* s_lens,
+    u8* stage, int ex, int n_out)
+{
+    constexpr int MS = 3;
+    u64 buf = hi << gap;
+    int nb = 64 - gap, pos = gap, cnt = 0;
+    bool refilled = false;
+    const int shift = 64 - bits;
+    while (pos < 64) {
+        if (nb < 32 && !refilled) { buf |= (u64)margin << (32 - nb); nb += 32; refilled = true; }
+        const u32 x = (u32)(buf >> shift);
+        const u32 m = s_mlut[x];
+        int k = (int)(m >> 28);
+        if (k) {
+            int l = (int)(m >> 24) & 15;
+            if (pos + l > 64) {                             // keep the codes that start inside
+                const u32 c = s_mcum[x];
+                const int l1 = c & 15, l12 = (c >> 4) & 15;
+                int kk = 1, step = l1;
+                if (k >= 2 && pos + l1 < 64) { kk = 2; step = l12; }
+                if (k >= 3 && pos + l12 < 64) { kk = 3; step = l; }
+                k = kk; l = step;
+            }
+            if (WRITE) {
+                #pragma unroll
+                for (int j = 0; j < MS; ++j)
+                    if (j < k && ex + cnt + j < n_out) stage[ex + cnt + j] = (u8)(m >> (8 * j));
+            }
+            buf <<= l; nb -= l; pos += l; cnt += k;
+            continue;
+        }
+        const u32 w = (u32)(buf >> 32);
+        int table = 0, sh = 24;
+        u8 v = s_lut[(w >> 24) & 0xFF];
+        while (v >= 240 && sh > 0) {
+            table = 256 - v;
+            sh -= 8;
+            v = s_lut[table * 256 + ((w >> sh) & 0xFF)];
+        }
+        if (WRITE && ex + cnt < n_out) stage[ex + cnt] = v;
+        const int l = s_lens[v];
+        buf <<= l; nb -= l; pos += l; ++cnt;
+    }
+    return cnt;
+}
+
+extern "C" __global__ void df11_decode_fast2(
+    const u8*  __restrict__ luts, int n_luts,
+    const u8*  __restrict__ codes, i64 n_bytes,
+    const u8*  __restrict__ sign_mantissa,
+    const u32* __restrict__ position_offsets,
+    const u8*  __restrict__ gaps,
+    u16* __restrict__ outputs, i64 n_elements,
+    const u32* __restrict__ mlut, const u16* __restrict__ mcum,
+    int bits, int stage_len)
+{
+    extern __shared__ __align__(16) u8 smem[];
+    const int T = blockDim.x, tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
+    const int ntab = 1 << bits;
+    const int lut_bytes = n_luts * 256;
+    u32* s_mlut = (u32*)smem;
+    u16* s_mcum = (u16*)(smem + ntab * 4);
+    int* s_warp = (int*)(smem + ntab * 6);
+    u8*  s_lut  = smem + ntab * 6 + 128;
+    u8*  s_stage = s_lut + ((lut_bytes + 15) & ~15);
+    for (int k = tid; k < ntab; k += T) { s_mlut[k] = mlut[k]; s_mcum[k] = mcum[k]; }
+    for (int k = tid; k < lut_bytes; k += T) s_lut[k] = luts[k];
+    const u8* s_lens = s_lut + lut_bytes - 256;
+
+    const i64 t = (i64)blockIdx.x * T + tid;
+    const i64 b0 = t * 8;
+    u64 hi = 0;
+    u32 margin = 0;
+    if (b0 + 12 <= n_bytes) {
+        const u32 w0 = *(const u32*)(codes + b0), w1 = *(const u32*)(codes + b0 + 4);
+        hi = ((u64)bswap32(w0) << 32) | bswap32(w1);
+        margin = bswap32(*(const u32*)(codes + b0 + 8));
+    } else {
+        for (int j = 0; j < 12; ++j) {
+            const u32 v = (b0 + j < n_bytes) ? codes[b0 + j] : 0u;
+            if (j < 8) hi |= (u64)v << (56 - 8 * j); else margin |= v << (24 - 8 * (j - 8));
+        }
+    }
+    const i64 gi = t * 5 / 8;
+    const u32 two = ((u32)gaps[gi] << 8) | gaps[gi + 1];
+    const int gap = (two >> (11 - (int)(t * 5 % 8))) & 0x1F;
+    __syncthreads();                                            // tables loaded
+
+    const bool live = b0 < n_bytes;
+    const int cnt = live ? window_pass<false>(hi, margin, gap, bits, s_mlut, s_mcum, s_lut, s_lens, 0, 0, 0) : 0;
+
+    int incl = cnt;
+    #pragma unroll
+    for (int o = 1; o < 32; o <<= 1) {
+        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        if (lane >= o) incl += v;
+    }
+    if (lane == 31) s_warp[warp] = incl;
+    __syncthreads();
+    if (warp == 0) {
+        const int nw = T >> 5;
+        int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
+        #pragma unroll
+        for (int o = 1; o < 32; o <<= 1) {
+            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            if (lane >= o) winc += v;
+        }
+        if (lane < nw) s_warp[lane] = winc - wv;
+    }
+    __syncthreads();
+    const int ex = s_warp[warp] + incl - cnt;
+
+    const i64 first = position_offsets[blockIdx.x];
+    const i64 last = min((i64)position_offsets[blockIdx.x + 1], n_elements);
+    const int n_out = (int)min((i64)stage_len, max((i64)0, last - first));
+    if (live) window_pass<true>(hi, margin, gap, bits, s_mlut, s_mcum, s_lut, s_lens, s_stage, ex, n_out);
+    __syncthreads();
+
+    const int head = min(n_out, (int)((4 - (first & 3)) & 3));
+    if (tid < head) {
+        const u32 sm = sign_mantissa[first + tid];
+        outputs[first + tid] = (u16)(((sm & 0x80) << 8) | ((u32)s_stage[tid] << 7) | (sm & 0x7F));
+    }
+    for (int k = head + tid * 4; k < n_out; k += T * 4) {
+        const i64 g = first + k;
+        if (k + 4 <= n_out) {
+            const u32 sm4 = *(const u32*)(sign_mantissa + g);
+            u64 o = 0;
+            #pragma unroll
+            for (int j = 0; j < 4; ++j) {
+                const u32 sm = (sm4 >> (8 * j)) & 0xFF;
+                o |= (u64)(((sm & 0x80) << 8) | ((u32)s_stage[k + j] << 7) | (sm & 0x7F)) << (16 * j);
+            }
+            *(u64*)(outputs + g) = o;
+        } else {
+            for (int j = 0; k + j < n_out; ++j) {
+                const u32 sm = sign_mantissa[g + j];
+                outputs[g + j] = (u16)(((sm & 0x80) << 8) | ((u32)s_stage[k + j] << 7) | (sm & 0x7F));
+            }
+        }
+    }
+}
 '''
 
 _mod, _fns = None, {}
@@ -231,11 +380,16 @@ def kernel(name="df11_decode_fast"):
 
 
 class Df11Fast:
-    """A standard DF11 unit (its five fields, as numpy arrays) on the GPU, decoded by
-    df11_decode_fast. 512 threads per block, as the format's output_positions require."""
+    """A standard DF11 unit (its five fields, as numpy arrays) on the GPU. version 2
+    (default): df11_decode_fast2, two passes, `bits`-bit tables; version 1:
+    df11_decode_fast, one pass with per-thread rows (the first GPU run: 0.82x the
+    official kernel on an A40, limited by shared memory). 512 threads per block, as the
+    format's output_positions require."""
     THREADS = 512
 
-    def __init__(self, t):
+    def __init__(self, t, version=2, bits=11):
+        assert version in (1, 2) and (version == 2 or bits == 12) and 8 <= bits <= 12
+        self.version, self.bits = version, bits
         luts = t["luts"]
         self.n_luts = luts.size // 256
         self.luts = cp.asarray(luts)
@@ -248,16 +402,19 @@ class Df11Fast:
         g = t["gaps"]
         self.gaps = cp.asarray(np.concatenate([g, np.zeros(2, np.uint8)]))   # decode.cu reads one byte past
         self.n = t["sign_mantissa"].size
-        self.mlut = cp.asarray(multi_lut(luts, 3))
-        self.mcum = cp.asarray(multi_lut_prefix(luts))
+        self.mlut = cp.asarray(multi_lut(luts, 3, bits))
+        self.mcum = cp.asarray(multi_lut_prefix(luts, bits))
         lens = luts.reshape(-1, 256)[-1]
         sym = {int(v) for v in luts.reshape(-1, 256)[:-1].ravel() if v < 240}
         lmin = min(int(lens[s]) for s in sym if lens[s] > 0)
         self.row_len = math.ceil(64 / lmin) + 3                 # codes starting in 64 bits, + spare for 3-code writes
         self.stage_len = int((op[1:].astype(np.int64) - op[:-1]).max())
         self.grid = (op.size - 1,)
-        self.shared = (4096 * 6 + 128 + ((self.n_luts * 256 + 15) & ~15)
-                       + ((self.THREADS * self.row_len + 15) & ~15) + self.stage_len)
+        if version == 1:
+            self.shared = (4096 * 6 + 128 + ((self.n_luts * 256 + 15) & ~15)
+                           + ((self.THREADS * self.row_len + 15) & ~15) + self.stage_len)
+        else:
+            self.shared = (1 << bits) * 6 + 128 + ((self.n_luts * 256 + 15) & ~15) + self.stage_len
         self._out = None
 
     def decode(self, out=None, stream=None):
@@ -265,9 +422,11 @@ class Df11Fast:
             if self._out is None:
                 self._out = cp.empty(self.n, cp.uint16)
             out = self._out
-        _launch(kernel(), self.grid, (self.THREADS,),
+        last = np.int32(self.row_len) if self.version == 1 else np.int32(self.bits)
+        _launch(kernel("df11_decode_fast" if self.version == 1 else "df11_decode_fast2"), self.grid,
+                (self.THREADS,),
                 (self.luts, np.int32(self.n_luts), self.codes, np.int64(self.n_bytes), self.sm, self.op,
-                 self.gaps, out, np.int64(self.n), self.mlut, self.mcum, np.int32(self.row_len),
+                 self.gaps, out, np.int64(self.n), self.mlut, self.mcum, last,
                  np.int32(self.stage_len)), self.shared, stream)
         return out
 

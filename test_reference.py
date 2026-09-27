@@ -48,13 +48,14 @@ class MultiWindow(unittest.TestCase):
             t = load_unit(d, u, DF11_FIELDS)
             L = t["luts"].reshape(-1, 256)
             words = words_be(t["encoded_exponent"])
-            mlut, mcum = multi_lut(t["luts"], 3), multi_lut_prefix(t["luts"])
+            tabs = {b: (multi_lut(t["luts"], 3, b), multi_lut_prefix(t["luts"], b)) for b in (12, 11)}
             nw = (t["encoded_exponent"].size + 7) // 8
             for w in sorted({0, nw - 1, *rng.integers(0, nw, 400).tolist()}):
                 g = df11dec.gap(t["gaps"], w)
                 a = df11dec.window_symbols(words, L, w, g)
-                b = df11dec.window_symbols_multi(words, L, w, g, mlut, mcum)
-                self.assertEqual(a, b, f"{u} window {w}")
+                for bits, (mlut, mcum) in tabs.items():
+                    b = df11dec.window_symbols_multi(words, L, w, g, mlut, mcum, bits)
+                    self.assertEqual(a, b, f"{u} window {w}, {bits}-bit tables")
                 end, p = (w + 1) * 64, w * 64 + g
                 for v in a:                        # did a lookup straddle the window's end?
                     p += int(L[-1][v])

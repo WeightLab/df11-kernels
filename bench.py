@@ -29,6 +29,8 @@ def main():
     ap.add_argument("--source", required=True)
     ap.add_argument("--units", type=int, default=0)
     ap.add_argument("--repeat", type=int, default=20)
+    ap.add_argument("--variants", nargs="*", default=["2:11"],
+                    help="Df11Fast versions to time, as version:bits (e.g. 1:12 2:12 2:11 2:10)")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     d, src = Dir(a.df11), Dir(a.source)
@@ -37,24 +39,31 @@ def main():
     for u in units:
         want = cp.asarray(np.concatenate([src.read(n).view("<u2") for n in source_names(u)]))
         t = load_unit(d, u, DF11_FIELDS)
-        off, fast = Df11Official(t), Df11Fast(t)
-        ok_off = bool(cp.array_equal(off.decode(), want))
-        ok_fast = bool(cp.array_equal(fast.decode(), want))
-        ms_off, _ = time_kernel(off.decode, a.repeat)
-        ms_fast, _ = time_kernel(fast.decode, a.repeat)
-        rows.append({"unit": u, "weights": int(want.size), "bit_identical": {"official": ok_off, "fast": ok_fast},
-                     "ms": {"official": ms_off, "fast": ms_fast}, "shared_bytes": fast.shared})
-        print(f"{u:28s} n={want.size:>11,}  official {ms_off:7.3f} ms  fast {ms_fast:7.3f} ms  "
-              f"x{ms_off / ms_fast:5.2f}  ok={ok_off and ok_fast}", flush=True)
-        del off, fast, want
+        off = Df11Official(t)
+        ok = {"official": bool(cp.array_equal(off.decode(), want))}
+        ms = {"official": time_kernel(off.decode, a.repeat)[0]}
+        shared = {}
+        for v in a.variants:
+            ver, bits = (int(x) for x in v.split(":"))
+            fast = Df11Fast(t, version=ver, bits=bits)
+            fast._out = None
+            ok[v] = bool(cp.array_equal(fast.decode(), want))
+            ms[v] = time_kernel(fast.decode, a.repeat)[0]
+            shared[v] = fast.shared
+            del fast
+        rows.append({"unit": u, "weights": int(want.size), "bit_identical": ok, "ms": ms, "shared_bytes": shared})
+        print(f"{u:24s} official {ms['official']:7.3f} ms  " + "  ".join(
+            f"{v} {ms[v]:7.3f} (x{ms['official'] / ms[v]:4.2f})" for v in a.variants)
+            + f"  ok={all(ok.values())}", flush=True)
+        del off, want
         cp.get_default_memory_pool().free_all_blocks()
-    tot = {k: sum(r["ms"][k] for r in rows) for k in ("official", "fast")}
+    tot = {k: sum(r["ms"][k] for r in rows) for k in ["official"] + a.variants}
     props = cp.cuda.runtime.getDeviceProperties(0)
     summary = {"gpu": props["name"].decode() if isinstance(props["name"], bytes) else props["name"],
                "date": time.strftime("%Y-%m-%d"), "cupy": cp.__version__, "python": platform.python_version(),
                "units": len(rows), "weights": sum(r["weights"] for r in rows),
                "all_bit_identical": all(all(r["bit_identical"].values()) for r in rows),
-               "total_ms": tot, "official_over_fast": tot["official"] / tot["fast"]}
+               "total_ms": tot, "official_over": {v: tot["official"] / tot[v] for v in a.variants}}
     print(json.dumps(summary, indent=1))
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)

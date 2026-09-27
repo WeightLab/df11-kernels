@@ -27,3 +27,17 @@ Why, from the per-unit data: the units whose shared memory is under 50,000 bytes
 run at 1.14x the official kernel; the others (55-57 KB, one block per SM) at
 0.81x. The official kernel uses about 28 KB (three blocks). Next: cut the
 shared memory (smaller lookup tables, no second table at the window's end) and run again.
+
+## Added 2026-09-27, before the run of version 2 (two passes, smaller tables)
+
+Written after the first run (version 1: 0.82x; 1.14x on the units whose shared memory
+allowed two blocks per SM) and before any run of version 2.
+
+- Every variant bit for bit, on both models.
+- Version 2 with 11-bit tables (about 26.5 KB of shared memory, three blocks per SM on
+  an A40, as the official kernel): 1.4x the official kernel on Qwen3-8B (range 1.15-1.8).
+  Decoding twice costs less than one block per SM did, since the counting pass takes
+  about 2.8 codes per lookup.
+- 12-bit tables (about 38.5 KB, two blocks per SM): slower than 11-bit; 10-bit (about
+  20 KB): within 5% of 11-bit.
+- Version 1 again: about 0.82x, as in the first run.

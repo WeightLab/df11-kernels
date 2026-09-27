@@ -27,9 +27,9 @@ snapshot_download('$1', revision='$2', local_dir='$3', max_workers=16)" 2>&1 | t
 fetch Qwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218 $W/src8
 [ -d $W/df11_8b ] || $BIN compress $W/src8 --arch qwen3-8b -o $W/df11_8b 2>&1 | grep -v -i warn | tail -1 | tee -a "$LOG"
 log "Qwen3-8B"
-$PY bench.py --df11 $W/df11_8b --source $W/src8 --out $R/bench_qwen3-8b_$G.json 2>&1 | grep -v -i warn | tee -a "$LOG"
+$PY bench.py --df11 $W/df11_8b --source $W/src8 --variants ${VARIANTS:-2:11} --out $R/bench_qwen3-8b_$G${TAG:-}.json 2>&1 | grep -v -i warn | tee -a "$LOG"
 fetch Qwen/Qwen3-0.6B main $W/src06
 [ -d $W/df11_06 ] || $BIN compress $W/src06 --arch qwen3-4b -o $W/df11_06 2>&1 | grep -v -i warn | tail -1 | tee -a "$LOG"
 log "Qwen3-0.6B"
-$PY bench.py --df11 $W/df11_06 --source $W/src06 --out $R/bench_qwen3-0.6b_$G.json 2>&1 | grep -v -i warn | tee -a "$LOG"
+$PY bench.py --df11 $W/df11_06 --source $W/src06 --variants ${VARIANTS:-2:11} --out $R/bench_qwen3-0.6b_$G${TAG:-}.json 2>&1 | grep -v -i warn | tee -a "$LOG"
 log "ALL DONE"
