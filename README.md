@@ -106,7 +106,8 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
     VARIANTS="1:12 2:12 2:11 2:10" TAG=_v2 W=/root/w X=/root/x bash pod/run.sh   # the table above (commit 0823fe0)
 
 Needs numpy; the GPU parts need cupy, and `dfloat11` 0.5.0 (`--no-deps`) for the official
-kernel; `e2e_dfloat11.py` needs `dfloat11` 0.5.0 with its dependencies (torch, transformers).
+kernel; `e2e_dfloat11.py` needs `dfloat11` 0.5.0 with its dependencies (torch,
+transformers 4: 0.5.0 does not work with transformers 5, see `results/transformers5/`).
 
 ## How this was made
 

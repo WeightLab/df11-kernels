@@ -1,0 +1,49 @@
+# 2026-09-27T17:50:06Z, CPU only (no GPU), torch 2.14.0+cpu, dfloat11 0.5.0 wheel from PyPI; commit: see git log of this file
+# models: tiny_qwen3 (Qwen3ForCausalLM, 2 layers, hidden 2048, vocab 4096, random weights) and tmoe (Qwen3MoeForCausalLM, 2 layers, 16 experts, random weights), DF11 by df11pack 0.1.1 (--arch qwen3-8b / idx8-decode/arch/qwen3-moe.toml)
+
+## transformers 5, dense, flags: 
+ImportError: cannot import name 'no_init_weights' from 'transformers.modeling_utils' (<scratchpad>/venv/lib/python3.12/site-packages/transformers/modeling_utils.py)
+transformers 5.17.0 torch 2.14.0+cpu
+RESULT: fails at load
+Cannot find module path lines: 0
+
+## transformers 5, dense, flags: --shim
+shim: no_init_weights from transformers.initialization
+transformers 5.17.0 torch 2.14.0+cpu
+units 4
+logits identical: True kernel calls: 4
+tokens identical: True
+RESULT: works
+Cannot find module path lines: 0
+
+## transformers 5, dense, flags: --shim --mutant
+shim: no_init_weights from transformers.initialization
+transformers 5.17.0 torch 2.14.0+cpu
+units 4
+logits identical: False kernel calls: 4
+tokens identical: True
+RESULT: runs, output differs
+Cannot find module path lines: 0
+
+## transformers 4, dense, flags: 
+transformers 4.57.6 torch 2.14.0+cpu
+units 4
+logits identical: True kernel calls: 4
+tokens identical: True
+RESULT: works
+Cannot find module path lines: 0
+
+## transformers 4, moe, flags: --load-only
+transformers 4.57.6 torch 2.14.0+cpu
+units 36
+RESULT: loads
+Cannot find module path lines: 0
+
+## transformers 5, moe, flags: --shim --load-only --experts
+shim: no_init_weights from transformers.initialization
+transformers 5.17.0 torch 2.14.0+cpu
+units 4
+experts module: Qwen3MoeExperts ['gate_up_proj', 'down_proj']
+expert 0 gate weights equal to source: False fraction of equal values: 0.0
+RESULT: loads
+Cannot find module path lines: 192
