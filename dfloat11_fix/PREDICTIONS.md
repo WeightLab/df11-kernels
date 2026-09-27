@@ -15,3 +15,25 @@ For DFloat11/gemma-3-4b-it-DF11 and DFloat11/Qwen3-8B-DF11:
    between these versions (attention implementation defaults, masks).
 3. Original dfloat11 0.5.0 on transformers 5.17.0: fails at load with the
    `no_init_weights` ImportError, for both models.
+
+## Check of the first GPU run (added 2026-09-27, after the run)
+
+RTX A5000, commit 7ae394c, fix 33b25b8 (`results/dfloat11_fix/`, `run_RTX_A5000.log`).
+
+| prediction | result | |
+|---|---|---|
+| 1. fixed on 4.51.3, 4.57.6, 5.17.0: every unit and other parameter identical to the baseline | 34/34 units, 645/645 params (Gemma 3); 38/38, 145/145 (Qwen3-8B); on all three | right |
+| 2. Qwen3-8B tokens identical on all three | identical | right |
+| 2. Gemma 3 tokens identical on 4.51.3; about 70% likely on 4.57.6 and 5.17.0 | identical on all three | right |
+| 3. original 0.5.0 on 5.17.0 fails with the no_init_weights ImportError | fails so, both models | right |
+
+## Added 2026-09-27, before the second GPU run (`pod/run_dfloat11_fix2.sh`)
+
+Fix 0b1bfc5 (stage 2: fused MoE experts; the decode hook refactored).
+
+4. Small Qwen3-MoE and Mixtral (random weights, 2 layers, 8 experts), DF11 by df11pack,
+   loaded with the fixed dfloat11 on the GPU (real kernel) against transformers' own BF16
+   load: logits bit-identical and tokens identical, on 4.57.6 and 5.17.0.
+5. The official releases (Gemma-3-4B, Qwen3-8B) with 0b1bfc5 on 4.57.6 and 5.17.0: every
+   unit and parameter identical to the first run's baseline, tokens identical (the
+   refactor must not change the dense path).

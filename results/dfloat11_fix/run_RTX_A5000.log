@@ -1,0 +1,69 @@
+[20:26:47] start, commit 7ae394cae189afc18b474deda1548c3dad92122c, fix 33b25b89e5d7789e1819ab5b0c35fb3bad218532; NVIDIA RTX A5000, 580.159.04
+[20:27:54] gemma-3-4b-it-DF11, dfloat11 original, transformers 4.51.3
+  import pkg_resources
+{'repo': 'DFloat11/gemma-3-4b-it-DF11', 'date': '2026-09-27T20:27:56Z', 'gpu': 'NVIDIA RTX A5000', 'torch': '2.9.1+cu128', 'transformers': '4.51.3', 'python': '3.12.3', 'dfloat11': 'original 0.5.0'}
+Total model size: 7.9450 GB
+Allocated 94371840 bf16 on device cuda:0
+34 units, 645 other params; 'Lossless compression reduces file size without losing any original data; it works by identifying and eliminating redundancies in the file.  When the compressed file is decompressed, it perfectly resto'
+[20:28:44] gemma-3-4b-it-DF11, dfloat11 fixed, transformers 4.51.3
+{'repo': 'DFloat11/gemma-3-4b-it-DF11', 'date': '2026-09-27T20:28:46Z', 'gpu': 'NVIDIA RTX A5000', 'torch': '2.9.1+cu128', 'transformers': '4.51.3', 'python': '3.12.3', 'dfloat11': 'fixed'}
+Total model size: 7.9450 GB
+Allocated 94371840 bf16 on device cuda:0
+34 units, 645 other params; 'Lossless compression reduces file size without losing any original data; it works by identifying and eliminating redundancies in the file.  When the compressed file is decompressed, it perfectly resto'
+[20:29:21] gemma-3-4b-it-DF11, dfloat11 fixed, transformers 4.57.6
+`torch_dtype` is deprecated! Use `dtype` instead!
+Total model size: 7.9450 GB
+Allocated 94371840 bf16 on device cuda:0
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+34 units, 645 other params; 'Lossless compression reduces file size without losing any original data; it works by identifying and eliminating redundancies in the file.  When the compressed file is decompressed, it perfectly resto'
+[20:29:59] gemma-3-4b-it-DF11, dfloat11 fixed, transformers 5.17.0
+{'repo': 'DFloat11/gemma-3-4b-it-DF11', 'date': '2026-09-27T20:30:03Z', 'gpu': 'NVIDIA RTX A5000', 'torch': '2.9.1+cu128', 'transformers': '5.17.0', 'python': '3.12.3', 'dfloat11': 'fixed'}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Total model size: 7.9450 GB
+Allocated 94371840 bf16 on device cuda:0
+34 units, 645 other params; 'Lossless compression reduces file size without losing any original data; it works by identifying and eliminating redundancies in the file.  When the compressed file is decompressed, it perfectly resto'
+[20:30:38] gemma-3-4b-it-DF11, dfloat11 original, transformers 5.17.0
+    model = DFloat11Model.from_pretrained(a.repo, device="cuda")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/x/venv-5.17.0/lib/python3.12/site-packages/dfloat11/dfloat11.py", line 410, in from_pretrained
+    from transformers.modeling_utils import no_init_weights
+ImportError: cannot import name 'no_init_weights' from 'transformers.modeling_utils' (/root/x/venv-5.17.0/lib/python3.12/site-packages/transformers/modeling_utils.py)
+gemma-3-4b-it-DF11: dfloat11 fixed, transformers 4.51.3: units 34/34 decoded identical: True; other params 645/645 identical: True; tokens identical: True
+gemma-3-4b-it-DF11: dfloat11 fixed, transformers 4.57.6: units 34/34 decoded identical: True; other params 645/645 identical: True; tokens identical: True
+gemma-3-4b-it-DF11: dfloat11 fixed, transformers 5.17.0: units 34/34 decoded identical: True; other params 645/645 identical: True; tokens identical: True
+gemma-3-4b-it-DF11: dfloat11 original 0.5.0, transformers 5.17.0: load error: ImportError: cannot import name 'no_init_weights' from 'transformers.modeling_utils' (/root/x/venv-5.17.0/lib/python3.12/site-packages/transformers/modeling_uti
+[20:30:43] Qwen3-8B-DF11, dfloat11 original, transformers 4.51.3
+{'repo': 'DFloat11/Qwen3-8B-DF11', 'date': '2026-09-27T20:30:45Z', 'gpu': 'NVIDIA RTX A5000', 'torch': '2.9.1+cu128', 'transformers': '4.51.3', 'python': '3.12.3', 'dfloat11': 'original 0.5.0'}
+Total model size: 11.1565 GB
+Allocated 622329856 bf16 on device cuda:0
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+38 units, 145 other params; "<think>\nOkay, the user wants me to explain lossless compression in two sentences. Let me start by recalling what lossless compression is. It's a method of reducing file size without losing any data. S"
+[20:31:35] Qwen3-8B-DF11, dfloat11 fixed, transformers 4.51.3
+{'repo': 'DFloat11/Qwen3-8B-DF11', 'date': '2026-09-27T20:31:37Z', 'gpu': 'NVIDIA RTX A5000', 'torch': '2.9.1+cu128', 'transformers': '4.51.3', 'python': '3.12.3', 'dfloat11': 'fixed'}
+Total model size: 11.1565 GB
+Allocated 622329856 bf16 on device cuda:0
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+38 units, 145 other params; "<think>\nOkay, the user wants me to explain lossless compression in two sentences. Let me start by recalling what lossless compression is. It's a method of reducing file size without losing any data. S"
+[20:32:25] Qwen3-8B-DF11, dfloat11 fixed, transformers 4.57.6
+Total model size: 11.1565 GB
+Allocated 622329856 bf16 on device cuda:0
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+38 units, 145 other params; "<think>\nOkay, the user wants me to explain lossless compression in two sentences. Let me start by recalling what lossless compression is. It's a method of reducing file size without losing any data. S"
+[20:33:15] Qwen3-8B-DF11, dfloat11 fixed, transformers 5.17.0
+{'repo': 'DFloat11/Qwen3-8B-DF11', 'date': '2026-09-27T20:33:18Z', 'gpu': 'NVIDIA RTX A5000', 'torch': '2.9.1+cu128', 'transformers': '5.17.0', 'python': '3.12.3', 'dfloat11': 'fixed'}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Total model size: 11.1565 GB
+Allocated 622329856 bf16 on device cuda:0
+38 units, 145 other params; "<think>\nOkay, the user wants me to explain lossless compression in two sentences. Let me start by recalling what lossless compression is. It's a method of reducing file size without losing any data. S"
+[20:34:06] Qwen3-8B-DF11, dfloat11 original, transformers 5.17.0
+    model = DFloat11Model.from_pretrained(a.repo, device="cuda")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/x/venv-5.17.0/lib/python3.12/site-packages/dfloat11/dfloat11.py", line 410, in from_pretrained
+    from transformers.modeling_utils import no_init_weights
+ImportError: cannot import name 'no_init_weights' from 'transformers.modeling_utils' (/root/x/venv-5.17.0/lib/python3.12/site-packages/transformers/modeling_utils.py)
+Qwen3-8B-DF11: dfloat11 fixed, transformers 4.51.3: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: True
+Qwen3-8B-DF11: dfloat11 fixed, transformers 4.57.6: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: True
+Qwen3-8B-DF11: dfloat11 fixed, transformers 5.17.0: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: True
+Qwen3-8B-DF11: dfloat11 original 0.5.0, transformers 5.17.0: load error: ImportError: cannot import name 'no_init_weights' from 'transformers.modeling_utils' (/root/x/venv-5.17.0/lib/python3.12/site-packages/transformers/modeling_uti
+[20:34:12] ALL DONE

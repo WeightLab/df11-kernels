@@ -1,0 +1,14 @@
+# 2026-09-27T20:37:52Z, CPU, torch 2.14.0+cpu; DFloat11 branch fix/transformers-compat, uncommitted stage-2 changes on top of 33b25b8
+unchanged, gemma3 v4.57.6: RESULT: works
+unchanged, gemma3 v5.17.0: RESULT: works
+unchanged, moe v5.17.0: RESULT: works
+unchanged, qwen3 v5.17.0: RESULT: works
+CAUGHT  4.x renamings ignored: fails in ['gemma3 v4.57.6']
+CAUGHT  5.x renamings ignored: fails in ['gemma3 v5.17.0']
+CAUGHT  expert written to the next slot: fails in ['moe v5.17.0']
+CAUGHT  gate and up swapped: fails in ['moe v5.17.0']
+CAUGHT  expert weights not copied: fails in ['moe v5.17.0']
+CAUGHT  experts hook not registered: fails in ['moe v5.17.0']
+CAUGHT  expert index taken from the wrong part: fails in ['moe v5.17.0']
+CAUGHT  source shapes not checked: fails in ['moe v5.17.0']
+all mutants caught
