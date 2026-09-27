@@ -1,0 +1,308 @@
+"""Decoders for standard DFloat11 files. Df11Fast is ours; Df11Official launches the
+official kernel (decode.ptx from the dfloat11 package) exactly as dfloat11 0.5.0 does,
+for comparisons. _target, _launch, time_kernel and Df11Official are copied from
+../idx8-decode/kernels.py.
+
+Df11Fast: a faster decoder for standard DFloat11 files: same inputs as DFloat11's own kernel
+(decode.cu: luts, encoded_exponent, sign_mantissa, output_positions, gaps), same output,
+bit for bit. df11dec.py is its CPU reference.
+
+What differs from decode.cu (Apache-2.0, LeanModels/DFloat11), which this does not copy:
+- each window is decoded once, not twice (decode.cu counts, then decodes again): the
+  exponents go to a per-thread row in shared memory while they are counted;
+- up to three codes per 12-bit lookup (units.multi_lut), with units.multi_lut_prefix to
+  keep only the codes that start inside the window; DF11's tables for longer codes;
+- a warp-shuffle prefix sum instead of a scan over shared memory;
+- sign/mantissa bytes are read in a coalesced write-out, four weights per 8-byte store,
+  instead of by each thread at its own position.
+The grouping is the format's: one thread per 8-byte window, 512 windows per CUDA block,
+the block's first output at output_positions[block].
+"""
+import math
+
+import cupy as cp
+import numpy as np
+
+from tables import multi_lut, multi_lut_prefix
+
+_max_shared = {}
+
+
+def _target(unit, out):
+    """Where to decode: the caller's buffer (any CUDA array of >= n uint16, e.g. a
+    torch tensor via DLPack), or the unit's own, allocated on first use only."""
+    if out is not None:
+        return out
+    if unit._out is None:
+        unit._out = cp.empty(unit.n, cp.uint16)
+    return unit._out
+
+
+def _launch(fn, grid, block, args, shared, stream):
+    if shared > 48 * 1024 and _max_shared.get(id(fn), 0) < shared:
+        fn.max_dynamic_shared_size_bytes = shared   # opt in above the 48 KB default
+        _max_shared[id(fn)] = shared
+    if stream is None:
+        fn(grid, block, args, shared_mem=shared)
+    else:
+        with stream:
+            fn(grid, block, args, shared_mem=shared)
+
+
+def time_kernel(fn, repeat=20, warmup=3):
+    """(median, minimum) kernel time in milliseconds, measured with CUDA events."""
+    for _ in range(warmup):
+        fn()
+    cp.cuda.Device().synchronize()
+    times = []
+    for _ in range(repeat):
+        a, b = cp.cuda.Event(), cp.cuda.Event()
+        a.record()
+        fn()
+        b.record()
+        b.synchronize()
+        times.append(cp.cuda.get_elapsed_time(a, b))
+    return float(np.median(times)), float(np.min(times))
+
+
+SRC = r'''
+typedef unsigned int u32;
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef long long i64;
+typedef unsigned long long u64;
+
+__device__ __forceinline__ u32 bswap32(u32 x) { return __byte_perm(x, 0, 0x0123); }
+
+extern "C" __global__ void df11_decode_fast(
+    const u8*  __restrict__ luts, int n_luts,
+    const u8*  __restrict__ codes, i64 n_bytes,
+    const u8*  __restrict__ sign_mantissa,
+    const u32* __restrict__ position_offsets,
+    const u8*  __restrict__ gaps,
+    u16* __restrict__ outputs, i64 n_elements,
+    const u32* __restrict__ mlut, const u16* __restrict__ mcum,
+    int row_len, int stage_len)
+{
+    constexpr int MS = 3;
+    extern __shared__ __align__(16) u8 smem[];
+    const int T = blockDim.x, tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
+    const int lut_bytes = n_luts * 256;
+    u32* s_mlut = (u32*)smem;                                   // 16 KiB
+    u16* s_mcum = (u16*)(smem + 4096 * 4);                      // 8 KiB
+    int* s_warp = (int*)(smem + 4096 * 6);                      // 32 x 4 bytes
+    u8*  s_lut  = smem + 4096 * 6 + 128;
+    u8*  s_row  = s_lut + ((lut_bytes + 15) & ~15);
+    u8*  s_stage = s_row + ((T * row_len + 15) & ~15);
+    for (int k = tid; k < 4096; k += T) { s_mlut[k] = mlut[k]; s_mcum[k] = mcum[k]; }
+    for (int k = tid; k < lut_bytes; k += T) s_lut[k] = luts[k];
+    const u8* s_lens = s_lut + lut_bytes - 256;
+
+    // This thread's window: 8 bytes, and 4 more for the last code (big-endian bits).
+    const i64 t = (i64)blockIdx.x * T + tid;
+    const i64 b0 = t * 8;
+    u64 hi = 0;
+    u32 margin = 0;
+    if (b0 + 12 <= n_bytes) {
+        const u32 w0 = *(const u32*)(codes + b0), w1 = *(const u32*)(codes + b0 + 4);
+        hi = ((u64)bswap32(w0) << 32) | bswap32(w1);
+        margin = bswap32(*(const u32*)(codes + b0 + 8));
+    } else {
+        for (int j = 0; j < 12; ++j) {
+            const u32 v = (b0 + j < n_bytes) ? codes[b0 + j] : 0u;
+            if (j < 8) hi |= (u64)v << (56 - 8 * j); else margin |= v << (24 - 8 * (j - 8));
+        }
+    }
+    const i64 gi = t * 5 / 8;
+    const u32 two = ((u32)gaps[gi] << 8) | gaps[gi + 1];        // gaps is padded (decode.cu reads it too)
+    const int gap = (two >> (11 - (int)(t * 5 % 8))) & 0x1F;
+    __syncthreads();                                            // tables loaded
+
+    // Decode every code that starts in [gap, 64) of the window, once, into the row.
+    u8* row = s_row + tid * row_len;
+    int cnt = 0;
+    if (b0 < n_bytes) {
+        u64 buf = hi << gap;
+        int nb = 64 - gap, pos = gap;
+        bool refilled = false;
+        while (pos < 64) {
+            if (nb < 32 && !refilled) { buf |= (u64)margin << (32 - nb); nb += 32; refilled = true; }
+            const u32 x = (u32)(buf >> 52);
+            const u32 m = s_mlut[x];
+            int k = (int)(m >> 28);
+            if (k) {
+                int l = (int)(m >> 24) & 15;
+                if (pos + l > 64) {                             // keep the codes that start inside
+                    const u32 c = s_mcum[x];
+                    const int l1 = c & 15, l12 = (c >> 4) & 15;
+                    int kk = 1, step = l1;
+                    if (k >= 2 && pos + l1 < 64) { kk = 2; step = l12; }
+                    if (k >= 3 && pos + l12 < 64) { kk = 3; step = l; }
+                    k = kk; l = step;
+                }
+                #pragma unroll
+                for (int j = 0; j < MS; ++j) row[cnt + j] = (u8)(m >> (8 * j));
+                buf <<= l; nb -= l; pos += l; cnt += k;
+                continue;
+            }
+            const u32 w = (u32)(buf >> 32);
+            int table = 0, shift = 24;
+            u8 v = s_lut[(w >> 24) & 0xFF];
+            while (v >= 240 && shift > 0) {
+                table = 256 - v;
+                shift -= 8;
+                v = s_lut[table * 256 + ((w >> shift) & 0xFF)];
+            }
+            const int l = s_lens[v];
+            row[cnt++] = v;
+            buf <<= l; nb -= l; pos += l;
+        }
+    }
+
+    // Exclusive prefix sum of the counts over the block (warp shuffles, then warp totals).
+    int incl = cnt;
+    #pragma unroll
+    for (int o = 1; o < 32; o <<= 1) {
+        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        if (lane >= o) incl += v;
+    }
+    if (lane == 31) s_warp[warp] = incl;
+    __syncthreads();
+    if (warp == 0) {
+        const int nw = T >> 5;
+        int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
+        #pragma unroll
+        for (int o = 1; o < 32; o <<= 1) {
+            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            if (lane >= o) winc += v;
+        }
+        if (lane < nw) s_warp[lane] = winc - wv;                // exclusive warp offsets
+    }
+    __syncthreads();
+    const int ex = s_warp[warp] + incl - cnt;
+
+    // The block writes outputs [first, last): last = min(next group's first, n_elements).
+    const i64 first = position_offsets[blockIdx.x];
+    const i64 last = min((i64)position_offsets[blockIdx.x + 1], n_elements);
+    const int n_out = (int)max((i64)0, last - first);
+    for (int j = 0; j < cnt; ++j) {
+        const int idx = ex + j;
+        if (idx < n_out && idx < stage_len) s_stage[idx] = row[j];
+    }
+    __syncthreads();
+
+    // Coalesced write-out: a scalar head up to a multiple of 4 outputs, then four per step.
+    const int head = min(n_out, (int)((4 - (first & 3)) & 3));
+    if (tid < head) {
+        const u32 sm = sign_mantissa[first + tid];
+        outputs[first + tid] = (u16)(((sm & 0x80) << 8) | ((u32)s_stage[tid] << 7) | (sm & 0x7F));
+    }
+    for (int k = head + tid * 4; k < n_out; k += T * 4) {
+        const i64 g = first + k;                                // a multiple of 4
+        if (k + 4 <= n_out) {
+            const u32 sm4 = *(const u32*)(sign_mantissa + g);
+            u64 o = 0;
+            #pragma unroll
+            for (int j = 0; j < 4; ++j) {
+                const u32 sm = (sm4 >> (8 * j)) & 0xFF;
+                o |= (u64)(((sm & 0x80) << 8) | ((u32)s_stage[k + j] << 7) | (sm & 0x7F)) << (16 * j);
+            }
+            *(u64*)(outputs + g) = o;
+        } else {
+            for (int j = 0; k + j < n_out; ++j) {
+                const u32 sm = sign_mantissa[g + j];
+                outputs[g + j] = (u16)(((sm & 0x80) << 8) | ((u32)s_stage[k + j] << 7) | (sm & 0x7F));
+            }
+        }
+    }
+}
+'''
+
+_mod, _fns = None, {}
+
+
+def kernel(name="df11_decode_fast"):
+    global _mod
+    if _mod is None:
+        _mod = cp.RawModule(code=SRC, backend="nvrtc", options=("-std=c++14",))
+    if name not in _fns:
+        _fns[name] = _mod.get_function(name)
+    return _fns[name]
+
+
+class Df11Fast:
+    """A standard DF11 unit (its five fields, as numpy arrays) on the GPU, decoded by
+    df11_decode_fast. 512 threads per block, as the format's output_positions require."""
+    THREADS = 512
+
+    def __init__(self, t):
+        luts = t["luts"]
+        self.n_luts = luts.size // 256
+        self.luts = cp.asarray(luts)
+        enc = t["encoded_exponent"]
+        self.n_bytes = enc.size
+        self.codes = cp.asarray(enc)
+        self.sm = cp.asarray(t["sign_mantissa"])
+        op = t["output_positions"].view("<u4")
+        self.op = cp.asarray(op)
+        g = t["gaps"]
+        self.gaps = cp.asarray(np.concatenate([g, np.zeros(2, np.uint8)]))   # decode.cu reads one byte past
+        self.n = t["sign_mantissa"].size
+        self.mlut = cp.asarray(multi_lut(luts, 3))
+        self.mcum = cp.asarray(multi_lut_prefix(luts))
+        lens = luts.reshape(-1, 256)[-1]
+        sym = {int(v) for v in luts.reshape(-1, 256)[:-1].ravel() if v < 240}
+        lmin = min(int(lens[s]) for s in sym if lens[s] > 0)
+        self.row_len = math.ceil(64 / lmin) + 3                 # codes starting in 64 bits, + spare for 3-code writes
+        self.stage_len = int((op[1:].astype(np.int64) - op[:-1]).max())
+        self.grid = (op.size - 1,)
+        self.shared = (4096 * 6 + 128 + ((self.n_luts * 256 + 15) & ~15)
+                       + ((self.THREADS * self.row_len + 15) & ~15) + self.stage_len)
+        self._out = None
+
+    def decode(self, out=None, stream=None):
+        if out is None:
+            if self._out is None:
+                self._out = cp.empty(self.n, cp.uint16)
+            out = self._out
+        _launch(kernel(), self.grid, (self.THREADS,),
+                (self.luts, np.int32(self.n_luts), self.codes, np.int64(self.n_bytes), self.sm, self.op,
+                 self.gaps, out, np.int64(self.n), self.mlut, self.mcum, np.int32(self.row_len),
+                 np.int32(self.stage_len)), self.shared, stream)
+        return out
+
+
+class Df11Official:
+    """A DF11 unit resident on the GPU, decoded by the official kernel with the
+    official launch configuration (dfloat11 0.5.0, get_hook)."""
+    THREADS, BYTES_PER_THREAD = 512, 8
+    _decode = None
+
+    def __init__(self, t):
+        if Df11Official._decode is None:
+            # Locate the file without importing the package: importing
+            # dfloat11 pulls in torch and transformers, which are not needed.
+            import importlib.util, os
+            spec = importlib.util.find_spec("dfloat11")
+            ptx = os.path.join(os.path.dirname(spec.origin), "decode.ptx")
+            Df11Official._decode = cp.RawModule(path=ptx).get_function("decode")
+        op = t["output_positions"].view("<u4")
+        self.n_luts = t["luts"].size // 256
+        self.luts = cp.asarray(t["luts"])
+        self.enc = cp.asarray(t["encoded_exponent"])
+        self.sm = cp.asarray(t["sign_mantissa"])
+        self.op = cp.asarray(t["output_positions"])
+        self.gaps = cp.asarray(t["gaps"])
+        self.n = t["sign_mantissa"].size
+        self.n_bytes = t["encoded_exponent"].size
+        self._out = None
+        self.grid = (math.ceil(self.n_bytes / (self.THREADS * self.BYTES_PER_THREAD)),)
+        self.shared = self.THREADS * 4 + 4 + int((op[1:].astype(np.int64) - op[:-1]).max()) * 2
+
+    def decode(self, out=None, stream=None):
+        o = _target(self, out)
+        _launch(Df11Official._decode, self.grid, (self.THREADS,),
+                (self.luts, self.enc, self.sm, self.op, self.gaps, o,
+                 np.uint32(self.n_luts), np.uint32(self.n_bytes), np.uint32(self.n)),
+                self.shared, stream)
+        return o
