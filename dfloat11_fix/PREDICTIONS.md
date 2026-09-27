@@ -37,3 +37,21 @@ Fix 0b1bfc5 (stage 2: fused MoE experts; the decode hook refactored).
 5. The official releases (Gemma-3-4B, Qwen3-8B) with 0b1bfc5 on 4.57.6 and 5.17.0: every
    unit and parameter identical to the first run's baseline, tokens identical (the
    refactor must not change the dense path).
+
+## Check of the second GPU run (added 2026-09-27, after the run)
+
+GeForce RTX 3090 (Community Cloud; no A5000 was available), commit c063613, fix 0b1bfc5
+(`results/dfloat11_fix2/`, `run_GeForce_RTX_3090.log`).
+
+| prediction | result | |
+|---|---|---|
+| 4. small Qwen3-MoE and Mixtral: logits bit-identical and tokens identical to transformers' BF16 load, 4.57.6 and 5.17.0 | all four: logits identical (max difference 0.0), tokens identical | right |
+| 5. official releases with 0b1bfc5: units and parameters identical to the first run's baseline | 34/34 + 645/645 (Gemma 3), 38/38 + 145/145 (Qwen3-8B), both versions | right |
+| 5. tokens identical to the first run's baseline | Gemma 3 identical; Qwen3-8B different | wrong |
+
+The Qwen3-8B miss comes from comparing two GPUs, not from the fix: the baseline was run
+on the RTX A5000 and this run on an RTX 3090. Run on the same RTX 3090 afterwards, the
+original dfloat11 0.5.0 on transformers 4.51.3 gives exactly the tokens of the fixed
+version on 4.57.6 and 5.17.0, and its own tokens differ from its A5000 run, with every
+weight byte-identical in all of them (`Qwen3-8B-DF11_original_4.51.3.json` in both
+result directories). The prediction should have compared tokens on the same GPU only.

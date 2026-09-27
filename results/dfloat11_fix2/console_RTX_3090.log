@@ -1,0 +1,34 @@
+[20:58:45] start, commit c063613ae920dc9d3be77869b99393c41725ea52, fix 0b1bfc5a1a5f28dcdfe725caa20b9f9def6cd234; NVIDIA GeForce RTX 3090, 570.211.01
+[20:59:55] smoe, dfloat11 fixed, transformers 4.57.6
+Total model size: 0.0055 GB
+Allocated 1048576 bf16 on device cuda:0
+{"source": "smoe", "date": "2026-09-27T20:59:57Z", "gpu": "NVIDIA GeForce RTX 3090", "torch": "2.9.1+cu128", "transformers": "4.57.6", "dfloat11": "fixed", "logits_identical": true, "max_abs_diff": 0.0, "tokens_identical": true, "df11_units": 20}
+[21:00:00] smix, dfloat11 fixed, transformers 4.57.6
+The attention mask and the pad token id were not set. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+Setting `pad_token_id` to `eos_token_id`:2 for open-end generation.
+{"source": "smix", "date": "2026-09-27T21:00:02Z", "gpu": "NVIDIA GeForce RTX 3090", "torch": "2.9.1+cu128", "transformers": "4.57.6", "dfloat11": "fixed", "logits_identical": true, "max_abs_diff": 0.0, "tokens_identical": true, "df11_units": 20}
+[21:00:05] smoe, dfloat11 fixed, transformers 5.17.0
+Total model size: 0.0055 GB
+Allocated 1048576 bf16 on device cuda:0
+{"source": "smoe", "date": "2026-09-27T21:00:08Z", "gpu": "NVIDIA GeForce RTX 3090", "torch": "2.9.1+cu128", "transformers": "5.17.0", "dfloat11": "fixed", "logits_identical": true, "max_abs_diff": 0.0, "tokens_identical": true, "df11_units": 20}
+[21:00:10] smix, dfloat11 fixed, transformers 5.17.0
+Total model size: 0.0055 GB
+Allocated 1048576 bf16 on device cuda:0
+{"source": "smix", "date": "2026-09-27T21:00:13Z", "gpu": "NVIDIA GeForce RTX 3090", "torch": "2.9.1+cu128", "transformers": "5.17.0", "dfloat11": "fixed", "logits_identical": true, "max_abs_diff": 0.0, "tokens_identical": true, "df11_units": 20}
+[21:00:16] gemma-3-4b-it-DF11, dfloat11 fixed, transformers 4.57.6
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+34 units, 645 other params; 'Lossless compression reduces file size without losing any original data; it works by identifying and eliminating redundancies in the file.  When the compressed file is decompressed, it perfectly resto'
+[21:02:32] gemma-3-4b-it-DF11, dfloat11 fixed, transformers 5.17.0
+Allocated 94371840 bf16 on device cuda:0
+34 units, 645 other params; 'Lossless compression reduces file size without losing any original data; it works by identifying and eliminating redundancies in the file.  When the compressed file is decompressed, it perfectly resto'
+gemma-3-4b-it-DF11: dfloat11 fixed, transformers 4.57.6: units 34/34 decoded identical: True; other params 645/645 identical: True; tokens identical: True
+gemma-3-4b-it-DF11: dfloat11 fixed, transformers 5.17.0: units 34/34 decoded identical: True; other params 645/645 identical: True; tokens identical: True
+[21:03:00] Qwen3-8B-DF11, dfloat11 fixed, transformers 4.57.6
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+38 units, 145 other params; '<think>\nOkay, the user wants me to explain lossless compression in two sentences. Let me start by recalling what I know. Lossless compression is a method to reduce file size without losing any data. I'
+[21:07:17] Qwen3-8B-DF11, dfloat11 fixed, transformers 5.17.0
+Allocated 622329856 bf16 on device cuda:0
+38 units, 145 other params; '<think>\nOkay, the user wants me to explain lossless compression in two sentences. Let me start by recalling what I know. Lossless compression is a method to reduce file size without losing any data. I'
+Qwen3-8B-DF11: dfloat11 fixed, transformers 4.57.6: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: False
+Qwen3-8B-DF11: dfloat11 fixed, transformers 5.17.0: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: False
+[21:08:02] ALL DONE
