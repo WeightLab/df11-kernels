@@ -85,9 +85,9 @@ def main():
         torch.cuda.reset_peak_memory_stats()
         model = DFloat11Model.from_pretrained(a.df11, device="cuda").eval()
         r = measure(model, ids, a.new, a.repeat)
+        r["gpu_peak_GB"] = torch.cuda.max_memory_allocated() / 1e9   # before check_weights' buffers
         if mode == "new":
             r["weights"] = check_weights(model, a.bits)
-        r["gpu_peak_GB"] = torch.cuda.max_memory_allocated() / 1e9
         rows[mode] = r
         print(mode, json.dumps({k: v for k, v in r.items() if k != "tokens"}), flush=True)
         del model
