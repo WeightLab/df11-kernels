@@ -79,6 +79,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
     DF11_DIR=<df11pack output> SOURCE_DIR=<source model> python -m unittest -v test_reference
     python bench.py --df11 DIR --source DIR --out results/X.json        # needs a CUDA GPU
     W=/root/w X=/root/x bash pod/run.sh                                  # on a rented GPU
+    VARIANTS="1:12 2:12 2:11 2:10" TAG=_v2 W=/root/w X=/root/x bash pod/run.sh   # the table above (commit 0823fe0)
 
 Needs numpy; the GPU parts need cupy, and `dfloat11` 0.5.0 (`--no-deps`) for the official
 kernel.

@@ -55,5 +55,5 @@ variant and the official kernel were timed in the same run
 | 12-bit slower than 11-bit; 10-bit within 5% of 11-bit | 12-bit 1.30x; 10-bit 1.56x (+0.8%) | right |
 | version 1 again about 0.82x | 0.87x | right |
 
-Shared memory per block, one layer unit: {'1:12': 55474, '2:12': 37554, '2:11': 25266, '2:10': 19122}. Qwen3-0.6B: version 2, 11-bit,
-1.47x.
+Shared memory per block (Qwen3-8B, model.layers.3): version 1 55,474 bytes; version 2 with
+12-, 11- and 10-bit tables 37,554, 25,266 and 19,122. Qwen3-0.6B: version 2, 11-bit, 1.47x.
