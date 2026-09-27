@@ -1,0 +1,86 @@
+# 2026-09-27T19:53:20Z, CPU, torch 2.14.0+cpu. dfloat11 'original' = 0.5.0 wheel; 'fixed' = LeanModels/DFloat11 4577338 + the local fix/transformers-compat changes.
+# Tiny random-weight models: qwen3 (dense, 2 layers), gemma3 (Gemma3ForConditionalGeneration, 2 text layers, saved and compressed with transformers 4.51.3 + dfloat11 0.5.0, the layout of the official releases), qwen3-moe (2 layers, 16 experts, df11pack 0.1.1).
+## dfloat11 original, transformers 4.51.3, qwen3 
+units in files 4 units found in the model 4
+logits identical: True kernel calls: 4
+tokens identical: True
+RESULT: works
+## dfloat11 original, transformers 4.51.3, gemma3 
+units in files 2 units found in the model 2
+logits identical: True kernel calls: 2
+tokens identical: True
+RESULT: works
+## dfloat11 original, transformers 4.51.3, qwen3-moe 
+units in files 36 units found in the model 36
+RESULT: loads
+## dfloat11 original, transformers 4.57.6, qwen3 
+units in files 4 units found in the model 4
+logits identical: True kernel calls: 4
+tokens identical: True
+RESULT: works
+## dfloat11 original, transformers 4.57.6, gemma3 
+KeyError: "attribute 'mm_input_projection_weight' already exists"
+RESULT: fails at load
+## dfloat11 original, transformers 4.57.6, qwen3-moe 
+units in files 36 units found in the model 36
+RESULT: loads
+## dfloat11 original, transformers 5.17.0, qwen3 (import shim)
+units in files 4 units found in the model 4
+logits identical: True kernel calls: 4
+tokens identical: True
+RESULT: works
+## dfloat11 original, transformers 5.17.0, gemma3 (import shim)
+units in files 2 units found in the model 0
+logits identical: False kernel calls: 0
+tokens identical: False
+RESULT: runs, output differs
+## dfloat11 original, transformers 5.17.0, qwen3-moe (import shim)
+units in files 36 units found in the model 4
+RESULT: loads
+## dfloat11 fixed, transformers 4.51.3, qwen3 
+units in files 4 units found in the model 4
+logits identical: True kernel calls: 4
+tokens identical: True
+RESULT: works
+## dfloat11 fixed, transformers 4.51.3, gemma3 
+units in files 2 units found in the model 2
+logits identical: True kernel calls: 2
+tokens identical: True
+RESULT: works
+## dfloat11 fixed, transformers 4.51.3, qwen3-moe 
+units in files 36 units found in the model 36
+RESULT: loads
+## dfloat11 fixed, transformers 4.57.6, qwen3 
+units in files 4 units found in the model 4
+logits identical: True kernel calls: 4
+tokens identical: True
+RESULT: works
+## dfloat11 fixed, transformers 4.57.6, gemma3 
+units in files 2 units found in the model 2
+logits identical: True kernel calls: 2
+tokens identical: True
+RESULT: works
+## dfloat11 fixed, transformers 4.57.6, qwen3-moe 
+units in files 36 units found in the model 36
+RESULT: loads
+## dfloat11 fixed, transformers 5.17.0, qwen3 
+units in files 4 units found in the model 4
+logits identical: True kernel calls: 4
+tokens identical: True
+RESULT: works
+## dfloat11 fixed, transformers 5.17.0, gemma3 
+units in files 2 units found in the model 2
+logits identical: True kernel calls: 2
+tokens identical: True
+RESULT: works
+## dfloat11 fixed, transformers 5.17.0, qwen3-moe 
+ValueError: 192 tensor(s) of the DFloat11 checkpoint could not be loaded into Qwen3MoeForCausalLM; the model would run with uninitialized weights:
+  model.layers.0.mlp.experts.9.split_positions: this transformers version converts it into another layout (for example MoE experts fused into one tensor), which DFloat11 does not support yet
+  model.layers.0.mlp.experts.9.encoded_exponent: this transformers version converts it into another layout (for example MoE experts fused into one tensor), which DFloat11 does not support yet
+  model.layers.0.mlp.experts.9.gaps: this transformers version converts it into another layout (for example MoE experts fused into one tensor), which DFloat11 does not support yet
+  model.layers.0.mlp.experts.9.luts: this transformers version converts it into another layout (for example MoE experts fused into one tensor), which DFloat11 does not support yet
+  model.layers.0.mlp.experts.9.output_positions: this transformers version converts it into another layout (for example MoE experts fused into one tensor), which DFloat11 does not support yet
+## mutant: dfloat11 fixed, transformers 5.17.0, gemma3, stand-in writes one wrong bit per unit
+logits identical: False kernel calls: 2
+tokens identical: False
+RESULT: runs, output differs

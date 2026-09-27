@@ -21,8 +21,9 @@ class Dev:
 
 cur = {}
 def fake_decode(grid, block, shared_mem, args):
-    m = cur["module"]
-    ref = cur["expected"][cur["names"][id(m)]]
+    # the unit is identified by its encoded bitstream's address (args[1]), so units decoded
+    # outside a per-module hook (fused MoE experts) are covered too
+    ref = cur["expected"][cur["by_ptr"][args[1]]]
     assert args[8] == ref.size, (args[8], ref.size)
     if "--mutant" in sys.argv:   # one weight off by one bit
         ref = ref.copy(); ref[123] ^= 1
@@ -55,24 +56,45 @@ def get_hook(tpb, bpt):
     return h
 D.get_hook = get_hook
 
+import glob
 from safetensors import safe_open
 src = {}
-with safe_open(f"{SRC}/model.safetensors", "pt") as f:
-    for k in f.keys():
-        src[k] = f.get_tensor(k).view(torch.int16).numpy().reshape(-1)
+for fn in glob.glob(f"{SRC}/*.safetensors"):
+    with safe_open(fn, "pt") as f:
+        for k in f.keys():
+            src[k] = f.get_tensor(k).view(torch.int16).numpy().reshape(-1)
 pattern = json.load(open(f"{DF11}/config.json"))["dfloat11_config"]["pattern_dict"]
+encoded = {}   # DF11 unit name in the files -> its encoded_exponent
+for fn in glob.glob(f"{DF11}/*.safetensors"):
+    with safe_open(fn, "pt") as f:
+        for k in f.keys():
+            if k.endswith(".encoded_exponent"):
+                encoded[k.rpartition(".")[0]] = f.get_tensor(k)
 
 stage = "load"
 try:
-    model = DFloat11Model.from_pretrained(DF11, device="cpu")
+    if "--offload" in sys.argv:   # dfloat11's CPU offloading (pin_memory needs CUDA)
+        model = DFloat11Model.from_pretrained(DF11, device="cpu", cpu_offload=True, pin_memory=False)
+    else:
+        model = DFloat11Model.from_pretrained(DF11, device="cpu")
+    # Each unit's module is found by its content (the encoded_exponent buffer it holds),
+    # not by name, so the check does not depend on the renaming under test.
     names, expected = {}, {}
     for name, m in model.named_modules():
-        for pat, attrs in pattern.items():
-            if re.fullmatch(pat, name) and any(k.startswith(name + ".") for k in src):
-                names[id(m)] = name
-                expected[name] = np.concatenate([src[f"{name}.{a}.weight"] for a in attrs]) if attrs else src[f"{name}.weight"]
+        buf = getattr(m, "encoded_exponent", None)
+        if buf is None:
+            buf = getattr(m, "offloaded_tensors", {}).get("encoded_exponent")
+        if buf is None:
+            continue
+        unit = next((u for u, e in encoded.items() if e.shape == buf.shape and torch.equal(e, buf)), None)
+        attrs = next((a for pat, a in pattern.items() if re.fullmatch(pat, unit)), None) if unit else None
+        if unit is None or attrs is None or not all(f"{unit}.{a}.weight" in src for a in attrs) and attrs:
+            continue
+        names[id(m)] = unit
+        cur.setdefault("by_ptr", {})[buf.data_ptr()] = unit
+        expected[unit] = np.concatenate([src[f"{unit}.{a}.weight"] for a in attrs]) if attrs else src[f"{unit}.weight"]
+    print("units in files", len(encoded), "units found in the model", len(names))
     cur.update(names=names, expected=expected, calls=0)
-    print("units", len(names))
     if "--experts" in sys.argv:   # v5 fuses experts: compare layer 0's fused tensor with the source
         ex = model.model.layers[0].mlp.experts
         print("experts module:", type(ex).__name__, [n for n, _ in ex.named_parameters()][:3])
@@ -85,8 +107,9 @@ try:
         print("RESULT: loads"); sys.exit(0)
     stage = "forward"
     from transformers import AutoModelForCausalLM
-    ref = AutoModelForCausalLM.from_pretrained(SRC, dtype=torch.bfloat16).eval()
-    ids = torch.randint(0, ref.config.vocab_size, (1, 16), generator=torch.Generator().manual_seed(0))
+    ref = AutoModelForCausalLM.from_pretrained(SRC, torch_dtype=torch.bfloat16).eval()
+    vocab = getattr(ref.config, "vocab_size", None) or ref.config.text_config.vocab_size
+    ids = torch.randint(0, min(vocab, 250000), (1, 16), generator=torch.Generator().manual_seed(0))
     with torch.no_grad():
         a, b = model(ids).logits, ref(ids).logits
         print("logits identical:", torch.equal(a, b), "kernel calls:", cur["calls"])
