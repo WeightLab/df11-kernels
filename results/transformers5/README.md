@@ -1,5 +1,59 @@
 # dfloat11 0.5.0 and transformers 5
 
+**Summary (2026-09-27).** The problems are in dfloat11's own loader, not in transformers.
+dfloat11 builds an empty model and places the DF11 tensors itself, by the names they had
+in transformers 4.51.3. It bypasses transformers' loader, which since 4.52 renames old
+checkpoint names and since 5.0 also fuses MoE experts. Where a name no longer exists,
+dfloat11 prints a line and carries on, so the model runs with uninitialised weights and
+no error. Transformers 5 has public hooks for everything a fix needs (the renaming
+rules, and `ExpertsInterface` for a custom experts forward), so the fix can live in
+dfloat11 (or a drop-in) without changing transformers.
+
+## The official DF11 releases (`names.txt`, script `transformers5_names.py`)
+
+Configs of the 45 repositories at huggingface.co/DFloat11, downloaded 2026-09-27
+(`df11_configs/`). Each model was built on the meta device (no weights) as dfloat11
+builds it, and each DF11 unit was looked up by name; a version passes if it finds the
+same units as 4.51.3, the version the files were written with.
+
+| models | 4.51.3 | 4.57.6 | 5.17.0 |
+|---|---|---|---|
+| 16 dense text models (Llama 3.1/3.3, Qwen2.5, QwQ, Qwen3, Mistral Nemo and Small, Phi-4, DeepSeek-R1 distills) | all units | all units | all units, once the import is fixed |
+| Gemma 3 4B, 12B, 27B (`Gemma3ForConditionalGeneration`) | all units | **0 units** | **0 units** |
+| OmniGen2-mllm (`Qwen2_5_VLForConditionalGeneration`) | 71 units | **1 of 71** | **1 of 71** |
+
+Gemma 3 and Qwen2.5-VL were restructured in transformers 4.52 (the language model moved
+from `language_model.model.*` to `model.language_model.*`; checked on 4.51.3 and 4.52.1).
+So these four releases have not loaded correctly with dfloat11 0.5.0 on any transformers
+from 4.52 on; transformers 5 is not the cause for them. Not checked here (25 of
+the 45): the 19 diffusers models (FLUX, Wan, Qwen-Image, HiDream, SD 3.5, Chroma,
+OmniGen2-transformer), which dfloat11 loads into a diffusers model, not through
+transformers, and the ComfyUI FLUX file; BAGEL (custom code); and four repositories in
+the older DF11 0.1.0 layout, whose config.json holds only `"dfloat11_version": "0.1.0"`
+(Dolphin 3.0 x2, Llama-3.1-405B, Qwen2.5-32B).
+
+## What a correct fix needs
+
+1. Import `no_init_weights` from `transformers.initialization`, falling back to
+   `transformers.modeling_utils`.
+2. Translate DF11 unit and tensor names with the model's own renaming rules
+   (`_checkpoint_conversion_mapping` in 4.52-4.x; the conversion mapping in 5.x) before
+   placing them. Fixes Gemma 3 and Qwen2.5-VL.
+3. MoE under transformers 5: register a DF11 experts function in `ExpertsInterface`
+   that decodes only the experts the router picked, into the layout the experts class
+   declares (`is_concatenated`, `is_transposed`, `has_bias`, `has_gate`). Decoding all
+   experts into the fused tensors would also be correct but decodes every expert on
+   every step. No official DF11 release is a transformers MoE; this matters for MoE
+   files made with the DF11 compressor or df11pack.
+4. Fail loudly: a DF11 tensor that cannot be placed, or a unit pattern that matches no
+   module, is an error, not a printed line.
+5. Replace `pkg_resources` with `importlib.resources`.
+
+Each fix can be checked on the CPU against ground truth with `transformers5_check.py`
+(tiny models, true weights written in place of the kernel's output), then on a GPU.
+
+## First checks (`runs.txt`, script `transformers5_check.py`)
+
 Measured 2026-09-27 on the CPU (`runs.txt`, script `transformers5_check.py`): dfloat11's
 own loading and generation code, with only its CUDA kernel replaced by a stand-in that
 writes the true weights. Two small random-weight models: a dense Qwen3 (2 layers) and a

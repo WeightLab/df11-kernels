@@ -1,5 +1,5 @@
 """The official DFloat11 kernel (decode.ptx, as dfloat11 0.5.0 launches it) against
-kernels.Df11Fast on the same standard DF11 files, unit by unit: both checked bit
+df11_kernels.Df11Fast on the same standard DF11 files, unit by unit: both checked bit
 for bit against the source weights, both timed (CUDA events, median of 20).
 
     python bench.py --df11 DIR --source DIR [--units N] [--variants 2:11 ...] [--out results/X.json]
@@ -11,7 +11,7 @@ import cupy as cp
 import numpy as np
 
 from df11format import DF11_FIELDS, Dir, load_unit
-from kernels import Df11Fast, Df11Official, time_kernel
+from df11_kernels import Df11Fast, Df11Official, time_kernel
 
 ATTRS = ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj",
          "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]

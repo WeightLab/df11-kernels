@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The fast DF11 decoder (kernels.py Df11Fast) against the official kernel, on standard DF11
+# The fast DF11 decoder (df11_kernels.py Df11Fast) against the official kernel, on standard DF11
 # files written by df11pack in its default mode: Qwen3-8B, then Qwen3-0.6B (layers).
 # Output: results/df11/.
 set -uo pipefail

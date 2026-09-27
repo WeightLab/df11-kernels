@@ -18,7 +18,7 @@ import threading
 import cupy as cp
 import numpy as np
 
-from kernels import _launch, kernel
+from df11_kernels import _launch, kernel
 from tables import multi_lut, multi_lut_prefix
 
 _state = threading.local()

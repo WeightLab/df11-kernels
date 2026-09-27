@@ -34,7 +34,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 
 ## What is here
 
-- `kernels.py`, `Df11Fast`: the new decoder. Same inputs as DFloat11's `decode.cu`
+- `df11_kernels.py`, `Df11Fast`: the new decoder. Same inputs as DFloat11's `decode.cu`
   (`luts`, `encoded_exponent`, `sign_mantissa`, `output_positions`, `gaps`) and the same
   grouping (one thread per 8-byte window, 512 windows per CUDA block). What differs
   (version 2, the default):
@@ -47,7 +47,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
   About 26 KB of shared memory per block for Qwen3 units, as few as the official
   kernel's, so as many blocks fit per SM. Version 1 decoded each window only once but
   kept every thread's codes in shared memory (about 55 KB), which cost occupancy.
-- `kernels.py`, `Df11Official`: launches the official kernel (`decode.ptx` from the
+- `df11_kernels.py`, `Df11Official`: launches the official kernel (`decode.ptx` from the
   `dfloat11` package, not redistributed here) exactly as `dfloat11` 0.5.0 does, for
   comparisons.
 - `integration.py`: the new decoder inside the official `dfloat11` package (0.5.0),
@@ -60,6 +60,8 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
   per token (results above).
 - `reference.py`: a CPU reference of DF11 decoding, window by window, and of the new
   kernel's window logic (`window_symbols_multi`).
+- `df11_kernels.py` was `kernels.py` until 2026-09-27: transformers 5 imports a package
+  named `kernels` when it finds one, and picked up this file instead.
 - `df11format.py`, `tables.py`: reading DF11 units from safetensors, and the lookup tables
   built on the host. Copied from `../idx8-decode`, where they were developed.
 - `bench.py`: both decoders on the same DF11 files, each checked bit for bit against the

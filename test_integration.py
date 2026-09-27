@@ -13,7 +13,7 @@ import numpy as np
 
 launches = []
 sys.modules.setdefault("cupy", types.SimpleNamespace(asarray=lambda a: a))
-sys.modules["kernels"] = types.SimpleNamespace(
+sys.modules["df11_kernels"] = types.SimpleNamespace(
     _launch=lambda fn, grid, block, args, shared, stream: launches.append((fn, grid, block, args, shared)),
     kernel=lambda name: name)
 import integration
