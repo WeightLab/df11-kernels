@@ -1,5 +1,13 @@
 # dfloat11 0.5.0 and transformers 5
 
+**Status (2026-09-27):** fixed in dfloat11 itself, on the local branch
+fix/transformers-compat of a DFloat11 clone (33b25b8, 0b1bfc5, 18c2c9d; not pushed). With
+it, the 20 releases below load on 4.51.3, 4.57.6 and 5.17.0 (`release_load_check.txt`),
+and dense, Gemma 3, Qwen3-MoE and Mixtral test models match transformers' own loading
+(`fix_end_to_end.txt`). GPU checks and predictions: `../dfloat11_fix/`,
+`../dfloat11_fix2/`, `../../dfloat11_fix/PREDICTIONS.md`. The sections below describe
+the problem as found, before the fix.
+
 **Summary (2026-09-27).** The problems are in dfloat11's own loader, not in transformers.
 dfloat11 builds an empty model and places the DF11 tensors itself, by the names they had
 in transformers 4.51.3. It bypasses transformers' loader, which since 4.52 renames old

@@ -27,3 +27,14 @@ the same-GPU Qwen3-8B baseline (the last lines of its run log).
 Greedy tokens depend on the GPU: the original dfloat11 on transformers 4.51.3 gives
 different Qwen3-8B tokens on the A5000 and on the RTX 3090 with byte-identical weights;
 token comparisons are therefore made on the same GPU.
+
+## After the independent review (2026-09-27)
+
+An independent review (an agent that did not write the fix) found no case of wrong
+weights loaded silently, and asked for: a check of every weight of a unit, not only the
+first; fused-expert support limited to operations whose shapes cannot be guessed wrongly;
+expert buffers on the unit's device; tests for the compressor check; and narrower
+wording in the PR draft. Fixed in 18c2c9d, tested on the CPU only: `mutants.txt` (11 of
+11 mutants caught, 8 cases with expected outcomes), and `../transformers5/
+release_load_check.txt` and `fix_end_to_end.txt` rerun at 18c2c9d. The GPU runs above
+were made at 33b25b8 and 0b1bfc5.

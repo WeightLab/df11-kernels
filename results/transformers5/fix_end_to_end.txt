@@ -1,4 +1,4 @@
-# 2026-09-27T21:11:11Z, CPU, torch 2.14.0+cpu. dfloat11 'original' = 0.5.0 wheel; 'fixed' = DFloat11 branch fix/transformers-compat at 0b1bfc5.
+# 2026-09-27T22:39:14Z, CPU, torch 2.14.0+cpu. dfloat11 'original' = 0.5.0 wheel; 'fixed' = DFloat11 branch fix/transformers-compat at 18c2c9d.
 # Tiny random-weight models: qwen3 (dense, 2 layers); gemma3 (2 text layers, saved and compressed with transformers 4.51.3 + dfloat11 0.5.0, the layout of the official releases); qwen3-moe and mixtral (2 layers, 8 experts, saved by transformers 5.17.0, per-expert DF11 units by df11pack 0.1.1). Reference: transformers' own loading of the same BF16 weights.
 ## dfloat11 original, transformers 4.51.3, qwen3 
 units in files 4 units found in the model 4

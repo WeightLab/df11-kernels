@@ -1,14 +1,21 @@
-# 2026-09-27T20:37:52Z, CPU, torch 2.14.0+cpu; DFloat11 branch fix/transformers-compat, uncommitted stage-2 changes on top of 33b25b8
-unchanged, gemma3 v4.57.6: RESULT: works
-unchanged, gemma3 v5.17.0: RESULT: works
-unchanged, moe v5.17.0: RESULT: works
-unchanged, qwen3 v5.17.0: RESULT: works
+# 2026-09-27T21:34:49Z, CPU, torch 2.14.0+cpu; DFloat11 branch fix/transformers-compat at 0b1bfc5 plus the uncommitted review fixes (commit that follows)
+unchanged, gemma3 v4.57.6: as expected
+unchanged, gemma3 v5.17.0: as expected
+unchanged, moe v5.17.0: as expected
+unchanged, qwen3 v5.17.0: as expected
+unchanged, inner rename refused v5.17.0: as expected
+unchanged, compress moe refused v5.17.0: as expected
+unchanged, compress dense v5.17.0: as expected
+unchanged, transpose op rejected v5.17.0: as expected
 CAUGHT  4.x renamings ignored: fails in ['gemma3 v4.57.6']
-CAUGHT  5.x renamings ignored: fails in ['gemma3 v5.17.0']
+CAUGHT  5.x renamings ignored: fails in ['gemma3 v5.17.0', 'inner rename refused v5.17.0']
 CAUGHT  expert written to the next slot: fails in ['moe v5.17.0']
 CAUGHT  gate and up swapped: fails in ['moe v5.17.0']
 CAUGHT  expert weights not copied: fails in ['moe v5.17.0']
 CAUGHT  experts hook not registered: fails in ['moe v5.17.0']
-CAUGHT  expert index taken from the wrong part: fails in ['moe v5.17.0']
+CAUGHT  expert index taken from the wrong part: fails in ['moe v5.17.0', 'transpose op rejected v5.17.0']
 CAUGHT  source shapes not checked: fails in ['moe v5.17.0']
+CAUGHT  inner rename not checked: fails in ['inner rename refused v5.17.0']
+CAUGHT  compress_model accepts unmatched patterns: fails in ['compress moe refused v5.17.0']
+CAUGHT  any converter op accepted: fails in ['transpose op rejected v5.17.0']
 all mutants caught

@@ -1,4 +1,4 @@
-# 2026-09-27T21:10:57Z, CPU, meta device; headers of the 20 releases fetched 2026-09-27 (dfloat11_fix/fetch_headers.py); 'fixed' = DFloat11 branch fix/transformers-compat at 0b1bfc5
+# 2026-09-27T22:20:33Z, CPU, meta device; headers of the 20 releases fetched 2026-09-27 (dfloat11_fix/fetch_headers.py); 'fixed' = DFloat11 branch fix/transformers-compat at 18c2c9d
 transformers 4.51.3, dfloat11 original 0.5.0
 DeepSeek-R1-0528-Qwen3-8B-DF11         units  38/ 38  params not loaded    0  printed problems    0  error: -  OK
 DeepSeek-R1-Distill-Llama-8B-DF11      units  34/ 34  params not loaded    0  printed problems    0  error: -  OK
