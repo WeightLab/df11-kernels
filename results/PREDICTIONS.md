@@ -57,3 +57,18 @@ variant and the official kernel were timed in the same run
 
 Shared memory per block (Qwen3-8B, model.layers.3): version 1 55,474 bytes; version 2 with
 12-, 11- and 10-bit tables 37,554, 25,266 and 19,122. Qwen3-0.6B: version 2, 11-bit, 1.47x.
+
+## Added 2026-09-27, before the end-to-end run (`e2e_dfloat11.py`, `pod/run_e2e.sh`)
+
+The new decoder inside the official `dfloat11` 0.5.0 package (`integration.py`), against
+the package's own kernel, same process, same DF11 files, greedy generation, 512-token
+prompt, 128 new tokens. Written before any run of the integration on a GPU.
+
+- The patched package gives the same tokens as the unpatched one, on both models.
+- `check_weights`: every compressed module decoded identically by both kernels; with the
+  mutant decoder (every gap read as 0), no module identical.
+- Qwen3-8B, time per token (on an RTX 3090 or an A40): the package decodes the whole
+  model once per token, about 63 ms with its kernel on the RTX 3090 and 40 ms with ours
+  (bench), plus about 30-40 ms for the rest of the step. Prediction: official / patched
+  about 1.25x (range 1.1-1.45).
+- Qwen3-0.6B: the rest of the step (Python, launches) dominates; 1.05-1.2x.
