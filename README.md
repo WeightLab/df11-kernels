@@ -1,5 +1,8 @@
 # df11-new-decoders
 
+> AI-built, human-directed: Claude Code (Anthropic) did most of the coding, debugging and
+> test runs; the author chose what to build and measure, and decides what is published.
+
 New GPU decoders for **standard DFloat11 files**: the files the official DFloat11
 compressor or [df11pack](https://github.com/ArnauFerma/df11pack) writes, read unchanged.
 The aim is a decoder that is faster than DFloat11's own kernel, gives the same weights
