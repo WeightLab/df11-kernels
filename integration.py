@@ -43,20 +43,29 @@ def _tables(module, bits):
     return tabs
 
 
-def _make_decode(bits):
+def _make_decode(bits, cache=True):
+    """The replacement for dfloat11's _decode. cache: keep each module's last argument tuple
+    (keyed by every argument, so a moved buffer builds a new one) instead of converting the
+    arguments again on every launch; False is the uncached path, for timing comparisons."""
     def _decode(grid, block, shared_mem, args):
         module = getattr(_state, "module", None)
         if module is None:   # a launch outside a hook (the compressor's own check): unchanged
             return _saved["_decode"](grid=grid, block=block, shared_mem=shared_mem, args=args)
-        luts, codes, sign_mantissa, positions, gaps, out, n_luts, n_bytes, n_elements = args
-        assert tuple(block) == (THREADS,), "the DF11 format fixes 512 threads per block"
-        tabs = _tables(module, bits)
-        n_gaps = module.gaps.numel() if mutant_n_gaps is None else mutant_n_gaps
-        _launch(kernel("df11_decode_fast2"), tuple(grid), (THREADS,),
-                (np.uint64(luts), np.int32(n_luts), np.uint64(codes), np.int64(n_bytes),
-                 np.uint64(sign_mantissa), np.uint64(positions), np.uint64(gaps), np.uint64(out),
-                 np.int64(n_elements), tabs["mlut"], tabs["mcum"], np.int32(bits),
-                 np.int32(tabs["stage_len"]), np.int64(n_gaps)), tabs["shared"], None)
+        key = (tuple(grid), tuple(block), tuple(args), mutant_n_gaps)
+        hit = getattr(module, "_df11_new_launch", None) if cache else None
+        if hit is None or hit[0] != key:
+            luts, codes, sign_mantissa, positions, gaps, out, n_luts, n_bytes, n_elements = args
+            assert tuple(block) == (THREADS,), "the DF11 format fixes 512 threads per block"
+            tabs = _tables(module, bits)
+            n_gaps = module.gaps.numel() if mutant_n_gaps is None else mutant_n_gaps
+            launch_args = (np.uint64(luts), np.int32(n_luts), np.uint64(codes), np.int64(n_bytes),
+                           np.uint64(sign_mantissa), np.uint64(positions), np.uint64(gaps), np.uint64(out),
+                           np.int64(n_elements), tabs["mlut"], tabs["mcum"], np.int32(bits),
+                           np.int32(tabs["stage_len"]), np.int64(n_gaps))
+            hit = (key, tuple(grid), launch_args, tabs["shared"])
+            if cache:
+                object.__setattr__(module, "_df11_new_launch", hit)
+        _launch(kernel("df11_decode_fast2"), hit[1], (THREADS,), hit[2], hit[3], None)
     return _decode
 
 

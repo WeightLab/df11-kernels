@@ -75,6 +75,17 @@ class Integration(unittest.TestCase):
                               11, 4100, n_gaps])
         self.assertIsNone(integration._state.module)
 
+    def test_cached_arguments_follow_a_moved_buffer(self):
+        integration.patch_dfloat11(bits=11)
+        m = self.module(320)
+        hook = self.D.get_hook((512,), 8)
+        hook(m, None)
+        hook(m, None)                                   # same buffers: the cached tuple
+        m.n_elements = 201                              # an argument changes (e.g. a buffer moved)
+        hook(m, None)
+        got = [int(args[8]) for _, _, _, args, _ in launches]
+        self.assertEqual(got, [200, 200, 201])
+
     def test_launch_outside_a_hook_uses_official_kernel(self):
         integration.patch_dfloat11()
         self.D._decode(grid=(1,), block=(512,), shared_mem=1, args=["x"])

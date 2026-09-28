@@ -26,6 +26,7 @@ MUTANTS = [
      "before, after = r * in_f <= lo, (r + 1) * in_f > hi"),
     ("reference.py", "test_fused", "segment end not clipped to the row", "a, b = max(lo, r * in_f), min(hi, (r + 1) * in_f)",
      "a, b = max(lo, r * in_f), hi"),
+    ("integration.py", "test_integration", "cache ignores its key", "if hit is None or hit[0] != key:", "if hit is None:"),
     ("integration.py", "test_integration", "codes <-> sign_mantissa",
      "np.uint64(codes), np.int64(n_bytes)", "np.uint64(sign_mantissa), np.int64(n_bytes)"),
     ("integration.py", "test_integration", "n_gaps = 0", "module.gaps.numel() if", "0 if"),
