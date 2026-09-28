@@ -1,0 +1,277 @@
+{
+ "gpu": "NVIDIA L40S",
+ "as_is": {
+  "worst": {
+   "module": "model.layers.23",
+   "gaps": 6962240,
+   "overread": 1,
+   "room_after": 448
+  },
+  "pad": false,
+  "ok": true
+ },
+ "padded": {
+  "worst": {
+   "module": "model.layers.23",
+   "gaps": 6962240,
+   "overread": 1,
+   "room_after": 448
+  },
+  "pad": true,
+  "ok": true
+ },
+ "modules": [
+  {
+   "module": "model.embed_tokens",
+   "gaps": 17500480,
+   "overread": 1,
+   "room_after": 1373888
+  },
+  {
+   "module": "model.layers.0",
+   "gaps": 7474880,
+   "overread": 1,
+   "room_after": 13496640
+  },
+  {
+   "module": "model.layers.1",
+   "gaps": 7016640,
+   "overread": 1,
+   "room_after": 6479680
+  },
+  {
+   "module": "model.layers.2",
+   "gaps": 7008000,
+   "overread": 1,
+   "room_after": 13963520
+  },
+  {
+   "module": "model.layers.3",
+   "gaps": 7004800,
+   "overread": 1,
+   "room_after": 6958464
+  },
+  {
+   "module": "model.layers.4",
+   "gaps": 7002560,
+   "overread": 1,
+   "room_after": 13968960
+  },
+  {
+   "module": "model.layers.5",
+   "gaps": 7006080,
+   "overread": 1,
+   "room_after": 6962816
+  },
+  {
+   "module": "model.layers.6",
+   "gaps": 7011200,
+   "overread": 1,
+   "room_after": 13960320
+  },
+  {
+   "module": "model.layers.7",
+   "gaps": 6984960,
+   "overread": 1,
+   "room_after": 6975232
+  },
+  {
+   "module": "model.layers.8",
+   "gaps": 6996160,
+   "overread": 1,
+   "room_after": 13975360
+  },
+  {
+   "module": "model.layers.9",
+   "gaps": 7000320,
+   "overread": 1,
+   "room_after": 6974720
+  },
+  {
+   "module": "model.layers.10",
+   "gaps": 7005760,
+   "overread": 1,
+   "room_after": 13965760
+  },
+  {
+   "module": "model.layers.11",
+   "gaps": 7011520,
+   "overread": 1,
+   "room_after": 6953792
+  },
+  {
+   "module": "model.layers.12",
+   "gaps": 7008320,
+   "overread": 1,
+   "room_after": 13963200
+  },
+  {
+   "module": "model.layers.13",
+   "gaps": 7013440,
+   "overread": 1,
+   "room_after": 6949312
+  },
+  {
+   "module": "model.layers.14",
+   "gaps": 7016320,
+   "overread": 1,
+   "room_after": 13955200
+  },
+  {
+   "module": "model.layers.15",
+   "gaps": 7010880,
+   "overread": 1,
+   "room_after": 6944192
+  },
+  {
+   "module": "model.layers.16",
+   "gaps": 7005440,
+   "overread": 1,
+   "room_after": 13966080
+  },
+  {
+   "module": "model.layers.17",
+   "gaps": 7004160,
+   "overread": 1,
+   "room_after": 6961664
+  },
+  {
+   "module": "model.layers.18",
+   "gaps": 7004160,
+   "overread": 1,
+   "room_after": 13967360
+  },
+  {
+   "module": "model.layers.19",
+   "gaps": 6990080,
+   "overread": 1,
+   "room_after": 6977280
+  },
+  {
+   "module": "model.layers.20",
+   "gaps": 6971520,
+   "overread": 1,
+   "room_after": 2944
+  },
+  {
+   "module": "model.layers.21",
+   "gaps": 6963200,
+   "overread": 1,
+   "room_after": 1536
+  },
+  {
+   "module": "model.layers.22",
+   "gaps": 6962880,
+   "overread": 1,
+   "room_after": 12096
+  },
+  {
+   "module": "model.layers.23",
+   "gaps": 6962240,
+   "overread": 1,
+   "room_after": 448
+  },
+  {
+   "module": "model.layers.24",
+   "gaps": 6952000,
+   "overread": 1,
+   "room_after": 1472
+  },
+  {
+   "module": "model.layers.25",
+   "gaps": 6952320,
+   "overread": 1,
+   "room_after": 5760
+  },
+  {
+   "module": "model.layers.26",
+   "gaps": 6944000,
+   "overread": 1,
+   "room_after": 4864
+  },
+  {
+   "module": "model.layers.27",
+   "gaps": 6940160,
+   "overread": 1,
+   "room_after": 3584
+  },
+  {
+   "module": "model.layers.28",
+   "gaps": 6952320,
+   "overread": 1,
+   "room_after": 9344
+  },
+  {
+   "module": "model.layers.29",
+   "gaps": 6949440,
+   "overread": 1,
+   "room_after": 27584
+  },
+  {
+   "module": "model.layers.30",
+   "gaps": 6944960,
+   "overread": 1,
+   "room_after": 14026560
+  },
+  {
+   "module": "model.layers.31",
+   "gaps": 6950080,
+   "overread": 1,
+   "room_after": 7076160
+  },
+  {
+   "module": "model.layers.32",
+   "gaps": 6953600,
+   "overread": 1,
+   "room_after": 122240
+  },
+  {
+   "module": "model.layers.33",
+   "gaps": 6950720,
+   "overread": 1,
+   "room_after": 14020800
+  },
+  {
+   "module": "model.layers.34",
+   "gaps": 6974720,
+   "overread": 1,
+   "room_after": 7045888
+  },
+  {
+   "module": "model.layers.35",
+   "gaps": 6961920,
+   "overread": 1,
+   "room_after": 83712
+  },
+  {
+   "module": "model.layers.36",
+   "gaps": 6969280,
+   "overread": 1,
+   "room_after": 14002240
+  },
+  {
+   "module": "model.layers.37",
+   "gaps": 6987520,
+   "overread": 1,
+   "room_after": 7014656
+  },
+  {
+   "module": "model.layers.38",
+   "gaps": 7009920,
+   "overread": 1,
+   "room_after": 4480
+  },
+  {
+   "module": "model.layers.39",
+   "gaps": 6996160,
+   "overread": 1,
+   "room_after": 13975360
+  },
+  {
+   "module": "lm_head",
+   "gaps": 17205120,
+   "overread": 1,
+   "room_after": 1669248
+  }
+ ]
+}

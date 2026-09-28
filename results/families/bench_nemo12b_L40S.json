@@ -1,0 +1,650 @@
+{
+ "summary": {
+  "gpu": "NVIDIA L40S",
+  "date": "2026-09-28",
+  "cupy": "14.2.0",
+  "python": "3.12.3",
+  "units": 42,
+  "weights": 12247367680,
+  "all_bit_identical": true,
+  "total_ms": {
+   "official": 61.48790401220322,
+   "2:11": 63.68379205465317
+  },
+  "official_over": {
+   "2:11": 0.9655188868061524
+  }
+ },
+ "units": [
+  {
+   "unit": "lm_head",
+   "weights": 671088640,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 3.3548799753189087,
+    "2:11": 3.447935938835144
+   },
+   "shared_bytes": {
+    "2:11": 26860
+   }
+  },
+  {
+   "unit": "model.embed_tokens",
+   "weights": 671088640,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 3.3588160276412964,
+    "2:11": 3.4623520374298096
+   },
+   "shared_bytes": {
+    "2:11": 27516
+   }
+  },
+  {
+   "unit": "model.layers.0",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3844000101089478,
+    "2:11": 1.423359990119934
+   },
+   "shared_bytes": {
+    "2:11": 26266
+   }
+  },
+  {
+   "unit": "model.layers.1",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3629760146141052,
+    "2:11": 1.4131199717521667
+   },
+   "shared_bytes": {
+    "2:11": 26466
+   }
+  },
+  {
+   "unit": "model.layers.2",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3686879873275757,
+    "2:11": 1.423359990119934
+   },
+   "shared_bytes": {
+    "2:11": 26727
+   }
+  },
+  {
+   "unit": "model.layers.3",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3605279922485352,
+    "2:11": 1.4227519631385803
+   },
+   "shared_bytes": {
+    "2:11": 26515
+   }
+  },
+  {
+   "unit": "model.layers.4",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3698880076408386,
+    "2:11": 1.4092479944229126
+   },
+   "shared_bytes": {
+    "2:11": 26448
+   }
+  },
+  {
+   "unit": "model.layers.5",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3701279759407043,
+    "2:11": 1.4233280420303345
+   },
+   "shared_bytes": {
+    "2:11": 26447
+   }
+  },
+  {
+   "unit": "model.layers.6",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.368560016155243,
+    "2:11": 1.4141280055046082
+   },
+   "shared_bytes": {
+    "2:11": 26465
+   }
+  },
+  {
+   "unit": "model.layers.7",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3681440353393555,
+    "2:11": 1.4118080139160156
+   },
+   "shared_bytes": {
+    "2:11": 26464
+   }
+  },
+  {
+   "unit": "model.layers.8",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.369696021080017,
+    "2:11": 1.427008032798767
+   },
+   "shared_bytes": {
+    "2:11": 26443
+   }
+  },
+  {
+   "unit": "model.layers.9",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3676159977912903,
+    "2:11": 1.422704041004181
+   },
+   "shared_bytes": {
+    "2:11": 26454
+   }
+  },
+  {
+   "unit": "model.layers.10",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3745920062065125,
+    "2:11": 1.415120005607605
+   },
+   "shared_bytes": {
+    "2:11": 26443
+   }
+  },
+  {
+   "unit": "model.layers.11",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3755199909210205,
+    "2:11": 1.413152039051056
+   },
+   "shared_bytes": {
+    "2:11": 26458
+   }
+  },
+  {
+   "unit": "model.layers.12",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3686400055885315,
+    "2:11": 1.4149600267410278
+   },
+   "shared_bytes": {
+    "2:11": 26446
+   }
+  },
+  {
+   "unit": "model.layers.13",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.37472003698349,
+    "2:11": 1.4251360297203064
+   },
+   "shared_bytes": {
+    "2:11": 26468
+   }
+  },
+  {
+   "unit": "model.layers.14",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3715359568595886,
+    "2:11": 1.4194400310516357
+   },
+   "shared_bytes": {
+    "2:11": 26446
+   }
+  },
+  {
+   "unit": "model.layers.15",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3664159774780273,
+    "2:11": 1.4258880019187927
+   },
+   "shared_bytes": {
+    "2:11": 26457
+   }
+  },
+  {
+   "unit": "model.layers.16",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3666239976882935,
+    "2:11": 1.413536012172699
+   },
+   "shared_bytes": {
+    "2:11": 26697
+   }
+  },
+  {
+   "unit": "model.layers.17",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3709440231323242,
+    "2:11": 1.4229439496994019
+   },
+   "shared_bytes": {
+    "2:11": 26698
+   }
+  },
+  {
+   "unit": "model.layers.18",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3642399907112122,
+    "2:11": 1.4181119799613953
+   },
+   "shared_bytes": {
+    "2:11": 26452
+   }
+  },
+  {
+   "unit": "model.layers.19",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3652480244636536,
+    "2:11": 1.4162720441818237
+   },
+   "shared_bytes": {
+    "2:11": 26458
+   }
+  },
+  {
+   "unit": "model.layers.20",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3676959872245789,
+    "2:11": 1.429792046546936
+   },
+   "shared_bytes": {
+    "2:11": 26989
+   }
+  },
+  {
+   "unit": "model.layers.21",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3693280220031738,
+    "2:11": 1.4263519644737244
+   },
+   "shared_bytes": {
+    "2:11": 26742
+   }
+  },
+  {
+   "unit": "model.layers.22",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.367199957370758,
+    "2:11": 1.4301599860191345
+   },
+   "shared_bytes": {
+    "2:11": 26743
+   }
+  },
+  {
+   "unit": "model.layers.23",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3690080046653748,
+    "2:11": 1.413375973701477
+   },
+   "shared_bytes": {
+    "2:11": 26982
+   }
+  },
+  {
+   "unit": "model.layers.24",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3710399866104126,
+    "2:11": 1.4183839559555054
+   },
+   "shared_bytes": {
+    "2:11": 26986
+   }
+  },
+  {
+   "unit": "model.layers.25",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3671680092811584,
+    "2:11": 1.4135679602622986
+   },
+   "shared_bytes": {
+    "2:11": 26999
+   }
+  },
+  {
+   "unit": "model.layers.26",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.372655987739563,
+    "2:11": 1.4187999963760376
+   },
+   "shared_bytes": {
+    "2:11": 26743
+   }
+  },
+  {
+   "unit": "model.layers.27",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3683040142059326,
+    "2:11": 1.4151999950408936
+   },
+   "shared_bytes": {
+    "2:11": 26759
+   }
+  },
+  {
+   "unit": "model.layers.28",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.375984013080597,
+    "2:11": 1.4230239987373352
+   },
+   "shared_bytes": {
+    "2:11": 26749
+   }
+  },
+  {
+   "unit": "model.layers.29",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3723039627075195,
+    "2:11": 1.4139679670333862
+   },
+   "shared_bytes": {
+    "2:11": 26740
+   }
+  },
+  {
+   "unit": "model.layers.30",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3778240084648132,
+    "2:11": 1.426800012588501
+   },
+   "shared_bytes": {
+    "2:11": 26741
+   }
+  },
+  {
+   "unit": "model.layers.31",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3651040196418762,
+    "2:11": 1.4160640239715576
+   },
+   "shared_bytes": {
+    "2:11": 26999
+   }
+  },
+  {
+   "unit": "model.layers.32",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3628159761428833,
+    "2:11": 1.4169920086860657
+   },
+   "shared_bytes": {
+    "2:11": 27024
+   }
+  },
+  {
+   "unit": "model.layers.33",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3665120005607605,
+    "2:11": 1.4390560388565063
+   },
+   "shared_bytes": {
+    "2:11": 26758
+   }
+  },
+  {
+   "unit": "model.layers.34",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3722400069236755,
+    "2:11": 1.415120005607605
+   },
+   "shared_bytes": {
+    "2:11": 26485
+   }
+  },
+  {
+   "unit": "model.layers.35",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3669439554214478,
+    "2:11": 1.4132959842681885
+   },
+   "shared_bytes": {
+    "2:11": 26471
+   }
+  },
+  {
+   "unit": "model.layers.36",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.368112027645111,
+    "2:11": 1.4079520106315613
+   },
+   "shared_bytes": {
+    "2:11": 26469
+   }
+  },
+  {
+   "unit": "model.layers.37",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3616000413894653,
+    "2:11": 1.422704041004181
+   },
+   "shared_bytes": {
+    "2:11": 26459
+   }
+  },
+  {
+   "unit": "model.layers.38",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.3716959953308105,
+    "2:11": 1.424511969089508
+   },
+   "shared_bytes": {
+    "2:11": 26487
+   }
+  },
+  {
+   "unit": "model.layers.39",
+   "weights": 272629760,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 1.371567964553833,
+    "2:11": 1.4130079746246338
+   },
+   "shared_bytes": {
+    "2:11": 26748
+   }
+  }
+ ]
+}

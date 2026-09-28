@@ -5,7 +5,19 @@ compressor or [df11pack](https://github.com/ArnauFerma/df11pack) writes, read un
 The aim is a decoder that is faster than DFloat11's own kernel, gives the same weights
 bit for bit, and can later run on more GPUs than NVIDIA's.
 
-**Status (2026-09-27):** measured on two GPUs, one model family.
+**Status (2026-09-28):** exact on every model and GPU tested; faster than the official
+kernel on some GPUs and not on others (see "Tested on").
+
+- **2026-09-28, NVIDIA L40S, three more families** (`results/families/`): on
+  DeepSeek-R1-Distill-Llama-8B, Mistral-Nemo-Instruct-2407 and Phi-4-reasoning-plus
+  (their official DF11 releases), every unit bit for bit against the source; but the
+  decoder takes 1.03-1.04x the official kernel's time on this GPU (41.81 against 40.31 ms
+  on the Llama model), where on the RTX 3090 below it took 0.64x. Inside the `dfloat11`
+  package (with the transformers-compat fix, transformers 5.17): same tokens as the
+  official kernel and every module the same bits on all three; 2-3% slower per token.
+  On Mistral-Nemo this run found a read past the end of `gaps` in the official kernel
+  that can fault ("illegal memory access") depending on where the buffer lands in memory;
+  our decoder guards that read. Details: `../idx8-decode/results/families/SESSION.md`.
 
 - **Kernel alone**, NVIDIA GeForce RTX 3090: the new decoder (version 2, 11-bit tables)
   decodes the whole of Qwen3-8B in 40.4 ms against 63.5 ms for the official kernel (1.57x
@@ -21,6 +33,25 @@ bit for bit, and can later run on more GPUs than NVIDIA's.
   slower (26.8 against 26.2 ms per token), same tokens; our hypothesis, not yet
   profiled, is that at this size a step waits on the CPU, not on the decoder, and the
   adapter adds Python per launch (`results/e2e/`, `results/PREDICTIONS.md`).
+
+## Tested on (2026-09-28)
+
+Only these combinations were tested; each result names its files.
+
+| what | models | GPUs |
+|---|---|---|
+| decoder alone (version 2), every unit bit for bit against the source | Qwen3-0.6B, Qwen3-8B, DeepSeek-R1-Distill-Llama-8B, Mistral-Nemo-Instruct-2407, Phi-4-reasoning-plus | RTX 3090, L40S (version 1 also on an A40) |
+| inside the `dfloat11` package: same tokens as its kernel, every module the same bits | Qwen3-0.6B and Qwen3-8B (dfloat11 0.5.0, transformers 4.57.6); the three models above (with the transformers-compat fix, transformers 5.17) | A40, L40S |
+
+Speed, official kernel's time / ours: 1.57x on the RTX 3090 (Qwen3-8B), 1.26x per token
+inside the package on the A40 (Qwen3-8B), 0.96-0.97x on the L40S (the three models above).
+The reason for the difference between GPUs is not known. What we expect beyond this, not
+tested: the decoder is exact on any standard DF11 file (the format does not depend on the
+architecture) on NVIDIA GPUs of compute capability 8.0 or newer; whether it is faster than
+the official kernel has to be measured on each GPU.
+
+Found a problem, or a number that does not match? Please tell us: `REPORTING.md` says
+what helps.
 
 | decoder (Qwen3-8B, RTX 3090) | ms | official / this |
 |---|---|---|
