@@ -10,18 +10,8 @@ from pathlib import Path
 import cupy as cp
 import numpy as np
 
-from df11format import DF11_FIELDS, Dir, load_unit
+from df11format import DF11_FIELDS, Dir, load_unit, unit_weight_names
 from df11_kernels import Df11Fast, Df11Official, time_kernel
-
-ATTRS = ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o_proj",
-         "mlp.gate_proj", "mlp.up_proj", "mlp.down_proj"]
-
-
-def source_names(unit):
-    if unit.startswith("model.layers."):
-        return [f"{unit}.{a}.weight" for a in ATTRS]
-    return [f"{unit}.weight"]
-
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -37,7 +27,7 @@ def main():
     units = d.units()[: a.units or None]
     rows = []
     for u in units:
-        want = cp.asarray(np.concatenate([src.read(n).view("<u2") for n in source_names(u)]))
+        want = cp.asarray(np.concatenate([src.read(n).view("<u2") for n in unit_weight_names(a.df11, u)]))
         t = load_unit(d, u, DF11_FIELDS)
         off = Df11Official(t)
         ok = {"official": bool(cp.array_equal(off.decode(), want))}
