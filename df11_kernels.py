@@ -370,6 +370,148 @@ extern "C" __global__ void df11_decode_fast2(
         }
     }
 }
+
+// ---- fused decode + matvec for standard DF11 files (df11_fused_matvec + df11_fused_fixup) ----
+// y = W x for one matrix of a DF11 unit (flat range [m_start, m_end), rows of in_f), batch 1.
+// One CUDA block per window group, as the decoder: it decodes its group into shared memory
+// (the two passes of df11_decode_fast2), never writes the weights, and multiplies them by x
+// row segment by row segment. A row that lies wholly in the group is summed and written
+// (BF16, round to nearest even); a row that began in an earlier group leaves its partial sum
+// in slot 0 of the group, a row that goes on in a later group in slot 1 (reference.py
+// fused_segments). df11_fused_fixup then adds each split row's partials in group order.
+// Every sum has a fixed order: the same bits on every run.
+
+__device__ __forceinline__ float bf16_bits_to_f32(u32 b) { return __uint_as_float(b << 16); }
+__device__ __forceinline__ u16 f32_to_bf16_rne(float v) {
+    const u32 f = __float_as_uint(v);           // no NaN in these sums
+    return (u16)((f + 0x7FFFu + ((f >> 16) & 1u)) >> 16);
+}
+
+extern "C" __global__ void df11_fused_matvec(
+    const u8*  __restrict__ luts, int n_luts,
+    const u8*  __restrict__ codes, i64 n_bytes,
+    const u8*  __restrict__ sign_mantissa,
+    const u32* __restrict__ position_offsets,
+    const u8*  __restrict__ gaps, i64 n_elements,
+    const u32* __restrict__ mlut, const u16* __restrict__ mcum,
+    int bits, int stage_len, i64 n_gaps,
+    int g_first, i64 m_start, i64 m_end, int in_f,
+    const u16* __restrict__ x, u16* __restrict__ y, float* __restrict__ partials, int flip_sign)
+{
+    extern __shared__ __align__(16) u8 smem[];
+    const int T = blockDim.x, tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
+    const int ntab = 1 << bits;
+    const int lut_bytes = n_luts * 256;
+    u32* s_mlut = (u32*)smem;
+    u16* s_mcum = (u16*)(smem + ntab * 4);
+    int* s_warp = (int*)(smem + ntab * 6);
+    float* s_red = (float*)s_warp;                               // reused after the scan
+    u8*  s_lut  = smem + ntab * 6 + 128;
+    u8*  s_stage = s_lut + ((lut_bytes + 15) & ~15);
+    for (int k = tid; k < ntab; k += T) { s_mlut[k] = mlut[k]; s_mcum[k] = mcum[k]; }
+    for (int k = tid; k < lut_bytes; k += T) s_lut[k] = luts[k];
+    const u8* s_lens = s_lut + lut_bytes - 256;
+
+    const i64 g = (i64)g_first + blockIdx.x;                     // the window group
+    const i64 t = g * T + tid;
+    const i64 b0 = t * 8;
+    u64 hi = 0;
+    u32 margin = 0;
+    if (b0 + 12 <= n_bytes) {
+        const u32 w0 = *(const u32*)(codes + b0), w1 = *(const u32*)(codes + b0 + 4);
+        hi = ((u64)bswap32(w0) << 32) | bswap32(w1);
+        margin = bswap32(*(const u32*)(codes + b0 + 8));
+    } else {
+        for (int j = 0; j < 12; ++j) {
+            const u32 v = (b0 + j < n_bytes) ? codes[b0 + j] : 0u;
+            if (j < 8) hi |= (u64)v << (56 - 8 * j); else margin |= v << (24 - 8 * (j - 8));
+        }
+    }
+    const i64 gi = t * 5 / 8;
+    const u32 glo = gi + 1 < n_gaps ? gaps[gi + 1] : 0u;
+    const u32 two = gi < n_gaps ? (((u32)gaps[gi] << 8) | glo) : 0u;
+    const int gap = (two >> (11 - (int)(t * 5 % 8))) & 0x1F;
+    __syncthreads();                                            // tables loaded
+
+    const bool live = b0 < n_bytes;
+    const int cnt = live ? window_pass<false>(hi, margin, gap, bits, s_mlut, s_mcum, s_lut, s_lens, 0, 0, 0) : 0;
+    int incl = cnt;
+    #pragma unroll
+    for (int o = 1; o < 32; o <<= 1) {
+        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        if (lane >= o) incl += v;
+    }
+    if (lane == 31) s_warp[warp] = incl;
+    __syncthreads();
+    if (warp == 0) {
+        const int nw = T >> 5;
+        int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
+        #pragma unroll
+        for (int o = 1; o < 32; o <<= 1) {
+            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            if (lane >= o) winc += v;
+        }
+        if (lane < nw) s_warp[lane] = winc - wv;
+    }
+    __syncthreads();
+    const int ex = s_warp[warp] + incl - cnt;
+    const i64 first = position_offsets[g];
+    const i64 last = min((i64)position_offsets[g + 1], n_elements);
+    const int n_out = (int)min((i64)stage_len, max((i64)0, last - first));
+    if (live) window_pass<true>(hi, margin, gap, bits, s_mlut, s_mcum, s_lut, s_lens, s_stage, ex, n_out);
+    __syncthreads();                                            // stage filled; s_warp free
+
+    // the matrix-local range this group holds, and its rows
+    const i64 lo = max(first, m_start) - m_start;
+    const i64 hi_e = min(first + n_out, m_end) - m_start;
+    if (lo >= hi_e) return;                                     // uniform across the block
+    const u32 flip = flip_sign ? 0x8000u : 0u;
+    const u8* stage = s_stage + (m_start - first);              // stage[k] is matrix element k
+    for (i64 r = lo / in_f; r <= (hi_e - 1) / in_f; ++r) {
+        const i64 row0 = r * in_f;
+        const i64 a = max(lo, row0), b = min(hi_e, row0 + in_f);
+        float acc = 0.f;
+        for (i64 k = a + tid; k < b; k += T) {
+            const u32 sm = sign_mantissa[m_start + k];
+            const u32 w = (((sm & 0x80u) << 8) ^ flip) | ((u32)stage[k] << 7) | (sm & 0x7Fu);
+            acc = fmaf(bf16_bits_to_f32(w), bf16_bits_to_f32(x[k - row0]), acc);
+        }
+        #pragma unroll
+        for (int o = 16; o > 0; o >>= 1) acc += __shfl_down_sync(0xffffffffu, acc, o);
+        if (lane == 0) s_red[warp] = acc;
+        __syncthreads();
+        if (tid == 0) {
+            float sum = 0.f;
+            for (int w8 = 0; w8 < (T >> 5); ++w8) sum += s_red[w8];
+            const bool before = row0 < lo, after = row0 + in_f > hi_e;
+            if (!before && !after) y[r] = f32_to_bf16_rne(sum);
+            else partials[2 * (i64)blockIdx.x + (before ? 0 : 1)] = sum;
+        }
+        __syncthreads();                                        // s_red reused by the next row
+    }
+}
+
+// Adds each split row's partial sums, in group order (reference.py fused_row_groups).
+extern "C" __global__ void df11_fused_fixup(
+    const u32* __restrict__ position_offsets, int g_first, int g_last,
+    i64 m_start, int out_f, int in_f, const float* __restrict__ partials, u16* __restrict__ y)
+{
+    const int r = blockIdx.x * blockDim.x + threadIdx.x;
+    if (r >= out_f) return;
+    const i64 s = m_start + (i64)r * in_f, e = s + in_f - 1;
+    // the last group whose first output is <= p, among g_first..g_last
+    int lo = g_first, hi = g_last;
+    while (lo < hi) { const int mid = (lo + hi + 1) >> 1; if ((i64)position_offsets[mid] <= s) lo = mid; else hi = mid - 1; }
+    const int gs = lo;
+    lo = gs; hi = g_last;
+    while (lo < hi) { const int mid = (lo + hi + 1) >> 1; if ((i64)position_offsets[mid] <= e) lo = mid; else hi = mid - 1; }
+    const int ge = lo;
+    if (gs == ge) return;                                       // written by df11_fused_matvec
+    float sum = 0.f;
+    for (int gg = gs; gg <= ge; ++gg)
+        sum += partials[2 * (i64)(gg - g_first) + (s < (i64)position_offsets[gg] ? 0 : 1)];
+    y[r] = f32_to_bf16_rne(sum);
+}
 '''
 
 _mod, _fns = None, {}
@@ -473,3 +615,39 @@ class Df11Official:
                  np.uint32(self.n_luts), np.uint32(self.n_bytes), np.uint32(self.n)),
                 self.shared, stream)
         return o
+
+
+class Df11FusedMatvec:
+    """y = W x (batch 1) for the matrices of one standard DF11 unit, decoded inside the
+    matvec: df11_fused_matvec (one CUDA block per window group) then df11_fused_fixup
+    (rows split between groups). BF16 in and out, fp32 sums in a fixed order.
+    fast: the unit's Df11Fast (version 2), whose tables it uses; matrices: (flat start
+    in the unit, out_features, in_features) of each matrix."""
+    FIXUP_THREADS = 256
+
+    def __init__(self, fast, matrices):
+        assert fast.version == 2
+        self.f = fast
+        op = cp.asnumpy(fast.op).astype(np.int64)
+        self.plans = []
+        for ms, out_f, in_f in matrices:
+            me = ms + out_f * in_f
+            assert me <= fast.n
+            g0 = int(np.searchsorted(op, ms, side="right")) - 1
+            g1 = int(np.searchsorted(op, me - 1, side="right")) - 1
+            self.plans.append((ms, me, out_f, in_f, g0, g1, cp.zeros(2 * (g1 - g0 + 1), cp.float32)))
+
+    def __call__(self, i, x_ptr, y_ptr, stream=None, flip_sign=False):
+        """Matrix i: x_ptr, y_ptr device addresses of in_features / out_features BF16
+        values. flip_sign (tests only): a deliberately wrong decode."""
+        f = self.f
+        ms, me, out_f, in_f, g0, g1, partials = self.plans[i]
+        _launch(kernel("df11_fused_matvec"), (g1 - g0 + 1,), (f.THREADS,),
+                (f.luts, np.int32(f.n_luts), f.codes, np.int64(f.n_bytes), f.sm, f.op, f.gaps,
+                 np.int64(f.n), f.mlut, f.mcum, np.int32(f.bits), np.int32(f.stage_len),
+                 np.int64(f.gaps.size), np.int32(g0), np.int64(ms), np.int64(me), np.int32(in_f),
+                 np.uint64(x_ptr), np.uint64(y_ptr), partials, np.int32(1 if flip_sign else 0)),
+                f.shared, stream)
+        _launch(kernel("df11_fused_fixup"), (math.ceil(out_f / self.FIXUP_THREADS),), (self.FIXUP_THREADS,),
+                (f.op, np.int32(g0), np.int32(g1), np.int64(ms), np.int32(out_f), np.int32(in_f),
+                 partials, np.uint64(y_ptr)), 0, stream)

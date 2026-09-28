@@ -101,3 +101,67 @@ def window_symbols_multi(words, L, t, g, mlut, mcum, bits=FAST_BITS):
         out.append(v)
         p += n
     return out
+
+
+# ---- fused decode + matvec (df11_fused_matvec): how rows are split between groups ----
+
+def groups_of(op, n, start, end):
+    """(first, last) window groups whose outputs overlap the unit's flat range [start, end)."""
+    op = np.asarray(op, np.int64)
+    g0 = int(np.searchsorted(op, start, side="right")) - 1
+    g1 = int(np.searchsorted(op, end - 1, side="right")) - 1
+    return g0, g1
+
+
+def fused_segments(op, n, m_start, m_end, in_f):
+    """The row segments each window group computes for one matrix of a unit, as the fused
+    kernel does: matrix-local flat ranges [a, b) of row r, with kind "full" (the whole row
+    lies in this group: its sum is the output), "head" (the row began in an earlier group:
+    partial slot 0) or "tail" (the row goes on in a later group: partial slot 1). A row
+    that covers the whole group is "head". Yields (g, a, b, r, kind)."""
+    op = np.asarray(op, np.int64)
+    g0, g1 = groups_of(op, n, m_start, m_end)
+    for g in range(g0, g1 + 1):
+        lo = max(int(op[g]), m_start) - m_start
+        hi = min(int(op[g + 1]), n, m_end) - m_start
+        if lo >= hi:
+            continue
+        for r in range(lo // in_f, (hi - 1) // in_f + 1):
+            a, b = max(lo, r * in_f), min(hi, (r + 1) * in_f)
+            before, after = r * in_f < lo, (r + 1) * in_f > hi
+            yield g, a, b, r, ("head" if before else "tail" if after else "full")
+
+
+def fused_row_groups(op, n, m_start, in_f, r):
+    """For row r of the matrix: the groups it spans and, per group, the partial slot the
+    fixup kernel reads (0: the row began before the group, 1: it begins in it). A row in
+    one group only returns [] (its sum is written by the main kernel)."""
+    op = np.asarray(op, np.int64)
+    s, e = m_start + r * in_f, m_start + (r + 1) * in_f - 1
+    gs = int(np.searchsorted(op, s, side="right")) - 1
+    ge = int(np.searchsorted(op, e, side="right")) - 1
+    if gs == ge:
+        return []
+    return [(g, 0 if s < op[g] else 1) for g in range(gs, ge + 1)]
+
+
+def fused_matvec(op, n, m_start, out_f, in_f, w, x):
+    """y = W x computed as the fused kernel partitions it (float64 sums per segment,
+    partials combined per row in group order). w: the matrix (out_f x in_f), x: in_f."""
+    w = np.asarray(w, np.float64).reshape(-1)
+    x = np.asarray(x, np.float64)
+    m_end = m_start + out_f * in_f
+    g0, _ = groups_of(op, n, m_start, m_end)
+    y = np.full(out_f, np.nan)
+    partial = {}
+    for g, a, b, r, kind in fused_segments(op, n, m_start, m_end, in_f):
+        s = float(np.dot(w[a:b], x[a - r * in_f:b - r * in_f]))
+        if kind == "full":
+            y[r] = s
+        else:
+            partial[(g - g0, 0 if kind == "head" else 1)] = s
+    for r in range(out_f):
+        parts = fused_row_groups(op, n, m_start, in_f, r)
+        if parts:
+            y[r] = sum(partial[(g - g0, slot)] for g, slot in parts)
+    return y
