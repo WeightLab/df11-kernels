@@ -91,7 +91,10 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 
 1. More GPUs (A100, H100, an A40 again) and the decoder in a runtime: the official
    `dfloat11` package first (`integration.py`, above).
-2. A fused DF11 decode + matrix-vector product reading standard DF11 files, as
+2. A fused DF11 decode + matrix-vector product reading standard DF11 files (in progress:
+   `df11_kernels.py` `Df11FusedMatvec`, `bench_fused.py`, `results/fused/README.md`; exact,
+   but 3.07x cuBLAS on an RTX A5000, Qwen3-8B, with the format's two decode passes alone
+   at 1.85x), as
    `../idx8-decode` did for its own index (README Result 8 there: 1.12x BF16's time per
    token on an A40, Qwen3-8B).
 3. AMD (HIP) and possibly Intel ports; `../idx8-decode/AMD.md` lists what that takes.

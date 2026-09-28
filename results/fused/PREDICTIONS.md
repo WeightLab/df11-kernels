@@ -88,3 +88,12 @@ chunked variants slow. The cause is not known.
 10. Variant 1 with the multiply switched off (the two decode passes only, no write) costs
     most of the fused time: decode-only / cuBLAS about 2.2x (range 1.8-2.7) on the RTX
     A5000, Qwen3-8B, so the multiply adds under a third.
+
+## Check of the floor measurement (added 2026-09-28, after the run)
+
+Same pod, commit of `results/fused_floor/run_RTX_A5000.log` (`floor_qwen3-8b_RTX_A5000.json`).
+
+| prediction | result | |
+|---|---|---|
+| 10. decode-only / cuBLAS about 2.2x (1.8-2.7) | 1.85x (44.11 against 23.89 ms) | right (low end) |
+| 10. the multiply adds under a third of the fused time | it adds 29.28 ms of 73.39 (40%), more than cuBLAS' whole matvec | wrong |
