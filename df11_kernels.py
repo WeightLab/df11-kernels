@@ -637,6 +637,137 @@ extern "C" __global__ void df11_fused_matvec2(
     }
 }
 
+// Variant 3: the chunks of variant 2, read as variant 1 reads (lane l takes weights
+// l, l + 32, ... of the chunk, so a warp's loads are consecutive bytes).
+extern "C" __global__ void df11_fused_matvec3(
+    const u8*  __restrict__ luts, int n_luts,
+    const u8*  __restrict__ codes, i64 n_bytes,
+    const u8*  __restrict__ sign_mantissa,
+    const u32* __restrict__ position_offsets,
+    const u8*  __restrict__ gaps, i64 n_elements,
+    const u32* __restrict__ mlut, const u16* __restrict__ mcum,
+    int bits, int stage_len, i64 n_gaps,
+    int g_first, i64 m_start, i64 m_end, int in_f,
+    const u16* __restrict__ x, u16* __restrict__ y, float* __restrict__ partials, int flip_sign)
+{
+    constexpr int CH = 256;
+    extern __shared__ __align__(16) u8 smem[];
+    const int T = blockDim.x, tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
+    const int ntab = 1 << bits;
+    const int lut_bytes = n_luts * 256;
+    u32* s_mlut = (u32*)smem;
+    u16* s_mcum = (u16*)(smem + ntab * 4);
+    int* s_warp = (int*)(smem + ntab * 6);
+    u8*  s_lut  = smem + ntab * 6 + 128;
+    u8*  s_stage = s_lut + ((lut_bytes + 15) & ~15);
+    for (int k = tid; k < ntab; k += T) { s_mlut[k] = mlut[k]; s_mcum[k] = mcum[k]; }
+    for (int k = tid; k < lut_bytes; k += T) s_lut[k] = luts[k];
+    const u8* s_lens = s_lut + lut_bytes - 256;
+
+    const i64 g = (i64)g_first + blockIdx.x;                     // the window group
+    const i64 t = g * T + tid;
+    const i64 b0 = t * 8;
+    u64 hi = 0;
+    u32 margin = 0;
+    if (b0 + 12 <= n_bytes) {
+        const u32 w0 = *(const u32*)(codes + b0), w1 = *(const u32*)(codes + b0 + 4);
+        hi = ((u64)bswap32(w0) << 32) | bswap32(w1);
+        margin = bswap32(*(const u32*)(codes + b0 + 8));
+    } else {
+        for (int j = 0; j < 12; ++j) {
+            const u32 v = (b0 + j < n_bytes) ? codes[b0 + j] : 0u;
+            if (j < 8) hi |= (u64)v << (56 - 8 * j); else margin |= v << (24 - 8 * (j - 8));
+        }
+    }
+    const i64 gi = t * 5 / 8;
+    const u32 glo = gi + 1 < n_gaps ? gaps[gi + 1] : 0u;
+    const u32 two = gi < n_gaps ? (((u32)gaps[gi] << 8) | glo) : 0u;
+    const int gap = (two >> (11 - (int)(t * 5 % 8))) & 0x1F;
+    __syncthreads();                                            // tables loaded
+
+    const bool live = b0 < n_bytes;
+    const int cnt = live ? window_pass<false>(hi, margin, gap, bits, s_mlut, s_mcum, s_lut, s_lens, 0, 0, 0) : 0;
+    int incl = cnt;
+    #pragma unroll
+    for (int o = 1; o < 32; o <<= 1) {
+        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        if (lane >= o) incl += v;
+    }
+    if (lane == 31) s_warp[warp] = incl;
+    __syncthreads();
+    if (warp == 0) {
+        const int nw = T >> 5;
+        int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
+        #pragma unroll
+        for (int o = 1; o < 32; o <<= 1) {
+            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            if (lane >= o) winc += v;
+        }
+        if (lane < nw) s_warp[lane] = winc - wv;
+    }
+    __syncthreads();
+    const int ex = s_warp[warp] + incl - cnt;
+    const i64 first = position_offsets[g];
+    const i64 last = min((i64)position_offsets[g + 1], n_elements);
+    const int n_out = (int)min((i64)stage_len, max((i64)0, last - first));
+    if (live) window_pass<true>(hi, margin, gap, bits, s_mlut, s_mcum, s_lut, s_lens, s_stage, ex, n_out);
+    __syncthreads();                                            // stage filled; s_warp free
+
+    float* s_chunk = (float*)(s_stage + ((stage_len + 15) & ~15));   // one sum per chunk
+
+    const i64 lo = max(first, m_start) - m_start;
+    const i64 hi_e = min(first + n_out, m_end) - m_start;
+    if (lo >= hi_e) return;                                     // uniform across the block
+    const u32 flip = flip_sign ? 0x8000u : 0u;
+    const u8* stage = s_stage + (m_start - first);              // stage[k] is matrix element k
+    const i64 r_lo = lo / in_f, r_hi = (hi_e - 1) / in_f;
+    const int nw = T >> 5;
+
+    // chunks, row by row: row r covers columns [ca, cb) here; its chunks are the 256-column
+    // blocks [256 j, 256 (j + 1)) that meet it, numbered in order
+    int cid = 0;
+    for (i64 r = r_lo; r <= r_hi; ++r) {
+        const i64 row0 = r * in_f;
+        const int ca = (int)(max(lo, row0) - row0), cb = (int)(min(hi_e, row0 + in_f) - row0);
+        for (int j = ca / CH; j * CH < cb; ++j, ++cid) {
+            if (cid % nw != warp) continue;
+            const int c0 = max(ca, j * CH), c1 = min(cb, (j + 1) * CH);
+            float acc = 0.f;
+            #pragma unroll
+            for (int it = 0; it < CH / 32; ++it) {              // lanes read consecutive weights
+                const int c = j * CH + it * 32 + lane;
+                if (c < c0 || c >= c1) continue;
+                const i64 kk = row0 + c;
+                const u32 sm = sign_mantissa[m_start + kk];
+                const u32 w = (((sm & 0x80u) << 8) ^ flip) | ((u32)stage[kk] << 7) | (sm & 0x7Fu);
+                acc = fmaf(bf16_bits_to_f32(w), bf16_bits_to_f32(x[c]), acc);
+            }
+            #pragma unroll
+            for (int o = 16; o > 0; o >>= 1) acc += __shfl_down_sync(0xffffffffu, acc, o);
+            if (lane == 0) s_chunk[cid] = acc;
+        }
+    }
+    __syncthreads();
+    // thread j: row r_lo + j, its chunks in order
+    const i64 r = r_lo + tid;
+    if (r <= r_hi) {
+        int c_first = 0;
+        for (i64 rr = r_lo; rr < r; ++rr) {
+            const i64 q0 = rr * in_f;
+            const int qa = (int)(max(lo, q0) - q0), qb = (int)(min(hi_e, q0 + in_f) - q0);
+            c_first += (qb - 1) / CH - qa / CH + 1;
+        }
+        const i64 row0 = r * in_f;
+        const int ca = (int)(max(lo, row0) - row0), cb = (int)(min(hi_e, row0 + in_f) - row0);
+        const int n_c = (cb - 1) / CH - ca / CH + 1;
+        float sum = 0.f;
+        for (int c = 0; c < n_c; ++c) sum += s_chunk[c_first + c];
+        const bool before = row0 < lo, after = row0 + in_f > hi_e;
+        if (!before && !after) y[r] = f32_to_bf16_rne(sum);
+        else partials[2 * (i64)blockIdx.x + (before ? 0 : 1)] = sum;
+    }
+}
+
 // Adds each split row's partial sums, in group order (reference.py fused_row_groups).
 extern "C" __global__ void df11_fused_fixup(
     const u32* __restrict__ position_offsets, int g_first, int g_last,
@@ -774,15 +905,15 @@ class Df11FusedMatvec:
     CHUNK = 256
 
     def __init__(self, fast, matrices, variant=2):
-        assert fast.version == 2 and variant in (1, 2)
+        assert fast.version == 2 and variant in (1, 2, 3)
         self.f, self.variant = fast, variant
-        self.name = "df11_fused_matvec" if variant == 1 else "df11_fused_matvec2"
+        self.name = {1: "df11_fused_matvec", 2: "df11_fused_matvec2", 3: "df11_fused_matvec3"}[variant]
         min_in = min(in_f for _, _, in_f in matrices)
         assert variant == 1 or all(in_f % 8 == 0 for _, _, in_f in matrices)
         # chunk sums: at most one chunk per 256 weights plus one per row boundary, per group
         n_chunks = fast.stage_len // self.CHUNK + fast.stage_len // min_in + 4
         assert variant == 1 or fast.stage_len // min_in + 2 <= fast.THREADS, "more rows per group than threads"
-        self.shared = fast.shared + (15 + 4 * n_chunks if variant == 2 else 0)
+        self.shared = fast.shared + (15 + 4 * n_chunks if variant >= 2 else 0)
         op = cp.asnumpy(fast.op).astype(np.int64)
         self.plans = []
         for ms, out_f, in_f in matrices:
@@ -797,7 +928,7 @@ class Df11FusedMatvec:
         values. flip_sign (tests only): a deliberately wrong decode."""
         f = self.f
         ms, me, out_f, in_f, g0, g1, partials = self.plans[i]
-        assert self.variant == 1 or int(x_ptr) % 16 == 0, "variant 2 reads x 16 bytes at a time"
+        assert self.variant != 2 or int(x_ptr) % 16 == 0, "variant 2 reads x 16 bytes at a time"
         _launch(kernel(self.name), (g1 - g0 + 1,), (f.THREADS,),
                 (f.luts, np.int32(f.n_luts), f.codes, np.int64(f.n_bytes), f.sm, f.op, f.gaps,
                  np.int64(f.n), f.mlut, f.mcum, np.int32(f.bits), np.int32(f.stage_len),

@@ -9,7 +9,7 @@ the share of outputs equal to the float64 result rounded to BF16 (and the same f
 cuBLAS), and whether a second run gives the same bits. A deliberately wrong decode
 (every sign flipped) must fail the error check.
 
-    python bench_fused.py --df11 DIR --source DIR [--variant 1|2] [--units N] [--out results/X.json]
+    python bench_fused.py --df11 DIR --source DIR [--variant 1|2|3] [--units N] [--out results/X.json]
 """
 import argparse, json, platform, time
 from pathlib import Path
@@ -36,8 +36,9 @@ def main():
     ap.add_argument("--source", required=True)
     ap.add_argument("--units", type=int, default=0)
     ap.add_argument("--repeat", type=int, default=20)
-    ap.add_argument("--variant", type=int, default=2, choices=(1, 2),
-                    help="1: a block-wide sum per row segment; 2: chunks of 256 weights per warp")
+    ap.add_argument("--variant", type=int, default=3, choices=(1, 2, 3),
+                    help="1: a block-wide sum per row segment; 2: chunks of 256 weights per warp, "
+                         "8 consecutive weights per lane; 3: the same chunks, lanes on consecutive weights")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     d, src = Dir(a.df11), Dir(a.source)

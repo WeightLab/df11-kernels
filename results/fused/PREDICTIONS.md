@@ -51,3 +51,27 @@ decode; in variant 1 it is not.
    cannot be much below v2's decode time without the write-out (estimated about 1.1 ms
    per layer); variant 2 fused / cuBLAS about 2.0x (range 1.6-2.5), and (v2 decode +
    cuBLAS) / fused about 1.6x (range 1.3-1.9).
+
+## Check of the variant 2 run (added 2026-09-28, after the run)
+
+Same pod (RTX A5000), commit 490d684; variant 2, then variant 1 again
+(`results/fused2/`).
+
+| prediction | result | |
+|---|---|---|
+| 6. variant 2 within 2^-8, same bits on rerun, mutant caught, at least 99.9% equal to the rounded float64 result | yes; minimum 99.979% | right |
+| 7. variant 2 fused / cuBLAS about 2.0x (1.6-2.5) | 4.50x (108.01 against 24.01 ms): slower than variant 1 (3.14x in the same session) | wrong |
+| 7. (v2 decode + cuBLAS) / fused about 1.6x (1.3-1.9) | 0.72x | wrong |
+
+Hypothesis for the miss, not yet tested: in variant 2 a lane reads 8 consecutive weights
+byte by byte, so each warp load touches bytes 8 apart (8 times the memory requests of
+variant 1, where neighbouring lanes read neighbouring bytes).
+
+## Added 2026-09-28, before the run of variant 3
+
+Variant 3: variant 2's chunks (no block-wide barrier per row), read as variant 1 reads
+(lane l takes weights l, l + 32, ... of its chunk).
+
+8. Correctness as in 1 and 6.
+9. If the hypothesis above is right, variant 3 is faster than variant 1: fused / cuBLAS
+   about 2.5x (range 2.0-3.0) on the RTX A5000, Qwen3-8B.
