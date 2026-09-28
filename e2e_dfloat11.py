@@ -70,6 +70,8 @@ def main():
     ap.add_argument("--new", type=int, default=128)
     ap.add_argument("--repeat", type=int, default=3)
     ap.add_argument("--bits", type=int, default=11)
+    ap.add_argument("--modes", nargs="+", default=["official", "new"], choices=["official", "new"],
+                    help="which kernels to run (one alone, e.g. under compute-sanitizer, needs half the memory)")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     import dfloat11, transformers
@@ -79,7 +81,7 @@ def main():
     tok = AutoTokenizer.from_pretrained(a.tokenizer)
     ids = tok(TEXT, return_tensors="pt").input_ids[:, : a.prompt].cuda()
     rows = {}
-    for mode in ("official", "new"):
+    for mode in a.modes:
         if mode == "new":
             integration.patch_dfloat11(a.bits)
         torch.cuda.reset_peak_memory_stats()
@@ -94,16 +96,20 @@ def main():
         gc.collect()
         torch.cuda.empty_cache()
     integration.unpatch_dfloat11()
-    same = rows["official"]["tokens"] == rows["new"]["tokens"]
-    summary = {"gpu": torch.cuda.get_device_name(), "date": time.strftime("%Y-%m-%d"),
-               "versions": {"torch": torch.__version__, "transformers": transformers.__version__,
-                            "dfloat11": getattr(dfloat11, "__version__", "0.5.0 (pinned)"),
-                            "python": platform.python_version()},
-               "prompt_tokens": int(ids.shape[1]), "new_tokens": a.new, "bits": a.bits,
-               "same_tokens": same, "weights": rows["new"]["weights"],
-               "official_ms_per_token": rows["official"]["ms_per_token"],
-               "new_ms_per_token": rows["new"]["ms_per_token"],
-               "official_over_new": rows["official"]["ms_per_token"] / rows["new"]["ms_per_token"]}
+    if set(a.modes) != {"official", "new"}:
+        summary = {"gpu": torch.cuda.get_device_name(), "date": time.strftime("%Y-%m-%d"), "modes": a.modes,
+                   **{m: {k: v for k, v in rows[m].items() if k != "tokens"} for m in a.modes}}
+    else:
+        same = rows["official"]["tokens"] == rows["new"]["tokens"]
+        summary = {"gpu": torch.cuda.get_device_name(), "date": time.strftime("%Y-%m-%d"),
+                   "versions": {"torch": torch.__version__, "transformers": transformers.__version__,
+                                "dfloat11": getattr(dfloat11, "__version__", "0.5.0 (pinned)"),
+                                "python": platform.python_version()},
+                   "prompt_tokens": int(ids.shape[1]), "new_tokens": a.new, "bits": a.bits,
+                   "same_tokens": same, "weights": rows["new"]["weights"],
+                   "official_ms_per_token": rows["official"]["ms_per_token"],
+                   "new_ms_per_token": rows["new"]["ms_per_token"],
+                   "official_over_new": rows["official"]["ms_per_token"] / rows["new"]["ms_per_token"]}
     print(json.dumps(summary, indent=1))
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
