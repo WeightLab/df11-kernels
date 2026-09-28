@@ -19,6 +19,7 @@ def main():
     ap.add_argument("--df11", required=True)
     ap.add_argument("--tokenizer", required=True)
     ap.add_argument("--skip-generate", action="store_true")
+    ap.add_argument("--pad", action="store_true", help="give the official kernel a copy of gaps with 4 KiB of zeros after it")
     a = ap.parse_args()
     from dfloat11 import DFloat11Model
     from transformers import AutoTokenizer
@@ -37,18 +38,30 @@ def main():
         torch.cuda.synchronize()
         print("generation with our decoder: ok", flush=True)
     official, new = integration._saved["_decode"], integration._make_decode(11)
+    segs = torch.cuda.memory_snapshot()
+
+    def room_after(t):
+        p, nb = t.data_ptr(), t.numel() * t.element_size()
+        for sg in segs:
+            if sg["address"] <= p < sg["address"] + sg["total_size"]:
+                return sg["address"] + sg["total_size"] - (p + nb)
+        return None
     for name, m in model.named_modules():
         if not (hasattr(m, "luts") and hasattr(m, "gaps")):
             continue
         n = m.sign_mantissa.numel()
         for label, fn in (("official", official), ("ours", new)):
+            gaps = m.gaps
+            if a.pad and label == "official":
+                gaps = torch.zeros(m.gaps.numel() + 4096, dtype=m.gaps.dtype, device="cuda")
+                gaps[: m.gaps.numel()] = m.gaps
             print(f"{name} {label} n={n} bytes={m.encoded_exponent.numel()} gaps={m.gaps.numel()} "
-                  f"shared={m.shared_mem_size}", flush=True)
+                  f"room_after_gaps={room_after(m.gaps)} padded={a.pad and label == 'official'}", flush=True)
             out = torch.empty(n, dtype=torch.bfloat16, device="cuda")
             integration._state.module = m
             fn(grid=(-(-m.encoded_exponent.numel() // 4096),), block=(512,), shared_mem=m.shared_mem_size,
                args=[m.luts.data_ptr(), m.encoded_exponent.data_ptr(), m.sign_mantissa.data_ptr(),
-                     m.output_positions.data_ptr(), m.gaps.data_ptr(), out.data_ptr(),
+                     m.output_positions.data_ptr(), gaps.data_ptr(), out.data_ptr(),
                      m.luts.shape[0], m.encoded_exponent.numel(), n])
             integration._state.module = None
             torch.cuda.synchronize()
