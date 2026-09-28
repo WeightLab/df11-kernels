@@ -75,3 +75,16 @@ Variant 3: variant 2's chunks (no block-wide barrier per row), read as variant 1
 8. Correctness as in 1 and 6.
 9. If the hypothesis above is right, variant 3 is faster than variant 1: fused / cuBLAS
    about 2.5x (range 2.0-3.0) on the RTX A5000, Qwen3-8B.
+
+## Check of the variant 3 run (added 2026-09-28, after the run)
+
+Same pod, commit aab4b91 (`results/fused3/`): variant 3 correct (as 1 and 6) but
+4.79x cuBLAS (115.33 against 24.08 ms), variant 1 3.13x in the same session. Prediction 9
+wrong, and with it the strided-load hypothesis: the load pattern is not what makes the
+chunked variants slow. The cause is not known.
+
+## Added 2026-09-28, before the floor measurement (`time_fused_floor.py`)
+
+10. Variant 1 with the multiply switched off (the two decode passes only, no write) costs
+    most of the fused time: decode-only / cuBLAS about 2.2x (range 1.8-2.7) on the RTX
+    A5000, Qwen3-8B, so the multiply adds under a third.

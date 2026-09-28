@@ -461,6 +461,7 @@ extern "C" __global__ void df11_fused_matvec(
     if (live) window_pass<true>(hi, margin, gap, bits, s_mlut, s_mcum, s_lut, s_lens, s_stage, ex, n_out);
     __syncthreads();                                            // stage filled; s_warp free
 
+    if (flip_sign == 2) return;                                 // tests only: decode, no multiply
     // the matrix-local range this group holds, and its rows
     const i64 lo = max(first, m_start) - m_start;
     const i64 hi_e = min(first + n_out, m_end) - m_start;
@@ -923,9 +924,11 @@ class Df11FusedMatvec:
             g1 = int(np.searchsorted(op, me - 1, side="right")) - 1
             self.plans.append((ms, me, out_f, in_f, g0, g1, cp.zeros(2 * (g1 - g0 + 1), cp.float32)))
 
-    def __call__(self, i, x_ptr, y_ptr, stream=None, flip_sign=False):
+    def __call__(self, i, x_ptr, y_ptr, stream=None, flip_sign=False, decode_only=False):
         """Matrix i: x_ptr, y_ptr device addresses of in_features / out_features BF16
-        values. flip_sign (tests only): a deliberately wrong decode."""
+        values. flip_sign (tests only): a deliberately wrong decode. decode_only (timing
+        only, variant 1): the decode passes without the multiply; y is not written."""
+        assert not decode_only or self.variant == 1
         f = self.f
         ms, me, out_f, in_f, g0, g1, partials = self.plans[i]
         assert self.variant != 2 or int(x_ptr) % 16 == 0, "variant 2 reads x 16 bytes at a time"
@@ -933,7 +936,7 @@ class Df11FusedMatvec:
                 (f.luts, np.int32(f.n_luts), f.codes, np.int64(f.n_bytes), f.sm, f.op, f.gaps,
                  np.int64(f.n), f.mlut, f.mcum, np.int32(f.bits), np.int32(f.stage_len),
                  np.int64(f.gaps.size), np.int32(g0), np.int64(ms), np.int64(me), np.int32(in_f),
-                 np.uint64(x_ptr), np.uint64(y_ptr), partials, np.int32(1 if flip_sign else 0)),
+                 np.uint64(x_ptr), np.uint64(y_ptr), partials, np.int32(2 if decode_only else 1 if flip_sign else 0)),
                 self.shared, stream)
         _launch(kernel("df11_fused_fixup"), (math.ceil(out_f / self.FIXUP_THREADS),), (self.FIXUP_THREADS,),
                 (f.op, np.int32(g0), np.int32(g1), np.int64(ms), np.int32(out_f), np.int32(in_f),
