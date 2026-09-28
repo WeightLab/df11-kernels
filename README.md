@@ -33,9 +33,14 @@ kernel on some GPUs and not on others (see "Tested on").
   against 107.1 with the package's own kernel (official / patched 1.26x); same tokens,
   and all 38 compressed modules decoded bit for bit as the package's kernel decodes
   them; same peak GPU memory (12.5 GB). Qwen3-0.6B: 0.98x, the patched package 2%
-  slower (26.8 against 26.2 ms per token), same tokens; our hypothesis, not yet
-  profiled, is that at this size a step waits on the CPU, not on the decoder, and the
-  adapter adds Python per launch (`results/e2e/`, `results/PREDICTIONS.md`).
+  slower (26.8 against 26.2 ms per token), same tokens (`results/e2e/`,
+  `results/PREDICTIONS.md`). ~~Our hypothesis: the adapter adds Python per launch.~~
+  Measured 2026-09-28 on an A40 (`results/adapter/`): the adapter takes 14.1 µs of host time
+  per launch against the package's 5.9; with a per-module cache of the launch arguments
+  (now the default), 8.6 µs. That is 0.075 ms per token of the 0.51 ms gap that remains
+  with the cache (27.57 against 28.08 ms, 0.98x), so the launch call explains at most
+  about 15% of it; the rest is not explained, and is within the 2.6% the official
+  kernel's time varied between two runs.
 
 ## Tested on (2026-09-28)
 
@@ -91,7 +96,8 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
   and weight injection stay the package's. `test_integration.py` checks the plumbing on
   the CPU; `e2e_dfloat11.py` checks it on a GPU:
   same tokens, every module's weights bit for bit against the package's kernel, time
-  per token (results above).
+  per token (results above; `--no-cache` turns off the launch-argument cache).
+  `time_adapter.py` measures the host time per launch of the package's call and ours.
 - `reference.py`: a CPU reference of DF11 decoding, window by window, and of the new
   kernel's window logic (`window_symbols_multi`).
 - `df11_kernels.py` was `kernels.py` until 2026-09-27: transformers 5 imports a package
