@@ -22,3 +22,32 @@ are for an A40, and should hold as ratios on a similar GPU:
 5. This is a first version (byte loads, a block-wide reduction per row segment, groups at
    matrix boundaries decoded twice); if it is slower than predicted, the per-row
    reductions are the first suspect (hypothesis).
+
+## Check of the first run (added 2026-09-28, after the run)
+
+RTX A5000 (Secure Cloud; no A40 available), commit 2284774, variant 1 (a block-wide sum
+per row segment). `fused_qwen3-8b_RTX_A5000.json`, `fused_qwen3-0.6b_RTX_A5000.json`,
+`run_RTX_A5000.log`. The speed predictions were for an A40; the ratios are compared.
+
+| prediction | result | |
+|---|---|---|
+| 1. all units within 2^-8, same bits on rerun, mutant caught | yes, both models | right |
+| 1. at least 99.9% of outputs equal to the rounded float64 result on every unit | minimum 99.979% (8B), 99.967% (0.6B) | right |
+| 1. cuBLAS lower | minimum 70.6% (8B) | right |
+| 2. CPU tests of the row split pass on the pod | 4 tests OK | right |
+| 3. fused / cuBLAS about 1.5x (1.2-2.0) | 3.12x (75.33 against 24.15 ms, Qwen3-8B) | wrong |
+| 4. (v2 decode + cuBLAS) / fused about 1.6x (1.3-2.0) | 1.04x | wrong |
+| 4. (official decode + cuBLAS) / fused about 2.2x (1.7-2.8) | 1.55x | wrong |
+| 5. per-row reductions the first suspect | per layer: fused 1.86 ms, v2 decode alone 1.37 ms, so the multiply costs about 0.5 ms against cuBLAS' 0.62 ms for the whole matvec | consistent, not yet shown |
+
+The speed predictions missed because they treated the multiply as nearly free next to the
+decode; in variant 1 it is not.
+
+## Added 2026-09-28, before the run of variant 2 (chunks of 256 weights per warp)
+
+6. Variant 2, same checks as 1: all units within 2^-8, same bits on rerun, mutant caught,
+   at least 99.9% equal to the rounded float64 result.
+7. Speed on the RTX A5000, Qwen3-8B: the fused kernel still does both decode passes, so it
+   cannot be much below v2's decode time without the write-out (estimated about 1.1 ms
+   per layer); variant 2 fused / cuBLAS about 2.0x (range 1.6-2.5), and (v2 decode +
+   cuBLAS) / fused about 1.6x (range 1.3-1.9).

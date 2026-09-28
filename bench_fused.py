@@ -9,7 +9,7 @@ the share of outputs equal to the float64 result rounded to BF16 (and the same f
 cuBLAS), and whether a second run gives the same bits. A deliberately wrong decode
 (every sign flipped) must fail the error check.
 
-    python bench_fused.py --df11 DIR --source DIR [--units N] [--out results/X.json]
+    python bench_fused.py --df11 DIR --source DIR [--variant 1|2] [--units N] [--out results/X.json]
 """
 import argparse, json, platform, time
 from pathlib import Path
@@ -36,6 +36,8 @@ def main():
     ap.add_argument("--source", required=True)
     ap.add_argument("--units", type=int, default=0)
     ap.add_argument("--repeat", type=int, default=20)
+    ap.add_argument("--variant", type=int, default=2, choices=(1, 2),
+                    help="1: a block-wide sum per row segment; 2: chunks of 256 weights per warp")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     d, src = Dir(a.df11), Dir(a.source)
@@ -53,7 +55,7 @@ def main():
             mats.append((start, w.shape[0], w.shape[1]))
             start += w.numel()
             xs.setdefault(w.shape[1], torch.randn(w.shape[1], dtype=torch.bfloat16, device="cuda"))
-        fm = Df11FusedMatvec(fast, mats)
+        fm = Df11FusedMatvec(fast, mats, variant=a.variant)
         ref = torch.cat([(w.double() @ xs[w.shape[1]].double()) for w in ws])
         scale = ref.abs().max().item()
         cub = torch.cat([F.linear(xs[w.shape[1]].view(1, -1), w).view(-1) for w in ws])
@@ -104,7 +106,7 @@ def main():
         cp.get_default_memory_pool().free_all_blocks()
     tot = lambda k: sum(r[k] for r in rows)
     s = {"gpu": torch.cuda.get_device_name(), "date": time.strftime("%Y-%m-%d"), "torch": torch.__version__,
-         "cupy": cp.__version__, "python": platform.python_version(), "units": len(rows), "weights": tot("weights"),
+         "cupy": cp.__version__, "python": platform.python_version(), "variant": a.variant, "units": len(rows), "weights": tot("weights"),
          "all_ok": all(r["ok"] for r in rows), "mutant_caught": mutant_caught,
          "all_same_on_rerun": all(r["same_on_rerun"] for r in rows),
          "fused_ms": tot("fused_ms"), "cublas_matvec_ms": tot("cublas_matvec_ms"),
