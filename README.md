@@ -91,12 +91,8 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 
 1. More GPUs (A100, H100, an A40 again) and the decoder in a runtime: the official
    `dfloat11` package first (`integration.py`, above).
-2. A fused DF11 decode + matrix-vector product reading standard DF11 files (in progress:
-   `df11_kernels.py` `Df11FusedMatvec`, `bench_fused.py`, `results/fused/README.md`; exact,
-   but 3.07x cuBLAS on an RTX A5000, Qwen3-8B, with the format's two decode passes alone
-   at 1.85x), as
-   `../idx8-decode` did for its own index (README Result 8 there: 1.12x BF16's time per
-   token on an A40, Qwen3-8B).
+2. ~~A fused DF11 decode + matrix-vector product reading standard DF11 files.~~ Tried
+   2026-09-28 and set aside: see "A fused kernel, tried" below.
 3. AMD (HIP) and possibly Intel ports; `../idx8-decode/AMD.md` lists what that takes.
 
 ## Reproduce
@@ -113,6 +109,16 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 Needs numpy; the GPU parts need cupy, and `dfloat11` 0.5.0 (`--no-deps`) for the official
 kernel; `e2e_dfloat11.py` needs `dfloat11` 0.5.0 with its dependencies (torch,
 transformers 4: 0.5.0 does not work with transformers 5, see `results/transformers5/`).
+
+## A fused kernel, tried
+
+We tried a fused decode + matrix-vector kernel for standard DF11 files (decode each
+window group in shared memory and multiply, without writing the weights; the code is
+here: `df11_kernels.py` `Df11FusedMatvec`, `bench_fused.py`, `test_fused.py`). It gave
+the right results but was slower than hoped, barely faster than decoding first and then
+multiplying: the two decode passes the DF11 format needs cost more, on their own, than a
+plain BF16 matrix-vector product. The data will be published with the idx8 kernels,
+whose index removes that cost.
 
 ## How this was made
 

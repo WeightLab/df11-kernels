@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The fused DF11 decode + matvec (df11_kernels.py Df11FusedMatvec, bench_fused.py) on standard
 # DF11 files written by df11pack 0.1.0 in its default mode: Qwen3-0.6B (layers) first, a quick
-# check, then Qwen3-8B. Output: results/fused/.
+# check, then Qwen3-8B. Output: results/fused/ (the 2026-09-28 run was moved to idx8-decode, results/df11_fused/).
 set -uo pipefail
 W=${W:-/workspace}; X=${X:-$W}
 R=results/fused; mkdir -p $R $W $X
