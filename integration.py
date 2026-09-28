@@ -69,7 +69,7 @@ def _make_decode(bits, cache=True):
     return _decode
 
 
-def patch_dfloat11(bits=11):
+def patch_dfloat11(bits=11, cache=True):
     import dfloat11.dfloat11 as D
     if not _saved:
         _saved.update(get_hook=D.get_hook, _decode=D._decode)
@@ -88,7 +88,7 @@ def patch_dfloat11(bits=11):
         return decode_hook
 
     D.get_hook = get_hook
-    D._decode = _make_decode(bits)
+    D._decode = _make_decode(bits, cache)
 
 
 def unpatch_dfloat11():

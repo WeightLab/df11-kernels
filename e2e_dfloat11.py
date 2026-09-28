@@ -70,6 +70,7 @@ def main():
     ap.add_argument("--new", type=int, default=128)
     ap.add_argument("--repeat", type=int, default=3)
     ap.add_argument("--bits", type=int, default=11)
+    ap.add_argument("--no-cache", action="store_true", help="our adapter without its launch-argument cache")
     ap.add_argument("--modes", nargs="+", default=["official", "new"], choices=["official", "new"],
                     help="which kernels to run (one alone, e.g. under compute-sanitizer, needs half the memory)")
     ap.add_argument("--out", type=Path)
@@ -83,7 +84,7 @@ def main():
     rows = {}
     for mode in a.modes:
         if mode == "new":
-            integration.patch_dfloat11(a.bits)
+            integration.patch_dfloat11(a.bits, cache=not a.no_cache)
         torch.cuda.reset_peak_memory_stats()
         model = DFloat11Model.from_pretrained(a.df11, device="cuda").eval()
         r = measure(model, ids, a.new, a.repeat)
