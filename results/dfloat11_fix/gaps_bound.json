@@ -1,0 +1,5012 @@
+{
+ "releases": {
+  "DFloat11/DeepSeek-R1-0528-Qwen3-8B-DF11": {
+   "sha": "bc28716e482dc3bb5287c7b30e7b469bf9b96fec",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 204871315,
+     "gaps": 16005760,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 207660753,
+     "gaps": 16223680,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 62923074,
+     "gaps": 4916160,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 82579526,
+     "gaps": 6451840,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 62981988,
+     "gaps": 4920640,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 62907390,
+     "gaps": 4914880,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 63004737,
+     "gaps": 4922560,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 63111560,
+     "gaps": 4930880,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 63031657,
+     "gaps": 4924480,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 63213071,
+     "gaps": 4938560,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 63210243,
+     "gaps": 4938560,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 63233078,
+     "gaps": 4940160,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 63296333,
+     "gaps": 4945280,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 63497796,
+     "gaps": 4960960,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 84399311,
+     "gaps": 6593920,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 63311967,
+     "gaps": 4946560,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 63322371,
+     "gaps": 4947200,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 63388570,
+     "gaps": 4952320,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 63169554,
+     "gaps": 4935360,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 63105128,
+     "gaps": 4930240,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 62814629,
+     "gaps": 4907520,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 62831823,
+     "gaps": 4908800,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 62859637,
+     "gaps": 4911040,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 62943350,
+     "gaps": 4917760,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 62906733,
+     "gaps": 4914880,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 82654646,
+     "gaps": 6457600,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 62880391,
+     "gaps": 4912640,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 62904496,
+     "gaps": 4914560,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 62944212,
+     "gaps": 4917760,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 63016325,
+     "gaps": 4923200,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 63050311,
+     "gaps": 4926080,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 63224062,
+     "gaps": 4939520,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 67430246,
+     "gaps": 5268160,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 63486075,
+     "gaps": 4960000,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 62996826,
+     "gaps": 4921920,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 62929434,
+     "gaps": 4916480,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 62616483,
+     "gaps": 4892160,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 63108445,
+     "gaps": 4930560,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/DeepSeek-R1-Distill-Llama-8B-DF11": {
+   "sha": "18d799c502da7aa075c29ba0a9705b2d643c249d",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 171784967,
+     "gaps": 13420800,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 173201433,
+     "gaps": 13531520,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 75507744,
+     "gaps": 5899200,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 72263992,
+     "gaps": 5645760,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 72243885,
+     "gaps": 5644160,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 72118412,
+     "gaps": 5634560,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 72034561,
+     "gaps": 5627840,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 72102686,
+     "gaps": 5633280,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 72080937,
+     "gaps": 5631360,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 72208345,
+     "gaps": 5641280,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 72076873,
+     "gaps": 5631040,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 72096900,
+     "gaps": 5632640,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 71917958,
+     "gaps": 5618880,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 71818502,
+     "gaps": 5610880,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 72068716,
+     "gaps": 5630400,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 71737310,
+     "gaps": 5604480,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 71693298,
+     "gaps": 5601280,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 71539381,
+     "gaps": 5589120,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 71504954,
+     "gaps": 5586560,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 71493805,
+     "gaps": 5585600,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 71452870,
+     "gaps": 5582400,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 71536230,
+     "gaps": 5588800,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 71565495,
+     "gaps": 5591360,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 71554571,
+     "gaps": 5590400,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 71626475,
+     "gaps": 5595840,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 71933746,
+     "gaps": 5619840,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 71981966,
+     "gaps": 5623680,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 72441776,
+     "gaps": 5659520,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 72211864,
+     "gaps": 5641600,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 72198739,
+     "gaps": 5640640,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 72178720,
+     "gaps": 5639040,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 72208691,
+     "gaps": 5641600,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 72258650,
+     "gaps": 5645440,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 72356502,
+     "gaps": 5653120,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/DeepSeek-R1-Distill-Qwen-14B-DF11": {
+   "sha": "eaed215915de17e0c635fc68d46504dc2bb00e79",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 257820817,
+     "gaps": 20142400,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 271203224,
+     "gaps": 21187840,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 90592445,
+     "gaps": 7077760,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 122172217,
+     "gaps": 9544960,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 90267439,
+     "gaps": 7052160,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 90303545,
+     "gaps": 7055040,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 90096714,
+     "gaps": 7039040,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 90219112,
+     "gaps": 7048640,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 90260677,
+     "gaps": 7051840,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 90389097,
+     "gaps": 7061760,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 90402145,
+     "gaps": 7062720,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 90410605,
+     "gaps": 7063360,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 90520509,
+     "gaps": 7072000,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 90531217,
+     "gaps": 7072960,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 119723247,
+     "gaps": 9353600,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 90574387,
+     "gaps": 7076160,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 90535235,
+     "gaps": 7073280,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 90587745,
+     "gaps": 7077440,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 90687173,
+     "gaps": 7085120,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 90608096,
+     "gaps": 7079040,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 90642544,
+     "gaps": 7081600,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 90567293,
+     "gaps": 7075840,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 90630207,
+     "gaps": 7080640,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 90814268,
+     "gaps": 7095040,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 90772922,
+     "gaps": 7091840,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 115511851,
+     "gaps": 9024640,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 90606664,
+     "gaps": 7078720,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 90509262,
+     "gaps": 7071040,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 90521417,
+     "gaps": 7072000,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 90549543,
+     "gaps": 7074240,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 90516661,
+     "gaps": 7071680,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 90483055,
+     "gaps": 7069120,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 90673831,
+     "gaps": 7084160,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 90405426,
+     "gaps": 7063040,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 90366696,
+     "gaps": 7060160,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 90426968,
+     "gaps": 7064640,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 115244620,
+     "gaps": 9003520,
+     "overread": 1
+    },
+    "model.layers.40": {
+     "n_bytes": 90473667,
+     "gaps": 7068480,
+     "overread": 1
+    },
+    "model.layers.41": {
+     "n_bytes": 90489318,
+     "gaps": 7069760,
+     "overread": 1
+    },
+    "model.layers.42": {
+     "n_bytes": 90509784,
+     "gaps": 7071360,
+     "overread": 1
+    },
+    "model.layers.43": {
+     "n_bytes": 90855621,
+     "gaps": 7098240,
+     "overread": 1
+    },
+    "model.layers.44": {
+     "n_bytes": 90975876,
+     "gaps": 7107520,
+     "overread": 1
+    },
+    "model.layers.45": {
+     "n_bytes": 90997531,
+     "gaps": 7109440,
+     "overread": 1
+    },
+    "model.layers.46": {
+     "n_bytes": 91142362,
+     "gaps": 7120640,
+     "overread": 1
+    },
+    "model.layers.47": {
+     "n_bytes": 90747063,
+     "gaps": 7089920,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 107383894,
+     "gaps": 8389440,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 100015247,
+     "gaps": 7813760,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 90822395,
+     "gaps": 7095680,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 90625977,
+     "gaps": 7080320,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 90226093,
+     "gaps": 7048960,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/DeepSeek-R1-Distill-Qwen-32B-DF11": {
+   "sha": "af17d2a1fd07588668f533f8c191663ccbc17838",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 257914396,
+     "gaps": 20149760,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 272945144,
+     "gaps": 21323840,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 162002046,
+     "gaps": 12656640,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 220128781,
+     "gaps": 17197760,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 159720474,
+     "gaps": 12478400,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 159663611,
+     "gaps": 12473920,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 159173710,
+     "gaps": 12435520,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 159455476,
+     "gaps": 12457600,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 159455492,
+     "gaps": 12457600,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 159886471,
+     "gaps": 12491200,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 159629880,
+     "gaps": 12471360,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 159500898,
+     "gaps": 12461120,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 159674583,
+     "gaps": 12474880,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 159781395,
+     "gaps": 12483200,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 215789422,
+     "gaps": 16858560,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 159747125,
+     "gaps": 12480320,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 159762702,
+     "gaps": 12481600,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 159777679,
+     "gaps": 12482880,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 159834151,
+     "gaps": 12487360,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 159626932,
+     "gaps": 12471040,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 159609301,
+     "gaps": 12469760,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 159681546,
+     "gaps": 12475200,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 159827348,
+     "gaps": 12486720,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 160063293,
+     "gaps": 12504960,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 159960518,
+     "gaps": 12496960,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 211799642,
+     "gaps": 16546880,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 159882045,
+     "gaps": 12490880,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 159818463,
+     "gaps": 12486080,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 159861354,
+     "gaps": 12489280,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 159738346,
+     "gaps": 12479680,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 159904360,
+     "gaps": 12492800,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 160003063,
+     "gaps": 12500480,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 160023497,
+     "gaps": 12502080,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 159975433,
+     "gaps": 12498240,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 160040553,
+     "gaps": 12503360,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 160172131,
+     "gaps": 12513600,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 210121846,
+     "gaps": 16416000,
+     "overread": 1
+    },
+    "model.layers.40": {
+     "n_bytes": 159930511,
+     "gaps": 12494720,
+     "overread": 1
+    },
+    "model.layers.41": {
+     "n_bytes": 160033521,
+     "gaps": 12502720,
+     "overread": 1
+    },
+    "model.layers.42": {
+     "n_bytes": 159978842,
+     "gaps": 12498560,
+     "overread": 1
+    },
+    "model.layers.43": {
+     "n_bytes": 160095613,
+     "gaps": 12507520,
+     "overread": 1
+    },
+    "model.layers.44": {
+     "n_bytes": 160359802,
+     "gaps": 12528320,
+     "overread": 1
+    },
+    "model.layers.45": {
+     "n_bytes": 160151175,
+     "gaps": 12512000,
+     "overread": 1
+    },
+    "model.layers.46": {
+     "n_bytes": 159747130,
+     "gaps": 12480320,
+     "overread": 1
+    },
+    "model.layers.47": {
+     "n_bytes": 159501015,
+     "gaps": 12461120,
+     "overread": 1
+    },
+    "model.layers.48": {
+     "n_bytes": 159444569,
+     "gaps": 12456640,
+     "overread": 1
+    },
+    "model.layers.49": {
+     "n_bytes": 159482574,
+     "gaps": 12459840,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 196905971,
+     "gaps": 15383360,
+     "overread": 1
+    },
+    "model.layers.50": {
+     "n_bytes": 159404834,
+     "gaps": 12453760,
+     "overread": 1
+    },
+    "model.layers.51": {
+     "n_bytes": 159180640,
+     "gaps": 12436160,
+     "overread": 1
+    },
+    "model.layers.52": {
+     "n_bytes": 159409592,
+     "gaps": 12454080,
+     "overread": 1
+    },
+    "model.layers.53": {
+     "n_bytes": 158921964,
+     "gaps": 12416000,
+     "overread": 1
+    },
+    "model.layers.54": {
+     "n_bytes": 158753278,
+     "gaps": 12402880,
+     "overread": 1
+    },
+    "model.layers.55": {
+     "n_bytes": 158775848,
+     "gaps": 12404480,
+     "overread": 1
+    },
+    "model.layers.56": {
+     "n_bytes": 158899369,
+     "gaps": 12414080,
+     "overread": 1
+    },
+    "model.layers.57": {
+     "n_bytes": 158830134,
+     "gaps": 12408640,
+     "overread": 1
+    },
+    "model.layers.58": {
+     "n_bytes": 158831571,
+     "gaps": 12408960,
+     "overread": 1
+    },
+    "model.layers.59": {
+     "n_bytes": 159470748,
+     "gaps": 12458880,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 188195267,
+     "gaps": 14703040,
+     "overread": 1
+    },
+    "model.layers.60": {
+     "n_bytes": 159808862,
+     "gaps": 12485120,
+     "overread": 1
+    },
+    "model.layers.61": {
+     "n_bytes": 159957735,
+     "gaps": 12496960,
+     "overread": 1
+    },
+    "model.layers.62": {
+     "n_bytes": 160395150,
+     "gaps": 12530880,
+     "overread": 1
+    },
+    "model.layers.63": {
+     "n_bytes": 160241768,
+     "gaps": 12519040,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 163514471,
+     "gaps": 12774720,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 160508691,
+     "gaps": 12539840,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 159926609,
+     "gaps": 12494400,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/DeepSeek-R1-Distill-Qwen-7B-DF11": {
+   "sha": "dd7ae6352dc4f20dbbdb7d394db5d5da78f35554",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 181821401,
+     "gaps": 14204800,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 196744737,
+     "gaps": 15370880,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 83014224,
+     "gaps": 6485760,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 92513233,
+     "gaps": 7227840,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 75866268,
+     "gaps": 5927360,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 75826465,
+     "gaps": 5924160,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 75961317,
+     "gaps": 5934720,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 76004993,
+     "gaps": 5937920,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 76166588,
+     "gaps": 5950720,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 76089674,
+     "gaps": 5944640,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 75962602,
+     "gaps": 5934720,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 76073539,
+     "gaps": 5943360,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 76275408,
+     "gaps": 5959040,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 76132277,
+     "gaps": 5947840,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 85769202,
+     "gaps": 6700800,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 76152072,
+     "gaps": 5949440,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 76234260,
+     "gaps": 5955840,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 76202063,
+     "gaps": 5953600,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 75976087,
+     "gaps": 5935680,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 75963515,
+     "gaps": 5934720,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 76167530,
+     "gaps": 5950720,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 76380966,
+     "gaps": 5967360,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 76556139,
+     "gaps": 5981120,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 76309592,
+     "gaps": 5961920,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 76248027,
+     "gaps": 5957120,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 75931823,
+     "gaps": 5932480,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 76103129,
+     "gaps": 5945600,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 76051320,
+     "gaps": 5941760,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 75843489,
+     "gaps": 5925440,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 76332536,
+     "gaps": 5963520,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/gemma-3-12b-it-DF11": {
+   "sha": "83b38e367da03b015b93d4c62b7243a5f9c34e61",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "language_model.model.layers.0": {
+     "n_bytes": 78654124,
+     "gaps": 6144960,
+     "overread": 1
+    },
+    "language_model.model.layers.1": {
+     "n_bytes": 77852799,
+     "gaps": 6082560,
+     "overread": 1
+    },
+    "language_model.model.layers.10": {
+     "n_bytes": 77977791,
+     "gaps": 6092160,
+     "overread": 1
+    },
+    "language_model.model.layers.11": {
+     "n_bytes": 79225498,
+     "gaps": 6189760,
+     "overread": 1
+    },
+    "language_model.model.layers.12": {
+     "n_bytes": 77874956,
+     "gaps": 6084160,
+     "overread": 1
+    },
+    "language_model.model.layers.13": {
+     "n_bytes": 78216343,
+     "gaps": 6110720,
+     "overread": 1
+    },
+    "language_model.model.layers.14": {
+     "n_bytes": 79317518,
+     "gaps": 6196800,
+     "overread": 1
+    },
+    "language_model.model.layers.15": {
+     "n_bytes": 76019793,
+     "gaps": 5939200,
+     "overread": 1
+    },
+    "language_model.model.layers.16": {
+     "n_bytes": 78431220,
+     "gaps": 6127680,
+     "overread": 1
+    },
+    "language_model.model.layers.17": {
+     "n_bytes": 80332063,
+     "gaps": 6276160,
+     "overread": 1
+    },
+    "language_model.model.layers.18": {
+     "n_bytes": 76800280,
+     "gaps": 6000320,
+     "overread": 1
+    },
+    "language_model.model.layers.19": {
+     "n_bytes": 78745153,
+     "gaps": 6152000,
+     "overread": 1
+    },
+    "language_model.model.layers.2": {
+     "n_bytes": 80179433,
+     "gaps": 6264320,
+     "overread": 1
+    },
+    "language_model.model.layers.20": {
+     "n_bytes": 79723276,
+     "gaps": 6228480,
+     "overread": 1
+    },
+    "language_model.model.layers.21": {
+     "n_bytes": 77922135,
+     "gaps": 6087680,
+     "overread": 1
+    },
+    "language_model.model.layers.22": {
+     "n_bytes": 79813131,
+     "gaps": 6235520,
+     "overread": 1
+    },
+    "language_model.model.layers.23": {
+     "n_bytes": 77583264,
+     "gaps": 6061440,
+     "overread": 1
+    },
+    "language_model.model.layers.24": {
+     "n_bytes": 77554892,
+     "gaps": 6059200,
+     "overread": 1
+    },
+    "language_model.model.layers.25": {
+     "n_bytes": 79586373,
+     "gaps": 6217920,
+     "overread": 1
+    },
+    "language_model.model.layers.26": {
+     "n_bytes": 76846293,
+     "gaps": 6003840,
+     "overread": 1
+    },
+    "language_model.model.layers.27": {
+     "n_bytes": 80095567,
+     "gaps": 6257600,
+     "overread": 1
+    },
+    "language_model.model.layers.28": {
+     "n_bytes": 79246253,
+     "gaps": 6191360,
+     "overread": 1
+    },
+    "language_model.model.layers.29": {
+     "n_bytes": 78365866,
+     "gaps": 6122560,
+     "overread": 1
+    },
+    "language_model.model.layers.3": {
+     "n_bytes": 78369073,
+     "gaps": 6122880,
+     "overread": 1
+    },
+    "language_model.model.layers.30": {
+     "n_bytes": 75884045,
+     "gaps": 5928640,
+     "overread": 1
+    },
+    "language_model.model.layers.31": {
+     "n_bytes": 76965095,
+     "gaps": 6013120,
+     "overread": 1
+    },
+    "language_model.model.layers.32": {
+     "n_bytes": 78438991,
+     "gaps": 6128320,
+     "overread": 1
+    },
+    "language_model.model.layers.33": {
+     "n_bytes": 77025580,
+     "gaps": 6017920,
+     "overread": 1
+    },
+    "language_model.model.layers.34": {
+     "n_bytes": 75622026,
+     "gaps": 5908160,
+     "overread": 1
+    },
+    "language_model.model.layers.35": {
+     "n_bytes": 77112904,
+     "gaps": 6024640,
+     "overread": 1
+    },
+    "language_model.model.layers.36": {
+     "n_bytes": 78977956,
+     "gaps": 6170240,
+     "overread": 1
+    },
+    "language_model.model.layers.37": {
+     "n_bytes": 79825547,
+     "gaps": 6236480,
+     "overread": 1
+    },
+    "language_model.model.layers.38": {
+     "n_bytes": 76309579,
+     "gaps": 5961920,
+     "overread": 1
+    },
+    "language_model.model.layers.39": {
+     "n_bytes": 75414542,
+     "gaps": 5891840,
+     "overread": 1
+    },
+    "language_model.model.layers.4": {
+     "n_bytes": 79583314,
+     "gaps": 6217600,
+     "overread": 1
+    },
+    "language_model.model.layers.40": {
+     "n_bytes": 78324341,
+     "gaps": 6119360,
+     "overread": 1
+    },
+    "language_model.model.layers.41": {
+     "n_bytes": 76792038,
+     "gaps": 5999680,
+     "overread": 1
+    },
+    "language_model.model.layers.42": {
+     "n_bytes": 76856437,
+     "gaps": 6004480,
+     "overread": 1
+    },
+    "language_model.model.layers.43": {
+     "n_bytes": 78766610,
+     "gaps": 6153920,
+     "overread": 1
+    },
+    "language_model.model.layers.44": {
+     "n_bytes": 77924612,
+     "gaps": 6088000,
+     "overread": 1
+    },
+    "language_model.model.layers.45": {
+     "n_bytes": 76105714,
+     "gaps": 5945920,
+     "overread": 1
+    },
+    "language_model.model.layers.46": {
+     "n_bytes": 79828754,
+     "gaps": 6236800,
+     "overread": 1
+    },
+    "language_model.model.layers.47": {
+     "n_bytes": 78115570,
+     "gaps": 6103040,
+     "overread": 1
+    },
+    "language_model.model.layers.5": {
+     "n_bytes": 77506926,
+     "gaps": 6055360,
+     "overread": 1
+    },
+    "language_model.model.layers.6": {
+     "n_bytes": 80079302,
+     "gaps": 6256320,
+     "overread": 1
+    },
+    "language_model.model.layers.7": {
+     "n_bytes": 77698185,
+     "gaps": 6070400,
+     "overread": 1
+    },
+    "language_model.model.layers.8": {
+     "n_bytes": 80382823,
+     "gaps": 6280000,
+     "overread": 1
+    },
+    "language_model.model.layers.9": {
+     "n_bytes": 79369477,
+     "gaps": 6200960,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/gemma-3-27b-it-DF11": {
+   "sha": "62ea8d57c106acdad6980102ef2b3ea73aaa3526",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "language_model.model.layers.0": {
+     "n_bytes": 147739145,
+     "gaps": 11542400,
+     "overread": 1
+    },
+    "language_model.model.layers.1": {
+     "n_bytes": 141521136,
+     "gaps": 11056640,
+     "overread": 1
+    },
+    "language_model.model.layers.10": {
+     "n_bytes": 140762352,
+     "gaps": 10997120,
+     "overread": 1
+    },
+    "language_model.model.layers.11": {
+     "n_bytes": 138792231,
+     "gaps": 10843200,
+     "overread": 1
+    },
+    "language_model.model.layers.12": {
+     "n_bytes": 144681212,
+     "gaps": 11303360,
+     "overread": 1
+    },
+    "language_model.model.layers.13": {
+     "n_bytes": 141664900,
+     "gaps": 11067840,
+     "overread": 1
+    },
+    "language_model.model.layers.14": {
+     "n_bytes": 142694418,
+     "gaps": 11148160,
+     "overread": 1
+    },
+    "language_model.model.layers.15": {
+     "n_bytes": 144927892,
+     "gaps": 11322560,
+     "overread": 1
+    },
+    "language_model.model.layers.16": {
+     "n_bytes": 144885245,
+     "gaps": 11319360,
+     "overread": 1
+    },
+    "language_model.model.layers.17": {
+     "n_bytes": 141284618,
+     "gaps": 11038080,
+     "overread": 1
+    },
+    "language_model.model.layers.18": {
+     "n_bytes": 144049609,
+     "gaps": 11254080,
+     "overread": 1
+    },
+    "language_model.model.layers.19": {
+     "n_bytes": 145297118,
+     "gaps": 11351360,
+     "overread": 1
+    },
+    "language_model.model.layers.2": {
+     "n_bytes": 139825204,
+     "gaps": 10924160,
+     "overread": 1
+    },
+    "language_model.model.layers.20": {
+     "n_bytes": 141307425,
+     "gaps": 11039680,
+     "overread": 1
+    },
+    "language_model.model.layers.21": {
+     "n_bytes": 146316736,
+     "gaps": 11431040,
+     "overread": 1
+    },
+    "language_model.model.layers.22": {
+     "n_bytes": 142422286,
+     "gaps": 11127040,
+     "overread": 1
+    },
+    "language_model.model.layers.23": {
+     "n_bytes": 143171072,
+     "gaps": 11185280,
+     "overread": 1
+    },
+    "language_model.model.layers.24": {
+     "n_bytes": 142704811,
+     "gaps": 11149120,
+     "overread": 1
+    },
+    "language_model.model.layers.25": {
+     "n_bytes": 141079948,
+     "gaps": 11022080,
+     "overread": 1
+    },
+    "language_model.model.layers.26": {
+     "n_bytes": 142710938,
+     "gaps": 11149440,
+     "overread": 1
+    },
+    "language_model.model.layers.27": {
+     "n_bytes": 141774602,
+     "gaps": 11076160,
+     "overread": 1
+    },
+    "language_model.model.layers.28": {
+     "n_bytes": 142355761,
+     "gaps": 11121600,
+     "overread": 1
+    },
+    "language_model.model.layers.29": {
+     "n_bytes": 147666811,
+     "gaps": 11536640,
+     "overread": 1
+    },
+    "language_model.model.layers.3": {
+     "n_bytes": 143664344,
+     "gaps": 11224000,
+     "overread": 1
+    },
+    "language_model.model.layers.30": {
+     "n_bytes": 147460856,
+     "gaps": 11520640,
+     "overread": 1
+    },
+    "language_model.model.layers.31": {
+     "n_bytes": 148068148,
+     "gaps": 11568000,
+     "overread": 1
+    },
+    "language_model.model.layers.32": {
+     "n_bytes": 141792626,
+     "gaps": 11077760,
+     "overread": 1
+    },
+    "language_model.model.layers.33": {
+     "n_bytes": 148768224,
+     "gaps": 11622720,
+     "overread": 1
+    },
+    "language_model.model.layers.34": {
+     "n_bytes": 142868808,
+     "gaps": 11161920,
+     "overread": 1
+    },
+    "language_model.model.layers.35": {
+     "n_bytes": 143285339,
+     "gaps": 11194240,
+     "overread": 1
+    },
+    "language_model.model.layers.36": {
+     "n_bytes": 148437132,
+     "gaps": 11596800,
+     "overread": 1
+    },
+    "language_model.model.layers.37": {
+     "n_bytes": 142673102,
+     "gaps": 11146560,
+     "overread": 1
+    },
+    "language_model.model.layers.38": {
+     "n_bytes": 144437306,
+     "gaps": 11284480,
+     "overread": 1
+    },
+    "language_model.model.layers.39": {
+     "n_bytes": 141895977,
+     "gaps": 11085760,
+     "overread": 1
+    },
+    "language_model.model.layers.4": {
+     "n_bytes": 144465518,
+     "gaps": 11286400,
+     "overread": 1
+    },
+    "language_model.model.layers.40": {
+     "n_bytes": 141190756,
+     "gaps": 11030720,
+     "overread": 1
+    },
+    "language_model.model.layers.41": {
+     "n_bytes": 144069879,
+     "gaps": 11255680,
+     "overread": 1
+    },
+    "language_model.model.layers.42": {
+     "n_bytes": 146565920,
+     "gaps": 11450560,
+     "overread": 1
+    },
+    "language_model.model.layers.43": {
+     "n_bytes": 142088857,
+     "gaps": 11100800,
+     "overread": 1
+    },
+    "language_model.model.layers.44": {
+     "n_bytes": 146305590,
+     "gaps": 11430400,
+     "overread": 1
+    },
+    "language_model.model.layers.45": {
+     "n_bytes": 140250585,
+     "gaps": 10957120,
+     "overread": 1
+    },
+    "language_model.model.layers.46": {
+     "n_bytes": 139816022,
+     "gaps": 10923200,
+     "overread": 1
+    },
+    "language_model.model.layers.47": {
+     "n_bytes": 145671946,
+     "gaps": 11380800,
+     "overread": 1
+    },
+    "language_model.model.layers.48": {
+     "n_bytes": 140883989,
+     "gaps": 11006720,
+     "overread": 1
+    },
+    "language_model.model.layers.49": {
+     "n_bytes": 139865783,
+     "gaps": 10927040,
+     "overread": 1
+    },
+    "language_model.model.layers.5": {
+     "n_bytes": 144254581,
+     "gaps": 11270080,
+     "overread": 1
+    },
+    "language_model.model.layers.50": {
+     "n_bytes": 139968592,
+     "gaps": 10935360,
+     "overread": 1
+    },
+    "language_model.model.layers.51": {
+     "n_bytes": 143613124,
+     "gaps": 11219840,
+     "overread": 1
+    },
+    "language_model.model.layers.52": {
+     "n_bytes": 148421579,
+     "gaps": 11595520,
+     "overread": 1
+    },
+    "language_model.model.layers.53": {
+     "n_bytes": 141356506,
+     "gaps": 11043520,
+     "overread": 1
+    },
+    "language_model.model.layers.54": {
+     "n_bytes": 144036348,
+     "gaps": 11253120,
+     "overread": 1
+    },
+    "language_model.model.layers.55": {
+     "n_bytes": 144153962,
+     "gaps": 11262080,
+     "overread": 1
+    },
+    "language_model.model.layers.56": {
+     "n_bytes": 141680988,
+     "gaps": 11069120,
+     "overread": 1
+    },
+    "language_model.model.layers.57": {
+     "n_bytes": 144375710,
+     "gaps": 11279360,
+     "overread": 1
+    },
+    "language_model.model.layers.58": {
+     "n_bytes": 142305342,
+     "gaps": 11117760,
+     "overread": 1
+    },
+    "language_model.model.layers.59": {
+     "n_bytes": 141672545,
+     "gaps": 11068480,
+     "overread": 1
+    },
+    "language_model.model.layers.6": {
+     "n_bytes": 143469650,
+     "gaps": 11208640,
+     "overread": 1
+    },
+    "language_model.model.layers.60": {
+     "n_bytes": 142786745,
+     "gaps": 11155520,
+     "overread": 1
+    },
+    "language_model.model.layers.61": {
+     "n_bytes": 145531729,
+     "gaps": 11369920,
+     "overread": 1
+    },
+    "language_model.model.layers.7": {
+     "n_bytes": 143807118,
+     "gaps": 11235200,
+     "overread": 1
+    },
+    "language_model.model.layers.8": {
+     "n_bytes": 141926094,
+     "gaps": 11088000,
+     "overread": 1
+    },
+    "language_model.model.layers.9": {
+     "n_bytes": 141541583,
+     "gaps": 11058240,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/gemma-3-4b-it-DF11": {
+   "sha": "4d4a43ee7e834817ef6389095b8bb7341abb052d",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "language_model.model.layers.0": {
+     "n_bytes": 33055764,
+     "gaps": 2582720,
+     "overread": 1
+    },
+    "language_model.model.layers.1": {
+     "n_bytes": 34146356,
+     "gaps": 2667840,
+     "overread": 1
+    },
+    "language_model.model.layers.10": {
+     "n_bytes": 32891242,
+     "gaps": 2569920,
+     "overread": 1
+    },
+    "language_model.model.layers.11": {
+     "n_bytes": 34157700,
+     "gaps": 2668800,
+     "overread": 1
+    },
+    "language_model.model.layers.12": {
+     "n_bytes": 32134594,
+     "gaps": 2510720,
+     "overread": 1
+    },
+    "language_model.model.layers.13": {
+     "n_bytes": 32728521,
+     "gaps": 2557120,
+     "overread": 1
+    },
+    "language_model.model.layers.14": {
+     "n_bytes": 33148462,
+     "gaps": 2589760,
+     "overread": 1
+    },
+    "language_model.model.layers.15": {
+     "n_bytes": 34215288,
+     "gaps": 2673280,
+     "overread": 1
+    },
+    "language_model.model.layers.16": {
+     "n_bytes": 32460045,
+     "gaps": 2536000,
+     "overread": 1
+    },
+    "language_model.model.layers.17": {
+     "n_bytes": 32678009,
+     "gaps": 2553280,
+     "overread": 1
+    },
+    "language_model.model.layers.18": {
+     "n_bytes": 32901858,
+     "gaps": 2570560,
+     "overread": 1
+    },
+    "language_model.model.layers.19": {
+     "n_bytes": 33342214,
+     "gaps": 2605120,
+     "overread": 1
+    },
+    "language_model.model.layers.2": {
+     "n_bytes": 33169082,
+     "gaps": 2591360,
+     "overread": 1
+    },
+    "language_model.model.layers.20": {
+     "n_bytes": 33095940,
+     "gaps": 2585920,
+     "overread": 1
+    },
+    "language_model.model.layers.21": {
+     "n_bytes": 33036768,
+     "gaps": 2581120,
+     "overread": 1
+    },
+    "language_model.model.layers.22": {
+     "n_bytes": 32741822,
+     "gaps": 2558080,
+     "overread": 1
+    },
+    "language_model.model.layers.23": {
+     "n_bytes": 33022669,
+     "gaps": 2580160,
+     "overread": 1
+    },
+    "language_model.model.layers.24": {
+     "n_bytes": 33776076,
+     "gaps": 2639040,
+     "overread": 1
+    },
+    "language_model.model.layers.25": {
+     "n_bytes": 33774974,
+     "gaps": 2638720,
+     "overread": 1
+    },
+    "language_model.model.layers.26": {
+     "n_bytes": 33907568,
+     "gaps": 2649280,
+     "overread": 1
+    },
+    "language_model.model.layers.27": {
+     "n_bytes": 32051351,
+     "gaps": 2504320,
+     "overread": 1
+    },
+    "language_model.model.layers.28": {
+     "n_bytes": 32381007,
+     "gaps": 2529920,
+     "overread": 1
+    },
+    "language_model.model.layers.29": {
+     "n_bytes": 32656515,
+     "gaps": 2551360,
+     "overread": 1
+    },
+    "language_model.model.layers.3": {
+     "n_bytes": 32316649,
+     "gaps": 2524800,
+     "overread": 1
+    },
+    "language_model.model.layers.30": {
+     "n_bytes": 33188954,
+     "gaps": 2592960,
+     "overread": 1
+    },
+    "language_model.model.layers.31": {
+     "n_bytes": 32106473,
+     "gaps": 2508480,
+     "overread": 1
+    },
+    "language_model.model.layers.32": {
+     "n_bytes": 33738323,
+     "gaps": 2635840,
+     "overread": 1
+    },
+    "language_model.model.layers.33": {
+     "n_bytes": 32565570,
+     "gaps": 2544320,
+     "overread": 1
+    },
+    "language_model.model.layers.4": {
+     "n_bytes": 33112840,
+     "gaps": 2587200,
+     "overread": 1
+    },
+    "language_model.model.layers.5": {
+     "n_bytes": 34282838,
+     "gaps": 2678400,
+     "overread": 1
+    },
+    "language_model.model.layers.6": {
+     "n_bytes": 32634995,
+     "gaps": 2549760,
+     "overread": 1
+    },
+    "language_model.model.layers.7": {
+     "n_bytes": 32404242,
+     "gaps": 2531840,
+     "overread": 1
+    },
+    "language_model.model.layers.8": {
+     "n_bytes": 31950421,
+     "gaps": 2496320,
+     "overread": 1
+    },
+    "language_model.model.layers.9": {
+     "n_bytes": 32408522,
+     "gaps": 2532160,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Llama-3.1-8B-Instruct-DF11": {
+   "sha": "8fcadb86deccc193f0c2f78ae1a7abc456820df5",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 171937286,
+     "gaps": 13432640,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 173087762,
+     "gaps": 13522560,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 75688563,
+     "gaps": 5913280,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 72621751,
+     "gaps": 5673600,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 72495747,
+     "gaps": 5664000,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 72343202,
+     "gaps": 5651840,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 72173145,
+     "gaps": 5638720,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 72271090,
+     "gaps": 5646400,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 72266989,
+     "gaps": 5646080,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 72355929,
+     "gaps": 5653120,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 72249680,
+     "gaps": 5644800,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 72246311,
+     "gaps": 5644480,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 72068136,
+     "gaps": 5630400,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 71947850,
+     "gaps": 5621120,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 72515053,
+     "gaps": 5665280,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 71870196,
+     "gaps": 5615040,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 71802764,
+     "gaps": 5609600,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 71603326,
+     "gaps": 5594240,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 71555008,
+     "gaps": 5590400,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 71483954,
+     "gaps": 5584960,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 71444880,
+     "gaps": 5581760,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 71527946,
+     "gaps": 5588160,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 71539277,
+     "gaps": 5589120,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 71492571,
+     "gaps": 5585600,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 71494135,
+     "gaps": 5585600,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 72191424,
+     "gaps": 5640000,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 71763691,
+     "gaps": 5606720,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 72363049,
+     "gaps": 5653440,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 72463225,
+     "gaps": 5661440,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 72544948,
+     "gaps": 5667840,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 72464075,
+     "gaps": 5661440,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 72476713,
+     "gaps": 5662400,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 72500528,
+     "gaps": 5664320,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 72508137,
+     "gaps": 5664960,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Llama-3.3-70B-Instruct-DF11": {
+   "sha": "a3ef3c834588a036fba688f55670eb5fe3a85057",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 345364912,
+     "gaps": 26981760,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 347496662,
+     "gaps": 27148480,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 304504646,
+     "gaps": 23789440,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 285214837,
+     "gaps": 22282560,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 279346024,
+     "gaps": 21824000,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 278669086,
+     "gaps": 21771200,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 278953496,
+     "gaps": 21793280,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 279258722,
+     "gaps": 21817280,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 279427809,
+     "gaps": 21830400,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 279070960,
+     "gaps": 21802560,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 278989810,
+     "gaps": 21796160,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 279235181,
+     "gaps": 21815360,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 279173172,
+     "gaps": 21810560,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 278786172,
+     "gaps": 21780480,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 281933034,
+     "gaps": 22026240,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 278335964,
+     "gaps": 21745280,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 278714763,
+     "gaps": 21774720,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 278423797,
+     "gaps": 21752000,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 278559023,
+     "gaps": 21762560,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 278477599,
+     "gaps": 21756160,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 278470710,
+     "gaps": 21755840,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 278349056,
+     "gaps": 21746240,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 279073552,
+     "gaps": 21802880,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 279028405,
+     "gaps": 21799360,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 279007124,
+     "gaps": 21797440,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 280458907,
+     "gaps": 21911040,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 279285756,
+     "gaps": 21819200,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 279578703,
+     "gaps": 21842240,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 279030737,
+     "gaps": 21799360,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 279515206,
+     "gaps": 21837440,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 279499158,
+     "gaps": 21836160,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 279542154,
+     "gaps": 21839360,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 279156355,
+     "gaps": 21809280,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 279149831,
+     "gaps": 21808640,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 278988802,
+     "gaps": 21796160,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 278813646,
+     "gaps": 21782400,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 279948618,
+     "gaps": 21871040,
+     "overread": 1
+    },
+    "model.layers.40": {
+     "n_bytes": 278340413,
+     "gaps": 21745600,
+     "overread": 1
+    },
+    "model.layers.41": {
+     "n_bytes": 278631364,
+     "gaps": 21768320,
+     "overread": 1
+    },
+    "model.layers.42": {
+     "n_bytes": 278281272,
+     "gaps": 21740800,
+     "overread": 1
+    },
+    "model.layers.43": {
+     "n_bytes": 278204276,
+     "gaps": 21734720,
+     "overread": 1
+    },
+    "model.layers.44": {
+     "n_bytes": 278423022,
+     "gaps": 21752000,
+     "overread": 1
+    },
+    "model.layers.45": {
+     "n_bytes": 278392242,
+     "gaps": 21749440,
+     "overread": 1
+    },
+    "model.layers.46": {
+     "n_bytes": 277635232,
+     "gaps": 21690560,
+     "overread": 1
+    },
+    "model.layers.47": {
+     "n_bytes": 278027314,
+     "gaps": 21720960,
+     "overread": 1
+    },
+    "model.layers.48": {
+     "n_bytes": 278039511,
+     "gaps": 21721920,
+     "overread": 1
+    },
+    "model.layers.49": {
+     "n_bytes": 278065420,
+     "gaps": 21724160,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 279955197,
+     "gaps": 21871680,
+     "overread": 1
+    },
+    "model.layers.50": {
+     "n_bytes": 277828779,
+     "gaps": 21705600,
+     "overread": 1
+    },
+    "model.layers.51": {
+     "n_bytes": 277919404,
+     "gaps": 21712640,
+     "overread": 1
+    },
+    "model.layers.52": {
+     "n_bytes": 278504497,
+     "gaps": 21758400,
+     "overread": 1
+    },
+    "model.layers.53": {
+     "n_bytes": 277925876,
+     "gaps": 21712960,
+     "overread": 1
+    },
+    "model.layers.54": {
+     "n_bytes": 278034929,
+     "gaps": 21721600,
+     "overread": 1
+    },
+    "model.layers.55": {
+     "n_bytes": 278033886,
+     "gaps": 21721600,
+     "overread": 1
+    },
+    "model.layers.56": {
+     "n_bytes": 277987024,
+     "gaps": 21717760,
+     "overread": 1
+    },
+    "model.layers.57": {
+     "n_bytes": 277985653,
+     "gaps": 21717760,
+     "overread": 1
+    },
+    "model.layers.58": {
+     "n_bytes": 277629743,
+     "gaps": 21689920,
+     "overread": 1
+    },
+    "model.layers.59": {
+     "n_bytes": 277900316,
+     "gaps": 21711040,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 279924135,
+     "gaps": 21869120,
+     "overread": 1
+    },
+    "model.layers.60": {
+     "n_bytes": 278047504,
+     "gaps": 21722560,
+     "overread": 1
+    },
+    "model.layers.61": {
+     "n_bytes": 277904362,
+     "gaps": 21711360,
+     "overread": 1
+    },
+    "model.layers.62": {
+     "n_bytes": 277681335,
+     "gaps": 21694080,
+     "overread": 1
+    },
+    "model.layers.63": {
+     "n_bytes": 278295878,
+     "gaps": 21742080,
+     "overread": 1
+    },
+    "model.layers.64": {
+     "n_bytes": 278351362,
+     "gaps": 21746240,
+     "overread": 1
+    },
+    "model.layers.65": {
+     "n_bytes": 278359465,
+     "gaps": 21746880,
+     "overread": 1
+    },
+    "model.layers.66": {
+     "n_bytes": 277988150,
+     "gaps": 21718080,
+     "overread": 1
+    },
+    "model.layers.67": {
+     "n_bytes": 277905181,
+     "gaps": 21711360,
+     "overread": 1
+    },
+    "model.layers.68": {
+     "n_bytes": 278140374,
+     "gaps": 21729920,
+     "overread": 1
+    },
+    "model.layers.69": {
+     "n_bytes": 278068649,
+     "gaps": 21724160,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 279843207,
+     "gaps": 21863040,
+     "overread": 1
+    },
+    "model.layers.70": {
+     "n_bytes": 277870347,
+     "gaps": 21708800,
+     "overread": 1
+    },
+    "model.layers.71": {
+     "n_bytes": 277859842,
+     "gaps": 21707840,
+     "overread": 1
+    },
+    "model.layers.72": {
+     "n_bytes": 278160788,
+     "gaps": 21731520,
+     "overread": 1
+    },
+    "model.layers.73": {
+     "n_bytes": 278204933,
+     "gaps": 21735040,
+     "overread": 1
+    },
+    "model.layers.74": {
+     "n_bytes": 278070734,
+     "gaps": 21724480,
+     "overread": 1
+    },
+    "model.layers.75": {
+     "n_bytes": 278236710,
+     "gaps": 21737280,
+     "overread": 1
+    },
+    "model.layers.76": {
+     "n_bytes": 280389243,
+     "gaps": 21905600,
+     "overread": 1
+    },
+    "model.layers.77": {
+     "n_bytes": 278347207,
+     "gaps": 21745920,
+     "overread": 1
+    },
+    "model.layers.78": {
+     "n_bytes": 278496662,
+     "gaps": 21757760,
+     "overread": 1
+    },
+    "model.layers.79": {
+     "n_bytes": 280015863,
+     "gaps": 21876480,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 279611403,
+     "gaps": 21844800,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 279419648,
+     "gaps": 21829760,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Mistral-Nemo-Instruct-2407-DF11": {
+   "sha": "53f2587180a70468d11966d1fd79f23d53620c4b",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 220225345,
+     "gaps": 17205120,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 224002813,
+     "gaps": 17500480,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 95675043,
+     "gaps": 7474880,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 89810545,
+     "gaps": 7016640,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 89673207,
+     "gaps": 7005760,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 89746343,
+     "gaps": 7011520,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 89705881,
+     "gaps": 7008320,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 89769528,
+     "gaps": 7013440,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 89805140,
+     "gaps": 7016320,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 89736007,
+     "gaps": 7010880,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 89669261,
+     "gaps": 7005440,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 89650004,
+     "gaps": 7004160,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 89649855,
+     "gaps": 7004160,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 89469390,
+     "gaps": 6990080,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 89699673,
+     "gaps": 7008000,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 89234923,
+     "gaps": 6971520,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 89127491,
+     "gaps": 6963200,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 89120907,
+     "gaps": 6962880,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 89114825,
+     "gaps": 6962240,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 88984729,
+     "gaps": 6952000,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 88987484,
+     "gaps": 6952320,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 88881451,
+     "gaps": 6944000,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 88831803,
+     "gaps": 6940160,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 88987349,
+     "gaps": 6952320,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 88951595,
+     "gaps": 6949440,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 89659625,
+     "gaps": 7004800,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 88894911,
+     "gaps": 6944960,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 88957729,
+     "gaps": 6950080,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 89005473,
+     "gaps": 6953600,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 88965146,
+     "gaps": 6950720,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 89274888,
+     "gaps": 6974720,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 89112050,
+     "gaps": 6961920,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 89206320,
+     "gaps": 6969280,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 89436574,
+     "gaps": 6987520,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 89726812,
+     "gaps": 7009920,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 89548010,
+     "gaps": 6996160,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 89631476,
+     "gaps": 7002560,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 89674447,
+     "gaps": 7006080,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 89740718,
+     "gaps": 7011200,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 89407131,
+     "gaps": 6984960,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 89549939,
+     "gaps": 6996160,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 89602102,
+     "gaps": 7000320,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Mistral-Small-24B-Instruct-2501-DF11": {
+   "sha": "5f927fbd2baa0b729fdc1862af5e71b8af87f1a8",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 219473995,
+     "gaps": 17146560,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 223467796,
+     "gaps": 17458560,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 184304866,
+     "gaps": 14399040,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 180935888,
+     "gaps": 14135680,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 180831106,
+     "gaps": 14127680,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 180874448,
+     "gaps": 14130880,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 181025554,
+     "gaps": 14142720,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 181096237,
+     "gaps": 14148160,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 181089111,
+     "gaps": 14147840,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 180982641,
+     "gaps": 14139520,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 180984953,
+     "gaps": 14139520,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 180994730,
+     "gaps": 14140480,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 180836886,
+     "gaps": 14128000,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 180798534,
+     "gaps": 14125120,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 180993785,
+     "gaps": 14140160,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 180647990,
+     "gaps": 14113280,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 180604954,
+     "gaps": 14110080,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 180595779,
+     "gaps": 14109120,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 180575770,
+     "gaps": 14107520,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 180461404,
+     "gaps": 14098560,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 180375121,
+     "gaps": 14091840,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 180331870,
+     "gaps": 14088640,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 180548018,
+     "gaps": 14105600,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 180443011,
+     "gaps": 14097280,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 180396395,
+     "gaps": 14093760,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 180589476,
+     "gaps": 14108800,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 180354859,
+     "gaps": 14090240,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 180313108,
+     "gaps": 14087040,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 180368590,
+     "gaps": 14091520,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 180454078,
+     "gaps": 14098240,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 180572582,
+     "gaps": 14107520,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 180879793,
+     "gaps": 14131520,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 181000872,
+     "gaps": 14140800,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 181417753,
+     "gaps": 14173440,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 181713052,
+     "gaps": 14196480,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 183083602,
+     "gaps": 14303680,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 180589815,
+     "gaps": 14108800,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 180683477,
+     "gaps": 14116160,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 180812465,
+     "gaps": 14126080,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 180832970,
+     "gaps": 14127680,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 180856717,
+     "gaps": 14129600,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 180763825,
+     "gaps": 14122240,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/OmniGen2-mllm-DF11": {
+   "sha": "f830167f773b3a5564fafdb323333bb266af9c82",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 102568472,
+     "gaps": 8013440,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 102568472,
+     "gaps": 8013440,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 25744993,
+     "gaps": 2011520,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 34701117,
+     "gaps": 2711040,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 25301790,
+     "gaps": 1976960,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 25214500,
+     "gaps": 1969920,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 25288051,
+     "gaps": 1975680,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 25112654,
+     "gaps": 1962240,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 25100378,
+     "gaps": 1961280,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 25130375,
+     "gaps": 1963520,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 25131230,
+     "gaps": 1963520,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 25203870,
+     "gaps": 1969280,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 25189174,
+     "gaps": 1968000,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 25302622,
+     "gaps": 1976960,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 31201909,
+     "gaps": 2437760,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 25353010,
+     "gaps": 1980800,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 25221481,
+     "gaps": 1970560,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 25184148,
+     "gaps": 1967680,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 25234106,
+     "gaps": 1971520,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 25176969,
+     "gaps": 1967040,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 25219157,
+     "gaps": 1970560,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 25242863,
+     "gaps": 1972160,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 25233674,
+     "gaps": 1971520,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 25156258,
+     "gaps": 1965440,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 25133638,
+     "gaps": 1963840,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 31599937,
+     "gaps": 2468800,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 25268369,
+     "gaps": 1974400,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 25353459,
+     "gaps": 1980800,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 25173524,
+     "gaps": 1966720,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 25195541,
+     "gaps": 1968640,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 24977150,
+     "gaps": 1951360,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 25080228,
+     "gaps": 1959680,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 30437937,
+     "gaps": 2378240,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 28506407,
+     "gaps": 2227200,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 27166745,
+     "gaps": 2122560,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 27089755,
+     "gaps": 2116480,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 25256634,
+     "gaps": 1973440,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 25413481,
+     "gaps": 1985600,
+     "overread": 1
+    },
+    "visual.blocks.0": {
+     "n_bytes": 6685877,
+     "gaps": 522560,
+     "overread": 1
+    },
+    "visual.blocks.1": {
+     "n_bytes": 6562810,
+     "gaps": 512960,
+     "overread": 1
+    },
+    "visual.blocks.10": {
+     "n_bytes": 6394396,
+     "gaps": 499840,
+     "overread": 1
+    },
+    "visual.blocks.11": {
+     "n_bytes": 6397426,
+     "gaps": 499840,
+     "overread": 1
+    },
+    "visual.blocks.12": {
+     "n_bytes": 6400724,
+     "gaps": 500160,
+     "overread": 1
+    },
+    "visual.blocks.13": {
+     "n_bytes": 6406633,
+     "gaps": 500800,
+     "overread": 1
+    },
+    "visual.blocks.14": {
+     "n_bytes": 6404969,
+     "gaps": 500480,
+     "overread": 1
+    },
+    "visual.blocks.15": {
+     "n_bytes": 6415101,
+     "gaps": 501440,
+     "overread": 1
+    },
+    "visual.blocks.16": {
+     "n_bytes": 6405288,
+     "gaps": 500480,
+     "overread": 1
+    },
+    "visual.blocks.17": {
+     "n_bytes": 6402714,
+     "gaps": 500480,
+     "overread": 1
+    },
+    "visual.blocks.18": {
+     "n_bytes": 6395391,
+     "gaps": 499840,
+     "overread": 1
+    },
+    "visual.blocks.19": {
+     "n_bytes": 6391579,
+     "gaps": 499520,
+     "overread": 1
+    },
+    "visual.blocks.2": {
+     "n_bytes": 6485798,
+     "gaps": 506880,
+     "overread": 1
+    },
+    "visual.blocks.20": {
+     "n_bytes": 6390258,
+     "gaps": 499520,
+     "overread": 1
+    },
+    "visual.blocks.21": {
+     "n_bytes": 6391062,
+     "gaps": 499520,
+     "overread": 1
+    },
+    "visual.blocks.22": {
+     "n_bytes": 6389524,
+     "gaps": 499200,
+     "overread": 1
+    },
+    "visual.blocks.23": {
+     "n_bytes": 6410238,
+     "gaps": 500800,
+     "overread": 1
+    },
+    "visual.blocks.24": {
+     "n_bytes": 6391747,
+     "gaps": 499520,
+     "overread": 1
+    },
+    "visual.blocks.25": {
+     "n_bytes": 6400530,
+     "gaps": 500160,
+     "overread": 1
+    },
+    "visual.blocks.26": {
+     "n_bytes": 6413919,
+     "gaps": 501120,
+     "overread": 1
+    },
+    "visual.blocks.27": {
+     "n_bytes": 6421434,
+     "gaps": 501760,
+     "overread": 1
+    },
+    "visual.blocks.28": {
+     "n_bytes": 6402801,
+     "gaps": 500480,
+     "overread": 1
+    },
+    "visual.blocks.29": {
+     "n_bytes": 6392493,
+     "gaps": 499520,
+     "overread": 1
+    },
+    "visual.blocks.3": {
+     "n_bytes": 6444673,
+     "gaps": 503680,
+     "overread": 1
+    },
+    "visual.blocks.30": {
+     "n_bytes": 6385249,
+     "gaps": 498880,
+     "overread": 1
+    },
+    "visual.blocks.31": {
+     "n_bytes": 6500345,
+     "gaps": 507840,
+     "overread": 1
+    },
+    "visual.blocks.4": {
+     "n_bytes": 6428977,
+     "gaps": 502400,
+     "overread": 1
+    },
+    "visual.blocks.5": {
+     "n_bytes": 6423277,
+     "gaps": 502080,
+     "overread": 1
+    },
+    "visual.blocks.6": {
+     "n_bytes": 6413402,
+     "gaps": 501120,
+     "overread": 1
+    },
+    "visual.blocks.7": {
+     "n_bytes": 6408317,
+     "gaps": 500800,
+     "overread": 1
+    },
+    "visual.blocks.8": {
+     "n_bytes": 6401175,
+     "gaps": 500160,
+     "overread": 1
+    },
+    "visual.blocks.9": {
+     "n_bytes": 6397316,
+     "gaps": 499840,
+     "overread": 1
+    },
+    "visual.merger.mlp": {
+     "n_bytes": 11833890,
+     "gaps": 924800,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Phi-4-reasoning-plus-DF11": {
+   "sha": "3124e501bed4242733d256623c8b644f02a8e0e4",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 167340360,
+     "gaps": 13073600,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 168253442,
+     "gaps": 13144960,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 111805571,
+     "gaps": 8735040,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 112248861,
+     "gaps": 8769600,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 111544252,
+     "gaps": 8714560,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 111736682,
+     "gaps": 8729600,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 111779575,
+     "gaps": 8732800,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 111564156,
+     "gaps": 8716160,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 111670306,
+     "gaps": 8724480,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 111617252,
+     "gaps": 8720320,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 111718048,
+     "gaps": 8728000,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 111708478,
+     "gaps": 8727360,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 111594264,
+     "gaps": 8718400,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 111372493,
+     "gaps": 8701120,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 111995500,
+     "gaps": 8749760,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 111320388,
+     "gaps": 8696960,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 111347437,
+     "gaps": 8699200,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 111387198,
+     "gaps": 8702400,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 111197174,
+     "gaps": 8687360,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 111222706,
+     "gaps": 8689280,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 111161326,
+     "gaps": 8684480,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 111118353,
+     "gaps": 8681280,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 111017751,
+     "gaps": 8673280,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 111055839,
+     "gaps": 8676480,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 110821545,
+     "gaps": 8658240,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 111981422,
+     "gaps": 8748800,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 110777064,
+     "gaps": 8654720,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 110875464,
+     "gaps": 8662400,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 111040725,
+     "gaps": 8675200,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 110796016,
+     "gaps": 8656000,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 110873808,
+     "gaps": 8662080,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 110987832,
+     "gaps": 8671040,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 111019118,
+     "gaps": 8673600,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 111181251,
+     "gaps": 8686080,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 111324674,
+     "gaps": 8697280,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 111676862,
+     "gaps": 8724800,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 111537162,
+     "gaps": 8713920,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 111802697,
+     "gaps": 8734720,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 111680254,
+     "gaps": 8725120,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 111556445,
+     "gaps": 8715520,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 111577279,
+     "gaps": 8717120,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 111459407,
+     "gaps": 8707840,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Qwen2.5-14B-Instruct-DF11": {
+   "sha": "52fa77651852ad0ff744a07d1ad1b69fb34f9149",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 257730955,
+     "gaps": 20135360,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 271160080,
+     "gaps": 21184640,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 90786818,
+     "gaps": 7092800,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 121579012,
+     "gaps": 9498560,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 89984436,
+     "gaps": 7030080,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 90069079,
+     "gaps": 7036800,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 89860586,
+     "gaps": 7020480,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 89950260,
+     "gaps": 7027520,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 90013610,
+     "gaps": 7032320,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 90064490,
+     "gaps": 7036480,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 90223041,
+     "gaps": 7048960,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 90238844,
+     "gaps": 7049920,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 90301447,
+     "gaps": 7055040,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 90357091,
+     "gaps": 7059200,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 123043318,
+     "gaps": 9612800,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 90419451,
+     "gaps": 7064320,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 90364588,
+     "gaps": 7059840,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 90342310,
+     "gaps": 7058240,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 90371365,
+     "gaps": 7060480,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 90401513,
+     "gaps": 7062720,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 90458128,
+     "gaps": 7067200,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 90420858,
+     "gaps": 7064320,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 90449701,
+     "gaps": 7066560,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 90485160,
+     "gaps": 7069440,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 90461285,
+     "gaps": 7067520,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 117499723,
+     "gaps": 9179840,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 90254974,
+     "gaps": 7051200,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 90138678,
+     "gaps": 7042240,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 90109219,
+     "gaps": 7040000,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 90148262,
+     "gaps": 7042880,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 90112672,
+     "gaps": 7040320,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 90099110,
+     "gaps": 7039040,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 90161133,
+     "gaps": 7043840,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 89944045,
+     "gaps": 7026880,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 89892115,
+     "gaps": 7023040,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 89903708,
+     "gaps": 7024000,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 115417457,
+     "gaps": 9017280,
+     "overread": 1
+    },
+    "model.layers.40": {
+     "n_bytes": 89918448,
+     "gaps": 7024960,
+     "overread": 1
+    },
+    "model.layers.41": {
+     "n_bytes": 89897701,
+     "gaps": 7023360,
+     "overread": 1
+    },
+    "model.layers.42": {
+     "n_bytes": 89941090,
+     "gaps": 7026880,
+     "overread": 1
+    },
+    "model.layers.43": {
+     "n_bytes": 90163266,
+     "gaps": 7044160,
+     "overread": 1
+    },
+    "model.layers.44": {
+     "n_bytes": 90251485,
+     "gaps": 7051200,
+     "overread": 1
+    },
+    "model.layers.45": {
+     "n_bytes": 90280603,
+     "gaps": 7053440,
+     "overread": 1
+    },
+    "model.layers.46": {
+     "n_bytes": 90428630,
+     "gaps": 7064960,
+     "overread": 1
+    },
+    "model.layers.47": {
+     "n_bytes": 90381878,
+     "gaps": 7061120,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 107603801,
+     "gaps": 8406720,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 99783191,
+     "gaps": 7795840,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 90547968,
+     "gaps": 7074240,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 90463624,
+     "gaps": 7067520,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 89932855,
+     "gaps": 7026240,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Qwen3-14B-DF11": {
+   "sha": "1b98c7539a10fdf293c66b3f9db0e69dd90454b0",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 257425660,
+     "gaps": 20111680,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 259425726,
+     "gaps": 20267840,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 109360359,
+     "gaps": 8544000,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 145912069,
+     "gaps": 11399680,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 106849102,
+     "gaps": 8347840,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 106953737,
+     "gaps": 8355840,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 107285492,
+     "gaps": 8381760,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 107638841,
+     "gaps": 8409600,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 107730883,
+     "gaps": 8416640,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 107618982,
+     "gaps": 8408000,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 107866288,
+     "gaps": 8427200,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 108067436,
+     "gaps": 8442880,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 108332732,
+     "gaps": 8463680,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 108402703,
+     "gaps": 8469120,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 148258088,
+     "gaps": 11582720,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 108601297,
+     "gaps": 8484480,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 108335188,
+     "gaps": 8464000,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 108222313,
+     "gaps": 8455040,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 108146546,
+     "gaps": 8448960,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 107896667,
+     "gaps": 8429440,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 107819875,
+     "gaps": 8423680,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 107830896,
+     "gaps": 8424320,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 107820780,
+     "gaps": 8423680,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 107712560,
+     "gaps": 8415360,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 107559929,
+     "gaps": 8403200,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 137996161,
+     "gaps": 10781120,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 107371966,
+     "gaps": 8388480,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 107365113,
+     "gaps": 8388160,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 107268828,
+     "gaps": 8380480,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 107262118,
+     "gaps": 8380160,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 107311207,
+     "gaps": 8384000,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 107391278,
+     "gaps": 8390080,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 107343873,
+     "gaps": 8386560,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 107495366,
+     "gaps": 8398080,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 107618377,
+     "gaps": 8408000,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 108222628,
+     "gaps": 8455040,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 129927445,
+     "gaps": 10150720,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 119136964,
+     "gaps": 9307840,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 110140612,
+     "gaps": 8604800,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 108824362,
+     "gaps": 8502080,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 107982270,
+     "gaps": 8436160,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 107284622,
+     "gaps": 8381760,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Qwen3-32B-DF11": {
+   "sha": "c61c74b61ec916fba4982c08bb913e994645cecf",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 256660903,
+     "gaps": 20051840,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 260007539,
+     "gaps": 20313280,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 165407422,
+     "gaps": 12922560,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 212762987,
+     "gaps": 16622400,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 158337805,
+     "gaps": 12370240,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 158367285,
+     "gaps": 12372480,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 159118175,
+     "gaps": 12431360,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 159175347,
+     "gaps": 12435840,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 160221157,
+     "gaps": 12517440,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 159144951,
+     "gaps": 12433280,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 159453266,
+     "gaps": 12457600,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 160116717,
+     "gaps": 12509120,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 159573567,
+     "gaps": 12466880,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 159167677,
+     "gaps": 12435200,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 211405673,
+     "gaps": 16516160,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 159607694,
+     "gaps": 12469440,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 159077820,
+     "gaps": 12428160,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 159154721,
+     "gaps": 12434240,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 159679657,
+     "gaps": 12475200,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 158857814,
+     "gaps": 12410880,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 158787206,
+     "gaps": 12405440,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 158963588,
+     "gaps": 12419200,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 159141654,
+     "gaps": 12432960,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 159182619,
+     "gaps": 12436160,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 159177221,
+     "gaps": 12435840,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 203908445,
+     "gaps": 15930560,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 161148565,
+     "gaps": 12589760,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 160967848,
+     "gaps": 12575680,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 159535410,
+     "gaps": 12464000,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 159664860,
+     "gaps": 12473920,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 158068502,
+     "gaps": 12349120,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 158128020,
+     "gaps": 12353920,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 158567607,
+     "gaps": 12388160,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 158896693,
+     "gaps": 12414080,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 159025977,
+     "gaps": 12424000,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 158864472,
+     "gaps": 12411520,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 192074272,
+     "gaps": 15006080,
+     "overread": 1
+    },
+    "model.layers.40": {
+     "n_bytes": 159219334,
+     "gaps": 12439040,
+     "overread": 1
+    },
+    "model.layers.41": {
+     "n_bytes": 159492420,
+     "gaps": 12460480,
+     "overread": 1
+    },
+    "model.layers.42": {
+     "n_bytes": 159901875,
+     "gaps": 12492480,
+     "overread": 1
+    },
+    "model.layers.43": {
+     "n_bytes": 160054163,
+     "gaps": 12504320,
+     "overread": 1
+    },
+    "model.layers.44": {
+     "n_bytes": 160292118,
+     "gaps": 12522880,
+     "overread": 1
+    },
+    "model.layers.45": {
+     "n_bytes": 159959730,
+     "gaps": 12496960,
+     "overread": 1
+    },
+    "model.layers.46": {
+     "n_bytes": 159739772,
+     "gaps": 12479680,
+     "overread": 1
+    },
+    "model.layers.47": {
+     "n_bytes": 159504026,
+     "gaps": 12461440,
+     "overread": 1
+    },
+    "model.layers.48": {
+     "n_bytes": 159182048,
+     "gaps": 12436160,
+     "overread": 1
+    },
+    "model.layers.49": {
+     "n_bytes": 159017213,
+     "gaps": 12423360,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 178968763,
+     "gaps": 13982080,
+     "overread": 1
+    },
+    "model.layers.50": {
+     "n_bytes": 159071973,
+     "gaps": 12427520,
+     "overread": 1
+    },
+    "model.layers.51": {
+     "n_bytes": 159040121,
+     "gaps": 12425280,
+     "overread": 1
+    },
+    "model.layers.52": {
+     "n_bytes": 158937553,
+     "gaps": 12417280,
+     "overread": 1
+    },
+    "model.layers.53": {
+     "n_bytes": 158694776,
+     "gaps": 12398080,
+     "overread": 1
+    },
+    "model.layers.54": {
+     "n_bytes": 158424524,
+     "gaps": 12376960,
+     "overread": 1
+    },
+    "model.layers.55": {
+     "n_bytes": 158403319,
+     "gaps": 12375360,
+     "overread": 1
+    },
+    "model.layers.56": {
+     "n_bytes": 158317946,
+     "gaps": 12368640,
+     "overread": 1
+    },
+    "model.layers.57": {
+     "n_bytes": 158276969,
+     "gaps": 12365440,
+     "overread": 1
+    },
+    "model.layers.58": {
+     "n_bytes": 158416729,
+     "gaps": 12376320,
+     "overread": 1
+    },
+    "model.layers.59": {
+     "n_bytes": 158566507,
+     "gaps": 12388160,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 164073501,
+     "gaps": 12818560,
+     "overread": 1
+    },
+    "model.layers.60": {
+     "n_bytes": 158472379,
+     "gaps": 12380800,
+     "overread": 1
+    },
+    "model.layers.61": {
+     "n_bytes": 158645398,
+     "gaps": 12394240,
+     "overread": 1
+    },
+    "model.layers.62": {
+     "n_bytes": 158843742,
+     "gaps": 12409920,
+     "overread": 1
+    },
+    "model.layers.63": {
+     "n_bytes": 159903564,
+     "gaps": 12492480,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 164898457,
+     "gaps": 12882880,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 159692791,
+     "gaps": 12476160,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 160293800,
+     "gaps": 12523200,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Qwen3-4B-DF11": {
+   "sha": "618eddad93ca71dacf56cef22e69c5968357dd6e",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "model.layers.0": {
+     "n_bytes": 33159834,
+     "gaps": 2590720,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 39663934,
+     "gaps": 3098880,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 33262984,
+     "gaps": 2598720,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 33192079,
+     "gaps": 2593280,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 33249647,
+     "gaps": 2597760,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 33336968,
+     "gaps": 2604480,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 33312678,
+     "gaps": 2602560,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 33457432,
+     "gaps": 2614080,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 33442613,
+     "gaps": 2612800,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 33464106,
+     "gaps": 2614400,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 33477628,
+     "gaps": 2615680,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 33564287,
+     "gaps": 2622400,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 40466267,
+     "gaps": 3161600,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 33508762,
+     "gaps": 2617920,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 33496452,
+     "gaps": 2616960,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 33566521,
+     "gaps": 2622400,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 33508970,
+     "gaps": 2617920,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 33443103,
+     "gaps": 2612800,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 33179279,
+     "gaps": 2592320,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 33143806,
+     "gaps": 2589440,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 33153186,
+     "gaps": 2590400,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 33203932,
+     "gaps": 2594240,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 33141547,
+     "gaps": 2589440,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 37492372,
+     "gaps": 2929280,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 33081638,
+     "gaps": 2584640,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 33122051,
+     "gaps": 2587840,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 33163637,
+     "gaps": 2591040,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 33246218,
+     "gaps": 2597440,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 33336240,
+     "gaps": 2604480,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 33313862,
+     "gaps": 2602880,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 33671251,
+     "gaps": 2630720,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 33471800,
+     "gaps": 2615040,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 33213647,
+     "gaps": 2594880,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 33207939,
+     "gaps": 2594560,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 33048164,
+     "gaps": 2582080,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 33438560,
+     "gaps": 2612480,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/Qwen3-8B-DF11": {
+   "sha": "24545db8fabc4190a4c684502ad90afdfb059cc4",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 204898658,
+     "gaps": 16008000,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 207423041,
+     "gaps": 16205120,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 62921904,
+     "gaps": 4915840,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 82723677,
+     "gaps": 6463040,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 62979990,
+     "gaps": 4920320,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 62901620,
+     "gaps": 4914240,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 63001762,
+     "gaps": 4922240,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 63107664,
+     "gaps": 4930560,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 63025190,
+     "gaps": 4924160,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 63212554,
+     "gaps": 4938560,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 63215335,
+     "gaps": 4938880,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 63230523,
+     "gaps": 4940160,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 63295415,
+     "gaps": 4944960,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 63500841,
+     "gaps": 4961280,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 84849220,
+     "gaps": 6629120,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 63312478,
+     "gaps": 4946560,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 63327850,
+     "gaps": 4947520,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 63392750,
+     "gaps": 4952640,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 63168971,
+     "gaps": 4935360,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 63105529,
+     "gaps": 4930240,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 62811637,
+     "gaps": 4907200,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 62828387,
+     "gaps": 4908480,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 62850189,
+     "gaps": 4910400,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 62935959,
+     "gaps": 4917120,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 62898425,
+     "gaps": 4914240,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 82643535,
+     "gaps": 6456640,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 62870373,
+     "gaps": 4912000,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 62906349,
+     "gaps": 4914560,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 62946904,
+     "gaps": 4917760,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 63020941,
+     "gaps": 4923520,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 63048841,
+     "gaps": 4925760,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 63210795,
+     "gaps": 4938560,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 67378804,
+     "gaps": 5264000,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 63480061,
+     "gaps": 4959680,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 62989215,
+     "gaps": 4921280,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 62921231,
+     "gaps": 4915840,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 62605289,
+     "gaps": 4891200,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 63106578,
+     "gaps": 4930240,
+     "overread": 1
+    }
+   }
+  },
+  "DFloat11/QwQ-32B-DF11": {
+   "sha": "e20dde21f8c0840070140ce6f0681a99a7976163",
+   "threads_per_block": 512,
+   "bytes_per_thread": 8,
+   "units": {
+    "lm_head": {
+     "n_bytes": 257963904,
+     "gaps": 20153600,
+     "overread": 1
+    },
+    "model.embed_tokens": {
+     "n_bytes": 274307406,
+     "gaps": 21430400,
+     "overread": 1
+    },
+    "model.layers.0": {
+     "n_bytes": 161644102,
+     "gaps": 12628480,
+     "overread": 1
+    },
+    "model.layers.1": {
+     "n_bytes": 218981731,
+     "gaps": 17108160,
+     "overread": 1
+    },
+    "model.layers.10": {
+     "n_bytes": 159369088,
+     "gaps": 12450880,
+     "overread": 1
+    },
+    "model.layers.11": {
+     "n_bytes": 159342352,
+     "gaps": 12448640,
+     "overread": 1
+    },
+    "model.layers.12": {
+     "n_bytes": 158887051,
+     "gaps": 12413120,
+     "overread": 1
+    },
+    "model.layers.13": {
+     "n_bytes": 159146824,
+     "gaps": 12433600,
+     "overread": 1
+    },
+    "model.layers.14": {
+     "n_bytes": 159143186,
+     "gaps": 12433280,
+     "overread": 1
+    },
+    "model.layers.15": {
+     "n_bytes": 159469153,
+     "gaps": 12458560,
+     "overread": 1
+    },
+    "model.layers.16": {
+     "n_bytes": 159349612,
+     "gaps": 12449280,
+     "overread": 1
+    },
+    "model.layers.17": {
+     "n_bytes": 159264829,
+     "gaps": 12442880,
+     "overread": 1
+    },
+    "model.layers.18": {
+     "n_bytes": 159288780,
+     "gaps": 12444480,
+     "overread": 1
+    },
+    "model.layers.19": {
+     "n_bytes": 159330892,
+     "gaps": 12448000,
+     "overread": 1
+    },
+    "model.layers.2": {
+     "n_bytes": 215102211,
+     "gaps": 16805120,
+     "overread": 1
+    },
+    "model.layers.20": {
+     "n_bytes": 159279488,
+     "gaps": 12443840,
+     "overread": 1
+    },
+    "model.layers.21": {
+     "n_bytes": 159275689,
+     "gaps": 12443520,
+     "overread": 1
+    },
+    "model.layers.22": {
+     "n_bytes": 159256486,
+     "gaps": 12441920,
+     "overread": 1
+    },
+    "model.layers.23": {
+     "n_bytes": 159337247,
+     "gaps": 12448320,
+     "overread": 1
+    },
+    "model.layers.24": {
+     "n_bytes": 159282884,
+     "gaps": 12444160,
+     "overread": 1
+    },
+    "model.layers.25": {
+     "n_bytes": 159291060,
+     "gaps": 12444800,
+     "overread": 1
+    },
+    "model.layers.26": {
+     "n_bytes": 159382207,
+     "gaps": 12451840,
+     "overread": 1
+    },
+    "model.layers.27": {
+     "n_bytes": 159436831,
+     "gaps": 12456320,
+     "overread": 1
+    },
+    "model.layers.28": {
+     "n_bytes": 159525738,
+     "gaps": 12463040,
+     "overread": 1
+    },
+    "model.layers.29": {
+     "n_bytes": 159498722,
+     "gaps": 12461120,
+     "overread": 1
+    },
+    "model.layers.3": {
+     "n_bytes": 211422435,
+     "gaps": 16517440,
+     "overread": 1
+    },
+    "model.layers.30": {
+     "n_bytes": 159439878,
+     "gaps": 12456320,
+     "overread": 1
+    },
+    "model.layers.31": {
+     "n_bytes": 159354735,
+     "gaps": 12449600,
+     "overread": 1
+    },
+    "model.layers.32": {
+     "n_bytes": 159561232,
+     "gaps": 12465920,
+     "overread": 1
+    },
+    "model.layers.33": {
+     "n_bytes": 159474717,
+     "gaps": 12459200,
+     "overread": 1
+    },
+    "model.layers.34": {
+     "n_bytes": 159596607,
+     "gaps": 12468800,
+     "overread": 1
+    },
+    "model.layers.35": {
+     "n_bytes": 159755803,
+     "gaps": 12480960,
+     "overread": 1
+    },
+    "model.layers.36": {
+     "n_bytes": 159780975,
+     "gaps": 12483200,
+     "overread": 1
+    },
+    "model.layers.37": {
+     "n_bytes": 159717223,
+     "gaps": 12478080,
+     "overread": 1
+    },
+    "model.layers.38": {
+     "n_bytes": 159669136,
+     "gaps": 12474240,
+     "overread": 1
+    },
+    "model.layers.39": {
+     "n_bytes": 159731296,
+     "gaps": 12479040,
+     "overread": 1
+    },
+    "model.layers.4": {
+     "n_bytes": 209328213,
+     "gaps": 16353920,
+     "overread": 1
+    },
+    "model.layers.40": {
+     "n_bytes": 159625417,
+     "gaps": 12471040,
+     "overread": 1
+    },
+    "model.layers.41": {
+     "n_bytes": 159727020,
+     "gaps": 12478720,
+     "overread": 1
+    },
+    "model.layers.42": {
+     "n_bytes": 159777363,
+     "gaps": 12482880,
+     "overread": 1
+    },
+    "model.layers.43": {
+     "n_bytes": 159820423,
+     "gaps": 12486080,
+     "overread": 1
+    },
+    "model.layers.44": {
+     "n_bytes": 159933668,
+     "gaps": 12495040,
+     "overread": 1
+    },
+    "model.layers.45": {
+     "n_bytes": 159691169,
+     "gaps": 12476160,
+     "overread": 1
+    },
+    "model.layers.46": {
+     "n_bytes": 159259652,
+     "gaps": 12442240,
+     "overread": 1
+    },
+    "model.layers.47": {
+     "n_bytes": 159015838,
+     "gaps": 12423360,
+     "overread": 1
+    },
+    "model.layers.48": {
+     "n_bytes": 158865167,
+     "gaps": 12411520,
+     "overread": 1
+    },
+    "model.layers.49": {
+     "n_bytes": 158941148,
+     "gaps": 12417280,
+     "overread": 1
+    },
+    "model.layers.5": {
+     "n_bytes": 196419770,
+     "gaps": 15345600,
+     "overread": 1
+    },
+    "model.layers.50": {
+     "n_bytes": 158866688,
+     "gaps": 12411520,
+     "overread": 1
+    },
+    "model.layers.51": {
+     "n_bytes": 158697796,
+     "gaps": 12398400,
+     "overread": 1
+    },
+    "model.layers.52": {
+     "n_bytes": 158737645,
+     "gaps": 12401600,
+     "overread": 1
+    },
+    "model.layers.53": {
+     "n_bytes": 158339930,
+     "gaps": 12370560,
+     "overread": 1
+    },
+    "model.layers.54": {
+     "n_bytes": 158203589,
+     "gaps": 12359680,
+     "overread": 1
+    },
+    "model.layers.55": {
+     "n_bytes": 158189300,
+     "gaps": 12358720,
+     "overread": 1
+    },
+    "model.layers.56": {
+     "n_bytes": 158264966,
+     "gaps": 12364480,
+     "overread": 1
+    },
+    "model.layers.57": {
+     "n_bytes": 158155453,
+     "gaps": 12356160,
+     "overread": 1
+    },
+    "model.layers.58": {
+     "n_bytes": 158220499,
+     "gaps": 12361280,
+     "overread": 1
+    },
+    "model.layers.59": {
+     "n_bytes": 158611773,
+     "gaps": 12391680,
+     "overread": 1
+    },
+    "model.layers.6": {
+     "n_bytes": 187556232,
+     "gaps": 14653120,
+     "overread": 1
+    },
+    "model.layers.60": {
+     "n_bytes": 158862982,
+     "gaps": 12411200,
+     "overread": 1
+    },
+    "model.layers.61": {
+     "n_bytes": 159047218,
+     "gaps": 12425600,
+     "overread": 1
+    },
+    "model.layers.62": {
+     "n_bytes": 159489171,
+     "gaps": 12460160,
+     "overread": 1
+    },
+    "model.layers.63": {
+     "n_bytes": 159885852,
+     "gaps": 12491200,
+     "overread": 1
+    },
+    "model.layers.7": {
+     "n_bytes": 162869031,
+     "gaps": 12724160,
+     "overread": 1
+    },
+    "model.layers.8": {
+     "n_bytes": 160031049,
+     "gaps": 12502720,
+     "overread": 1
+    },
+    "model.layers.9": {
+     "n_bytes": 159377151,
+     "gaps": 12451520,
+     "overread": 1
+    }
+   }
+  }
+ },
+ "total": {
+  "1": 973
+ }
+}
