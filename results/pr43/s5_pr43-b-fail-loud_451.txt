@@ -1,0 +1,21 @@
+transformers 4.51.3, dfloat11 original 0.5.0
+DeepSeek-R1-0528-Qwen3-8B-DF11         units  38/ 38  params not loaded    0  printed problems    0  error: -  OK
+DeepSeek-R1-Distill-Llama-8B-DF11      units  34/ 34  params not loaded    0  printed problems    0  error: -  OK
+DeepSeek-R1-Distill-Qwen-14B-DF11      units  50/ 50  params not loaded    0  printed problems    0  error: -  OK
+DeepSeek-R1-Distill-Qwen-32B-DF11      units  66/ 66  params not loaded    0  printed problems    0  error: -  OK
+DeepSeek-R1-Distill-Qwen-7B-DF11       units  30/ 30  params not loaded    0  printed problems    0  error: -  OK
+Llama-3.1-8B-Instruct-DF11             units  34/ 34  params not loaded    0  printed problems    0  error: -  OK
+Llama-3.3-70B-Instruct-DF11            units  82/ 82  params not loaded    0  printed problems    0  error: -  OK
+Mistral-Nemo-Instruct-2407-DF11        units  42/ 42  params not loaded    0  printed problems    0  error: -  OK
+Mistral-Small-24B-Instruct-2501-DF11   units  42/ 42  params not loaded    0  printed problems    0  error: -  OK
+OmniGen2-mllm-DF11                     units  71/ 71  params not loaded    0  printed problems    0  error: -  OK
+Phi-4-reasoning-plus-DF11              units  42/ 42  params not loaded    0  printed problems    0  error: -  OK
+QwQ-32B-DF11                           units  66/ 66  params not loaded    0  printed problems    0  error: -  OK
+Qwen2.5-14B-Instruct-DF11              units  50/ 50  params not loaded    0  printed problems    0  error: -  OK
+Qwen3-14B-DF11                         units  42/ 42  params not loaded    0  printed problems    0  error: -  OK
+Qwen3-32B-DF11                         units  66/ 66  params not loaded    0  printed problems    0  error: -  OK
+Qwen3-4B-DF11                          units  36/ 36  params not loaded    0  printed problems    0  error: -  OK
+Qwen3-8B-DF11                          units  38/ 38  params not loaded    0  printed problems    0  error: -  OK
+gemma-3-12b-it-DF11                    units  48/ 48  params not loaded    0  printed problems    0  error: -  OK
+gemma-3-27b-it-DF11                    units  62/ 62  params not loaded    0  printed problems    0  error: -  OK
+gemma-3-4b-it-DF11                     units  34/ 34  params not loaded    0  printed problems    0  error: -  OK

@@ -1,0 +1,459 @@
+========= COMPUTE-SANITIZER
+<x>/v451/lib/python3.12/site-packages/dfloat11/dfloat11.py:19: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+Fetching 47 files:   0%|          | 0/47 [00:00<?, ?it/s]Fetching 47 files:  17%|█▋        | 8/47 [00:02<00:14,  2.74it/s]Fetching 47 files:  34%|███▍      | 16/47 [00:05<00:10,  3.07it/s]Fetching 47 files:  51%|█████     | 24/47 [00:07<00:06,  3.30it/s]Fetching 47 files:  68%|██████▊   | 32/47 [00:11<00:05,  2.73it/s]Fetching 47 files:  85%|████████▌ | 40/47 [00:14<00:02,  2.78it/s]Fetching 47 files: 100%|██████████| 47/47 [00:15<00:00,  2.94it/s]
+Loading DFloat11 safetensors:   0%|          | 0/37 [00:00<?, ?it/s]Loading DFloat11 safetensors:  11%|█         | 4/37 [00:00<00:02, 12.72it/s]Loading DFloat11 safetensors:  22%|██▏       | 8/37 [00:00<00:01, 20.71it/s]Loading DFloat11 safetensors:  35%|███▌      | 13/37 [00:00<00:00, 28.35it/s]Loading DFloat11 safetensors:  49%|████▊     | 18/37 [00:00<00:00, 33.49it/s]Loading DFloat11 safetensors:  62%|██████▏   | 23/37 [00:00<00:00, 37.09it/s]Loading DFloat11 safetensors:  76%|███████▌  | 28/37 [00:00<00:00, 39.76it/s]Loading DFloat11 safetensors:  89%|████████▉ | 33/37 [00:00<00:00, 41.88it/s]Loading DFloat11 safetensors: 100%|██████████| 37/37 [00:01<00:00, 34.90it/s]
+Total model size: 6.5031 GB
+Allocated 100925440 bf16 on device cuda:0
+========= Invalid __global__ read of size 1 bytes
+=========     at decode+0x380
+=========     by thread (511,0,0) in block (8095,0,0)
+=========     Address 0x7abe60a78800 is out of bounds
+=========     and is 1 bytes after the nearest allocation at 0x7abe60800000 of size 2590720 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: __pyx_f_13cupy_backends_4cuda_3api_6driver_launchKernel(long, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, long, long, long, int) in driver.cpp:8369 [0xda7f] in driver.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: __pyx_f_4cupy_4cuda_8function__launch(long, long, int, int, long, int, int, _object*, long, unsigned long, __pyx_opt_args_4cupy_4cuda_8function__launch*) [clone .constprop.124] in function.cpp:10804 [0x16fd4] in function.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: __pyx_pw_4cupy_4cuda_8function_8Function_3__call__(_object*, _object*, _object*) in function.cpp:11120 [0x1a148] in function.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: _PyObject_MakeTpCall [0x148eed] in python
+=========         Host Frame: __pyx_pw_4cupy_5_core_3raw_9RawKernel_5__call__(_object*, _object*, _object*) in raw.cpp:3945 [0xbdda] in raw.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: _PyObject_MakeTpCall [0x148eed] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame: PyEval_EvalCode [0x1d571a] in python
+=========         Host Frame:  [0x2084c1] in python
+=========         Host Frame:  [0x2b44f2] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4259] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b408e] in python
+=========         Host Frame: Py_RunMain [0x2bc0f4] in python
+=========         Host Frame: Py_BytesMain [0x2bbbdc] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x257004] in python
+=========         Host Frame: decode_hook in dfloat11.py:143
+=========         Host Frame: inner in module.py:1818
+=========         Host Frame: _call_impl in module.py:1881
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:576
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:850
+=========         Host Frame: wrapped_func in deprecation.py:172
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: main in sanitizer_plain.py:29
+========= 
+========= Program hit cudaErrorLaunchFailure (error 719) due to "unspecified launch failure" on CUDA API call to cudaLaunchKernel.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: void at::native::gpu_kernel_impl_nocast<__nv_hdl_wrapper_t<false, false, false, __nv_dl_tag<void (*)(at::TensorIteratorBase&, float), &(void at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)), 1u>, float (float)> >(at::TensorIteratorBase&, __nv_hdl_wrapper_t<false, false, false, __nv_dl_tag<void (*)(at::TensorIteratorBase&, float), &(void at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)), 1u>, float (float)> const&) [0x236460c] in libtorch_cuda.so
+=========         Host Frame: void at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float) [0x2384fa5] in libtorch_cuda.so
+=========         Host Frame: at::(anonymous namespace)::wrapper_CUDA_pow_Tensor_Scalar(at::Tensor const&, c10::Scalar const&) [0x33271fb] in libtorch_cuda.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, c10::Scalar const&), &at::(anonymous namespace)::wrapper_CUDA_pow_Tensor_Scalar>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, c10::Scalar const&> >, at::Tensor (at::Tensor const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x332728e] in libtorch_cuda.so
+=========         Host Frame: at::_ops::pow_Tensor_Scalar::redispatch(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x2353908] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::VariableType::(anonymous namespace)::pow_Tensor_Scalar(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x4b11f95] in libtorch_cpu.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&), &torch::autograd::VariableType::(anonymous namespace)::pow_Tensor_Scalar>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&> >, at::Tensor (c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x4b12431] in libtorch_cpu.so
+=========         Host Frame: at::_ops::pow_Tensor_Scalar::call(at::Tensor const&, c10::Scalar const&) [0x238bde8] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::THPVariable_pow(_object*, _object*, _object*) [0x44d20d] in libtorch_python.so
+=========         Host Frame:  [0x151237] in python
+=========         Host Frame: PyObject_Vectorcall [0x149824] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame: PyEval_EvalCode [0x1d571a] in python
+=========         Host Frame:  [0x2084c1] in python
+=========         Host Frame:  [0x2b44f2] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4259] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b408e] in python
+=========         Host Frame: Py_RunMain [0x2bc0f4] in python
+=========         Host Frame: Py_BytesMain [0x2bbbdc] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x257004] in python
+=========         Host Frame: forward in modeling_qwen3.py:74
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:286
+=========         Host Frame: inner in module.py:1829
+=========         Host Frame: _call_impl in module.py:1881
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:576
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:850
+=========         Host Frame: wrapped_func in deprecation.py:172
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: main in sanitizer_plain.py:29
+========= 
+========= Program hit cudaErrorLaunchFailure (error 719) due to "unspecified launch failure" on CUDA API call to cudaGetLastError.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: void at::native::gpu_kernel_impl_nocast<__nv_hdl_wrapper_t<false, false, false, __nv_dl_tag<void (*)(at::TensorIteratorBase&, float), &(void at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)), 1u>, float (float)> >(at::TensorIteratorBase&, __nv_hdl_wrapper_t<false, false, false, __nv_dl_tag<void (*)(at::TensorIteratorBase&, float), &(void at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float)), 1u>, float (float)> const&) [0x2364622] in libtorch_cuda.so
+=========         Host Frame: void at::native::(anonymous namespace)::pow_tensor_scalar_kernel_impl<float, float>(at::TensorIteratorBase&, float) [0x2384fa5] in libtorch_cuda.so
+=========         Host Frame: at::(anonymous namespace)::wrapper_CUDA_pow_Tensor_Scalar(at::Tensor const&, c10::Scalar const&) [0x33271fb] in libtorch_cuda.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, c10::Scalar const&), &at::(anonymous namespace)::wrapper_CUDA_pow_Tensor_Scalar>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, c10::Scalar const&> >, at::Tensor (at::Tensor const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x332728e] in libtorch_cuda.so
+=========         Host Frame: at::_ops::pow_Tensor_Scalar::redispatch(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x2353908] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::VariableType::(anonymous namespace)::pow_Tensor_Scalar(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x4b11f95] in libtorch_cpu.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&), &torch::autograd::VariableType::(anonymous namespace)::pow_Tensor_Scalar>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&> >, at::Tensor (c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x4b12431] in libtorch_cpu.so
+=========         Host Frame: at::_ops::pow_Tensor_Scalar::call(at::Tensor const&, c10::Scalar const&) [0x238bde8] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::THPVariable_pow(_object*, _object*, _object*) [0x44d20d] in libtorch_python.so
+=========         Host Frame:  [0x151237] in python
+=========         Host Frame: PyObject_Vectorcall [0x149824] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame: PyEval_EvalCode [0x1d571a] in python
+=========         Host Frame:  [0x2084c1] in python
+=========         Host Frame:  [0x2b44f2] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4259] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b408e] in python
+=========         Host Frame: Py_RunMain [0x2bc0f4] in python
+=========         Host Frame: Py_BytesMain [0x2bbbdc] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x257004] in python
+=========         Host Frame: forward in modeling_qwen3.py:74
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:286
+=========         Host Frame: inner in module.py:1829
+=========         Host Frame: _call_impl in module.py:1881
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:576
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:850
+=========         Host Frame: wrapped_func in deprecation.py:172
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: main in sanitizer_plain.py:29
+========= 
+========= Program hit cudaErrorLaunchFailure (error 719) due to "unspecified launch failure" on CUDA API call to cudaFree.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: c10::cuda::CUDACachingAllocator::Native::uncached_delete(void*) [0x18073] in libc10_cuda.so
+=========         Host Frame: c10::StorageImpl::~StorageImpl() [0x4827ae] in libtorch_python.so
+=========         Host Frame: c10::TensorImpl::~TensorImpl() [0x7ad68] in libc10.so
+=========         Host Frame: at::(anonymous namespace)::structured_pow_Tensor_Scalar_out_functional::~structured_pow_Tensor_Scalar_out_functional() [0x331d1b2] in libtorch_cuda.so
+=========         Host Frame: at::(anonymous namespace)::wrapper_CUDA_pow_Tensor_Scalar(at::Tensor const&, c10::Scalar const&) [clone .cold] [0x9e69bb] in libtorch_cuda.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, c10::Scalar const&), &at::(anonymous namespace)::wrapper_CUDA_pow_Tensor_Scalar>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, c10::Scalar const&> >, at::Tensor (at::Tensor const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x332728e] in libtorch_cuda.so
+=========         Host Frame: at::_ops::pow_Tensor_Scalar::redispatch(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x2353908] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::VariableType::(anonymous namespace)::pow_Tensor_Scalar(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x4b11f95] in libtorch_cpu.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&), &torch::autograd::VariableType::(anonymous namespace)::pow_Tensor_Scalar>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&> >, at::Tensor (c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x4b12431] in libtorch_cpu.so
+=========         Host Frame: at::_ops::pow_Tensor_Scalar::call(at::Tensor const&, c10::Scalar const&) [0x238bde8] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::THPVariable_pow(_object*, _object*, _object*) [0x44d20d] in libtorch_python.so
+=========         Host Frame:  [0x151237] in python
+=========         Host Frame: PyObject_Vectorcall [0x149824] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame: PyEval_EvalCode [0x1d571a] in python
+=========         Host Frame:  [0x2084c1] in python
+=========         Host Frame:  [0x2b44f2] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4259] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b408e] in python
+=========         Host Frame: Py_RunMain [0x2bc0f4] in python
+=========         Host Frame: Py_BytesMain [0x2bbbdc] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x257004] in python
+=========         Host Frame: forward in modeling_qwen3.py:74
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:286
+=========         Host Frame: inner in module.py:1829
+=========         Host Frame: _call_impl in module.py:1881
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:576
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:850
+=========         Host Frame: wrapped_func in deprecation.py:172
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: main in sanitizer_plain.py:29
+========= 
+========= Program hit cudaErrorLaunchFailure (error 719) due to "unspecified launch failure" on CUDA API call to cudaGetLastError.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: c10::cuda::c10_cuda_check_implementation(int, char const*, char const*, int, bool) [0x57bdc] in libc10_cuda.so
+=========         Host Frame: c10::StorageImpl::~StorageImpl() [0x4827ae] in libtorch_python.so
+=========         Host Frame: c10::TensorImpl::~TensorImpl() [0x7ad68] in libc10.so
+=========         Host Frame: at::(anonymous namespace)::structured_pow_Tensor_Scalar_out_functional::~structured_pow_Tensor_Scalar_out_functional() [0x331d1b2] in libtorch_cuda.so
+=========         Host Frame: at::(anonymous namespace)::wrapper_CUDA_pow_Tensor_Scalar(at::Tensor const&, c10::Scalar const&) [clone .cold] [0x9e69bb] in libtorch_cuda.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (at::Tensor const&, c10::Scalar const&), &at::(anonymous namespace)::wrapper_CUDA_pow_Tensor_Scalar>, at::Tensor, c10::guts::typelist::typelist<at::Tensor const&, c10::Scalar const&> >, at::Tensor (at::Tensor const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x332728e] in libtorch_cuda.so
+=========         Host Frame: at::_ops::pow_Tensor_Scalar::redispatch(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x2353908] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::VariableType::(anonymous namespace)::pow_Tensor_Scalar(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x4b11f95] in libtorch_cpu.so
+=========         Host Frame: c10::impl::wrap_kernel_functor_unboxed_<c10::impl::detail::WrapFunctionIntoFunctor_<c10::CompileTimeFunctionPointer<at::Tensor (c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&), &torch::autograd::VariableType::(anonymous namespace)::pow_Tensor_Scalar>, at::Tensor, c10::guts::typelist::typelist<c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&> >, at::Tensor (c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&)>::call(c10::OperatorKernel*, c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) [0x4b12431] in libtorch_cpu.so
+=========         Host Frame: at::_ops::pow_Tensor_Scalar::call(at::Tensor const&, c10::Scalar const&) [0x238bde8] in libtorch_cpu.so
+=========         Host Frame: torch::autograd::THPVariable_pow(_object*, _object*, _object*) [0x44d20d] in libtorch_python.so
+=========         Host Frame:  [0x151237] in python
+=========         Host Frame: PyObject_Vectorcall [0x149824] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14ca33] in python
+=========         Host Frame: PyObject_Call [0x14b054] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a739] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: PyObject_Call [0x14afab] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame:  [0x14c96c] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1db2c9] in python
+=========         Host Frame: _PyObject_Call_Prepend [0x14a671] in python
+=========         Host Frame:  [0x1a3397] in python
+=========         Host Frame: _PyObject_MakeTpCall [0x148e24] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame: PyEval_EvalCode [0x1d571a] in python
+=========         Host Frame:  [0x2084c1] in python
+=========         Host Frame:  [0x2b44f2] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4259] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b408e] in python
+=========         Host Frame: Py_RunMain [0x2bc0f4] in python
+=========         Host Frame: Py_BytesMain [0x2bbbdc] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x257004] in python
+=========         Host Frame: forward in modeling_qwen3.py:74
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:286
+=========         Host Frame: inner in module.py:1829
+=========         Host Frame: _call_impl in module.py:1881
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:576
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: forward in modeling_qwen3.py:850
+=========         Host Frame: wrapped_func in deprecation.py:172
+=========         Host Frame: wrapper in generic.py:965
+=========         Host Frame: _call_impl in module.py:1786
+=========         Host Frame: _wrapped_call_impl in module.py:1775
+=========         Host Frame: main in sanitizer_plain.py:29
+========= 
+terminate called after throwing an instance of 'c10::AcceleratorError'
+  what():  CUDA error: unspecified launch failure
+Search for `cudaErrorLaunchFailure' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Exception raised from c10_cuda_check_implementation at /pytorch/c10/cuda/CUDAException.cpp:44 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x80 (0x7ac624d7cb80 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #1: <unknown function> + 0x11fb7 (0x7ac6251a3fb7 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10_cuda.so)
+frame #2: <unknown function> + 0x4827af (0x7ac616c2b7af in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #3: c10::TensorImpl::~TensorImpl() + 0x9 (0x7ac624d59d69 in /usr/local/lib/python3.12/dist-packages/torch/lib/libc10.so)
+frame #4: <unknown function> + 0x331d1b3 (0x7ac5c8e931b3 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #5: <unknown function> + 0x9e69bc (0x7ac5c655c9bc in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #6: <unknown function> + 0x332728f (0x7ac5c8e9d28f in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cuda.so)
+frame #7: at::_ops::pow_Tensor_Scalar::redispatch(c10::DispatchKeySet, at::Tensor const&, c10::Scalar const&) + 0x79 (0x7ac6041a6909 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #8: <unknown function> + 0x4b11f96 (0x7ac606964f96 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x4b12432 (0x7ac606965432 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #10: at::_ops::pow_Tensor_Scalar::call(at::Tensor const&, c10::Scalar const&) + 0xc9 (0x7ac6041dede9 in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x44d20e (0x7ac616bf620e in /usr/local/lib/python3.12/dist-packages/torch/lib/libtorch_python.so)
+frame #12: <x>/v451/bin/python() [0x551238]
+frame #13: PyObject_Vectorcall + 0x35 (0x549825 in <x>/v451/bin/python)
+frame #14: _PyEval_EvalFrameDefault + 0xa89 (0x5d71d9 in <x>/v451/bin/python)
+frame #15: <x>/v451/bin/python() [0x54c96d]
+frame #16: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #17: <x>/v451/bin/python() [0x54c96d]
+frame #18: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #19: _PyObject_Call_Prepend + 0xc2 (0x54a672 in <x>/v451/bin/python)
+frame #20: <x>/v451/bin/python() [0x5a3398]
+frame #21: _PyObject_MakeTpCall + 0x75 (0x548e25 in <x>/v451/bin/python)
+frame #22: _PyEval_EvalFrameDefault + 0xa89 (0x5d71d9 in <x>/v451/bin/python)
+frame #23: <x>/v451/bin/python() [0x54ca34]
+frame #24: PyObject_Call + 0x115 (0x54b055 in <x>/v451/bin/python)
+frame #25: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #26: <x>/v451/bin/python() [0x54ca34]
+frame #27: PyObject_Call + 0x115 (0x54b055 in <x>/v451/bin/python)
+frame #28: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #29: _PyObject_Call_Prepend + 0x18a (0x54a73a in <x>/v451/bin/python)
+frame #30: <x>/v451/bin/python() [0x5a3398]
+frame #31: PyObject_Call + 0x6c (0x54afac in <x>/v451/bin/python)
+frame #32: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #33: <x>/v451/bin/python() [0x54ca34]
+frame #34: PyObject_Call + 0x115 (0x54b055 in <x>/v451/bin/python)
+frame #35: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #36: <x>/v451/bin/python() [0x54ca34]
+frame #37: PyObject_Call + 0x115 (0x54b055 in <x>/v451/bin/python)
+frame #38: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #39: _PyObject_Call_Prepend + 0x18a (0x54a73a in <x>/v451/bin/python)
+frame #40: <x>/v451/bin/python() [0x5a3398]
+frame #41: PyObject_Call + 0x6c (0x54afac in <x>/v451/bin/python)
+frame #42: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #43: <x>/v451/bin/python() [0x54c96d]
+frame #44: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #45: <x>/v451/bin/python() [0x54c96d]
+frame #46: _PyEval_EvalFrameDefault + 0x4b7a (0x5db2ca in <x>/v451/bin/python)
+frame #47: _PyObject_Call_Prepend + 0xc2 (0x54a672 in <x>/v451/bin/python)
+frame #48: <x>/v451/bin/python() [0x5a3398]
+frame #49: _PyObject_MakeTpCall + 0x75 (0x548e25 in <x>/v451/bin/python)
+frame #50: _PyEval_EvalFrameDefault + 0xa89 (0x5d71d9 in <x>/v451/bin/python)
+frame #51: PyEval_EvalCode + 0x15b (0x5d571b in <x>/v451/bin/python)
+frame #52: <x>/v451/bin/python() [0x6084c2]
+frame #53: <x>/v451/bin/python() [0x6b44f3]
+frame #54: _PyRun_SimpleFileObject + 0x1aa (0x6b425a in <x>/v451/bin/python)
+frame #55: _PyRun_AnyFileObject + 0x4f (0x6b408f in <x>/v451/bin/python)
+frame #56: Py_RunMain + 0x3b5 (0x6bc0f5 in <x>/v451/bin/python)
+frame #57: Py_BytesMain + 0x2d (0x6bbbdd in <x>/v451/bin/python)
+frame #58: <unknown function> + 0x2a1ca (0x7ac62b93a1ca in /lib/x86_64-linux-gnu/libc.so.6)
+frame #59: __libc_start_main + 0x8b (0x7ac62b93a28b in /lib/x86_64-linux-gnu/libc.so.6)
+frame #60: _start + 0x25 (0x657005 in <x>/v451/bin/python)
+
+========= Error: process didn't terminate successfully
+========= Target application returned an error
+========= ERROR SUMMARY: 5 errors

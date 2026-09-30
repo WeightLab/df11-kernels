@@ -1,0 +1,9 @@
+{
+ "transformers": "5.17.0",
+ "dfloat11": "/root/dfl/pr43-a-import/dfloat11/__init__.py",
+ "raised": null,
+ "units_with_hook": 4,
+ "expected_units": 36,
+ "printed_cannot_find": 0,
+ "loaded_silently_incomplete": true
+}

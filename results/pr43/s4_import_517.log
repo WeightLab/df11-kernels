@@ -1,0 +1,9 @@
+<root>/dfl/pr43-a-import/dfloat11/dfloat11.py:19: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+{'repo': 'DFloat11/Qwen3-8B-DF11', 'date': '2026-09-30T09:59:33Z', 'gpu': 'NVIDIA A100-SXM4-80GB', 'torch': '2.9.1+cu128', 'transformers': '5.17.0', 'python': '3.12.3', 'dfloat11': 'original 0.5.0'}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading DFloat11 safetensors:   0%|          | 0/39 [00:00<?, ?it/s]Loading DFloat11 safetensors:  18%|█▊        | 7/39 [00:00<00:00, 57.26it/s]Loading DFloat11 safetensors:  33%|███▎      | 13/39 [00:00<00:00, 48.77it/s]Loading DFloat11 safetensors:  46%|████▌     | 18/39 [00:00<00:00, 47.01it/s]Loading DFloat11 safetensors:  59%|█████▉    | 23/39 [00:00<00:00, 46.35it/s]Loading DFloat11 safetensors:  72%|███████▏  | 28/39 [00:00<00:00, 46.05it/s]Loading DFloat11 safetensors:  85%|████████▍ | 33/39 [00:00<00:00, 46.06it/s]Loading DFloat11 safetensors:  97%|█████████▋| 38/39 [00:00<00:00, 46.40it/s]Loading DFloat11 safetensors: 100%|██████████| 39/39 [00:00<00:00, 47.07it/s]
+Total model size: 11.1565 GB
+Allocated 622329856 bf16 on device cuda:0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+38 units, 145 other params; '<think>\nOkay, the user wants me to explain lossless compression in two sentences. Let me start by recalling what I know. Lossless compression is a method to reduce file size without losing any data. I'

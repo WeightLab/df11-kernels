@@ -1,0 +1,87 @@
+========= COMPUTE-SANITIZER
+<x>/v451/lib/python3.12/site-packages/dfloat11/dfloat11.py:19: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+========= Invalid __global__ read of size 1 bytes
+=========     at decode+0x380
+=========     by thread (511,0,0) in block (8095,0,0)
+=========     Address 0x7197d8478800 is out of bounds
+=========     and is 1 bytes after the nearest allocation at 0x7197d8200000 of size 2590720 bytes
+=========     Saved host backtrace up to driver entry point at kernel launch time
+=========         Host Frame: __pyx_f_13cupy_backends_4cuda_3api_6driver_launchKernel(long, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, long, long, long, int) in driver.cpp:8369 [0xda7f] in driver.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: __pyx_f_4cupy_4cuda_8function__launch(long, long, int, int, long, int, int, _object*, long, unsigned long, __pyx_opt_args_4cupy_4cuda_8function__launch*) [clone .constprop.124] in function.cpp:10804 [0x16fd4] in function.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: __pyx_pw_4cupy_4cuda_8function_8Function_3__call__(_object*, _object*, _object*) in function.cpp:11120 [0x1a148] in function.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: _PyObject_MakeTpCall [0x148eed] in python
+=========         Host Frame: __pyx_pw_4cupy_5_core_3raw_9RawKernel_5__call__(_object*, _object*, _object*) in raw.cpp:3945 [0xbdda] in raw.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: _PyObject_MakeTpCall [0x148eed] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame: PyEval_EvalCode [0x1d571a] in python
+=========         Host Frame:  [0x2084c1] in python
+=========         Host Frame:  [0x2b44f2] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4259] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b408e] in python
+=========         Host Frame: Py_RunMain [0x2bc0f4] in python
+=========         Host Frame: Py_BytesMain [0x2bbbdc] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x257004] in python
+=========         Host Frame: main in sanitizer_gaps.py:108
+========= 
+========= Program hit cudaErrorLaunchFailure (error 719) due to "unspecified launch failure" on CUDA API call to cudaDeviceSynchronize.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: __pyx_pw_13cupy_backends_4cuda_3api_7runtime_27deviceSynchronize(_object*, _object*) in runtime.cpp:11188 [0x38e12] in runtime.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame:  [0x181a39] in python
+=========         Host Frame: PyObject_Vectorcall [0x149824] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame: PyEval_EvalCode [0x1d571a] in python
+=========         Host Frame:  [0x2084c1] in python
+=========         Host Frame:  [0x2b44f2] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4259] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b408e] in python
+=========         Host Frame: Py_RunMain [0x2bc0f4] in python
+=========         Host Frame: Py_BytesMain [0x2bbbdc] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x257004] in python
+=========         Host Frame: main in sanitizer_gaps.py:111
+========= 
+========= Program hit cudaErrorLaunchFailure (error 719) due to "unspecified launch failure" on CUDA API call to cudaGetLastError.
+=========     Saved host backtrace up to driver entry point at error
+=========         Host Frame: __pyx_f_13cupy_backends_4cuda_3api_7runtime_check_status(int, int) [clone .part.48] in runtime.cpp:8024 [0x18272] in runtime.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame: __pyx_pw_13cupy_backends_4cuda_3api_7runtime_27deviceSynchronize(_object*, _object*) in runtime.cpp:11188 [0x38e8e] in runtime.cpython-312-x86_64-linux-gnu.so
+=========         Host Frame:  [0x181a39] in python
+=========         Host Frame: PyObject_Vectorcall [0x149824] in python
+=========         Host Frame: _PyEval_EvalFrameDefault [0x1d71d8] in python
+=========         Host Frame: PyEval_EvalCode [0x1d571a] in python
+=========         Host Frame:  [0x2084c1] in python
+=========         Host Frame:  [0x2b44f2] in python
+=========         Host Frame: _PyRun_SimpleFileObject [0x2b4259] in python
+=========         Host Frame: _PyRun_AnyFileObject [0x2b408e] in python
+=========         Host Frame: Py_RunMain [0x2bc0f4] in python
+=========         Host Frame: Py_BytesMain [0x2bbbdc] in python
+=========         Host Frame:  [0x2a1c9] in libc.so.6
+=========         Host Frame: __libc_start_main [0x2a28a] in libc.so.6
+=========         Host Frame: _start [0x257004] in python
+=========         Host Frame: main in sanitizer_gaps.py:111
+========= 
+Traceback (most recent call last):
+  File "<root>/df11-new-decoders/pr43/sanitizer_gaps.py", line 132, in <module>
+    main()
+  File "<root>/df11-new-decoders/pr43/sanitizer_gaps.py", line 111, in main
+    rt.deviceSynchronize()
+  File "cupy_backends/cuda/api/runtime.pyx", line 421, in cupy_backends.cuda.api.runtime.deviceSynchronize
+  File "cupy_backends/cuda/api/runtime.pyx", line 424, in cupy_backends.cuda.api.runtime.deviceSynchronize
+  File "cupy_backends/cuda/api/runtime.pyx", line 146, in cupy_backends.cuda.api.runtime.check_status
+cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorLaunchFailure: unspecified launch failure
+========= Program hit CUDA_ERROR_LAUNCH_FAILED (error 719) due to "unspecified launch failure" on CUDA API call to cuModuleUnload.
+========= 
+Traceback (most recent call last):
+  File "cupy_backends/cuda/api/driver.pyx", line 247, in cupy_backends.cuda.api.driver.moduleUnload
+  File "cupy_backends/cuda/api/driver.pyx", line 73, in cupy_backends.cuda.api.driver.check_status
+cupy_backends.cuda.api.driver.CUDADriverError: CUDA_ERROR_LAUNCH_FAILED: unspecified launch failure
+Exception ignored in: 'cupy.cuda.function.Module.__dealloc__'
+Traceback (most recent call last):
+  File "cupy_backends/cuda/api/driver.pyx", line 247, in cupy_backends.cuda.api.driver.moduleUnload
+  File "cupy_backends/cuda/api/driver.pyx", line 73, in cupy_backends.cuda.api.driver.check_status
+cupy_backends.cuda.api.driver.CUDADriverError: CUDA_ERROR_LAUNCH_FAILED: unspecified launch failure
+========= Target application returned an error
+========= ERROR SUMMARY: 4 errors

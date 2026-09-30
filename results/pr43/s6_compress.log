@@ -1,0 +1,4 @@
+compressed 36 unit(s) from 1 shard(s)
+  7.8 MiB -> 5.3 MiB  (0.684)
+  reads: device type unknown; defaulting to concurrent
+  wrote 37 safetensors files + config.json + generation_config.json -> <workdir>/tmoe_df11

@@ -1,0 +1,14 @@
+<root>/dfl/pr43-a-import/dfloat11/dfloat11.py:19: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+{'repo': 'DFloat11/Qwen3-8B-DF11', 'date': '2026-09-30T09:57:25Z', 'gpu': 'NVIDIA A100-SXM4-80GB', 'torch': '2.9.1+cu128', 'transformers': '4.51.3', 'python': '3.12.3', 'dfloat11': 'original 0.5.0'}
+Loading DFloat11 safetensors:   0%|          | 0/39 [00:00<?, ?it/s]Loading DFloat11 safetensors:  18%|█▊        | 7/39 [00:00<00:00, 59.65it/s]Loading DFloat11 safetensors:  33%|███▎      | 13/39 [00:00<00:00, 49.99it/s]Loading DFloat11 safetensors:  49%|████▊     | 19/39 [00:00<00:00, 47.70it/s]Loading DFloat11 safetensors:  62%|██████▏   | 24/39 [00:00<00:00, 46.82it/s]Loading DFloat11 safetensors:  74%|███████▍  | 29/39 [00:00<00:00, 46.72it/s]Loading DFloat11 safetensors:  87%|████████▋ | 34/39 [00:00<00:00, 46.85it/s]Loading DFloat11 safetensors: 100%|██████████| 39/39 [00:00<00:00, 47.26it/s]Loading DFloat11 safetensors: 100%|██████████| 39/39 [00:00<00:00, 47.89it/s]
+Total model size: 11.1565 GB
+Allocated 622329856 bf16 on device cuda:0
+<x>/v451/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:631: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.6` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+<x>/v451/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:636: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.95` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+<x>/v451/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+38 units, 145 other params; '<think>\nOkay, the user wants me to explain lossless compression in two sentences. Let me start by recalling what I know. Lossless compression is a method to reduce file size without losing any data. I'

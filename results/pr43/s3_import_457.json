@@ -1,0 +1,13 @@
+{
+ "transformers": "4.57.6",
+ "torch": "2.9.1+cu128",
+ "no_init_weights_module": "transformers.modeling_utils",
+ "module_as_expected": true,
+ "init_calls_without_context": 18,
+ "init_calls_with_context": 0,
+ "all_params_bf16": true,
+ "mutant_caught": true,
+ "mutant_error": "No module named 'transformers.initialization'",
+ "version_parsing_ok": true,
+ "pass": true
+}

@@ -1,0 +1,52 @@
+[09:49:31] start; df11-new-decoders 41a8ca6; DFloat11 branches  pr43-a-import@d2aa431 pr43-b-fail-loud@1a62286 pr43-c-gaps@73fb35f pr43-ab@4ef334e fix-transformers-compat@a3dd379; NVIDIA A100-SXM4-80GB, 81920 MiB, 580.126.16
+[09:49:31] compute-sanitizer: Version 2025.1.0.0 (build 35583870) (public-release)
+[09:50:54] S1 sanitizer, one unit, gaps exact
+[09:51:28]   exit 1; invalid reads reported: 1
+[09:51:28] S1 sanitizer, one unit, gaps 00
+[09:51:54]   exit 0; invalid reads reported: 0
+[09:51:54] S1 sanitizer, one unit, gaps ff
+[09:52:19]   exit 0; invalid reads reported: 0
+[09:52:19] S2 sanitizer, plain from_pretrained + forward, dfloat11 release
+[09:55:35]   exit 6; invalid reads reported: 1; of 1 byte: 1
+[09:55:35] S2 sanitizer, plain from_pretrained + forward, dfloat11 pr43-c-gaps
+[09:55:54]   exit 0; invalid reads reported: 0; of 1 byte: 0
+[09:55:54] S3 import fix, transformers 451
+[09:55:59]   exit 0
+[09:55:59] S3 import fix, transformers 457
+[09:56:04]   exit 0
+[09:56:04] S3 import fix, transformers 500
+[09:56:10]   exit 0
+[09:56:10] S3 import fix, transformers 517
+[09:56:16]   exit 0
+[09:56:16] S4 Qwen3-8B-DF11: 0.5.0 on 4.51.3 (baseline), the import fix on 4.51.3, 4.57.6, 5.0.0, 5.17.0
+[09:57:22]   baseline exit 0
+[09:58:05]   import fix, 451: exit 0
+[09:58:47]   import fix, 457: exit 0
+[09:59:30]   import fix, 500: exit 0
+[10:00:13]   import fix, 517: exit 0
+Qwen3-8B-DF11: dfloat11 original 0.5.0, transformers 4.51.3: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: True
+Qwen3-8B-DF11: dfloat11 original 0.5.0, transformers 4.57.6: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: True
+Qwen3-8B-DF11: dfloat11 original 0.5.0, transformers 5.0.0: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: True
+Qwen3-8B-DF11: dfloat11 original 0.5.0, transformers 5.17.0: units 38/38 decoded identical: True; other params 145/145 identical: True; tokens identical: True
+[10:00:13] S5 fail loudly on the 20 releases
+[10:03:23]   pr43-b-fail-loud on 451: exit 0
+[10:04:48]   pr43-b-fail-loud on 457: exit 0
+[10:06:23]   pr43-ab on 517: exit 0
+[10:08:04]   release on 451: exit 0
+[10:09:32]   release on 457: exit 0
+[10:09:32] S6 tiny MoE
+info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+info: latest update on 2026-09-03 for version 1.98.1 (48a229cea 2026-09-01)
+info: downloading 2 components
+[10:10:03]   pr43-a-import: exit 0
+[10:10:08]   pr43-ab: exit 0
+[10:10:08] S7 compress_model's correctness check, gaps branch, transformers 4.51.3
+[10:10:23]   exit 0
+[10:10:23] S8 Qwen3-30B-A3B download
+[10:13:49] S8 BF16 control (transformers 5.17)
+[10:38:51] S8 compress: per expert, and one unit per layer of experts
+[10:40:56] S8 the fix branch end to end (routed experts)
+[11:21:37]   exit 0
+[11:21:37] S8 decode cost per step: routed vs all experts
+[11:22:28]   exit 0
+[11:22:29] ALL DONE

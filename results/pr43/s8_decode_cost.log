@@ -1,0 +1,24 @@
+<x>/v517/lib/python3.12/site-packages/dfloat11/dfloat11.py:19: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+{
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "torch": "2.9.1+cu128",
+ "layer0_all_experts_unit_equals_transformers_fused": {
+  "gate_up_proj": true,
+  "down_proj": true
+ },
+ "layer0_per_expert_units_equal_all_experts_unit": true,
+ "routed_ms_per_step": 21.67375946044922,
+ "routed_ms_runs": [
+  21.78607940673828,
+  22.028480529785156,
+  21.627840042114258,
+  21.626272201538086,
+  21.67375946044922
+ ],
+ "routed_weights_per_step": 1811939328,
+ "all_experts_ms_per_step": 202.50902462005615,
+ "all_experts_weights_per_step": 28991029248,
+ "all_over_routed": 9.343511677777883,
+ "note": "decode only, official kernel, units already on the GPU; median of repeats"
+}

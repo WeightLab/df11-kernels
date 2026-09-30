@@ -46,3 +46,28 @@ S8, Qwen3-30B-A3B on transformers 5.17:
     down_proj (SHA-256), and equals the per-expert units laid out the same way.
 15. decode cost per step: all experts decode 128/8 = 16x the weights of routed; time
     ratio all/routed 5-16x (routed pays more launches: 384 small units against 48 large).
+
+## Check, 2026-09-30 (after the run; the predictions above are unchanged)
+
+GPU: A100-SXM4-80GB. Files: `../results/pr43/SESSION.md`.
+
+1. Half right. One invalid 1-byte read just past gaps, as predicted. The decoded weights
+   could not be seen under memcheck (it stops the kernel at that read); without memcheck
+   (S1b) they equal the source.
+2. Right. 0 errors with 0x00 and 0xFF padding, the same bytes, equal to the source.
+3. Half right. An invalid 1-byte read is reported in the plain workflow with 0.5.0, but
+   one, not one per unit: memcheck stops at the first. (Qwen3-4B-DF11 has 36 units, not
+   the 38 written.)
+4. Right. 0 with the gaps branch; the forward pass completes.
+5. Right on all four versions.
+6. Right on all four versions (5.0.0 included).
+7. Right. All 20 load on 4.51.3.
+8. Wrong in part. On 4.57.6 the four releases already stop in 0.5.0 itself with a
+   KeyError, not silently; the new ValueError is not reached. The silent case is 5.x.
+9. Right. On 5.17.0 with A + B the same four raise the ValueError; the 16 dense load.
+10. Right. 4 of 36 units, no error.
+11. Right. ValueError naming the expert tensors (192).
+12. Right. 2 of 2.
+13. Right. 64 tokens identical to BF16.
+14. Right. Both fused parameters and the per-expert units.
+15. Right. 16x the weights (1.81 B against 28.99 B); time ratio 9.3x, inside 5-16x.

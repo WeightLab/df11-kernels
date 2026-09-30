@@ -1,0 +1,4 @@
+compressed 6194 unit(s) from 16 shard(s)
+  58235.4 MiB -> 39374.7 MiB  (0.676)
+  reads: device type unknown; defaulting to concurrent
+  wrote 6195 safetensors files + config.json + generation_config.json -> <workdir>/q30_per_expert

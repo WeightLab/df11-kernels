@@ -1,0 +1,13 @@
+{
+ "transformers": "5.0.0",
+ "torch": "2.9.1+cu128",
+ "no_init_weights_module": "transformers.initialization",
+ "module_as_expected": true,
+ "init_calls_without_context": 18,
+ "init_calls_with_context": 0,
+ "all_params_bf16": true,
+ "mutant_caught": true,
+ "mutant_error": "cannot import name 'no_init_weights' from 'transformers.modeling_utils' (/root/x/v500/lib/python3.12/site-packages/transformers/modeling_utils.py)",
+ "version_parsing_ok": true,
+ "pass": true
+}
