@@ -49,7 +49,8 @@ S8, Qwen3-30B-A3B on transformers 5.17:
 
 ## Check, 2026-09-30 (after the run; the predictions above are unchanged)
 
-GPU: A100-SXM4-80GB. Files: `../results/pr43/SESSION.md`.
+GPU: A100-SXM4-80GB. Files: `../results/pr43/SESSION.md`. Tally: 12 right, 3 half or partly
+wrong (1, 3, 8); the commit fcdf998 says "11 right", which is wrong.
 
 1. Half right. One invalid 1-byte read just past gaps, as predicted. The decoded weights
    could not be seen under memcheck (it stops the kernel at that read); without memcheck
