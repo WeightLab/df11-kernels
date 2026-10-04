@@ -10,21 +10,32 @@ FAST_BITS = 12
 def fast_lut(luts, bits=FAST_BITS):
     """A one-lookup table: entry x (the next `bits` bits of the stream) is
     length << 8 | symbol when the code there is at most `bits` long,
-    else 0 (the kernel then walks DF11's tables). A prefix code decodes the same
-    whatever follows it, so decoding x followed by zeros is enough."""
+    else 0 (the kernel then walks DF11's tables).
+
+    Corrected 2026-10-04 (found in ../idx8-intel, RESULTS section 5): this used to decode x
+    followed by zeros, assuming a prefix code decodes the same whatever follows it. DF11's
+    tables (official encoder) hold leftover bytes at positions a real stream never reaches;
+    after a code longer than `bits` the zero padding can reach them and return a wrong short
+    code. Now an entry is kept only if every value of the bits after x, up to 16, decodes
+    within the first two tables (16 real bits) to the same symbol of length <= `bits`."""
+    assert 8 < bits <= 16
     L = luts.reshape(-1, 256)
     lens = L[-1].astype(np.int64)
-    w = np.arange(1 << bits, dtype=np.uint32) << (32 - bits)
-    table = np.zeros(w.size, np.int64)
-    sym = np.full(w.size, -1, np.int64)
-    for shift in (24, 16, 8, 0):
-        v = L[table, (w >> shift) & 0xFF].astype(np.int64)
-        new = (sym < 0) & (v < 240)
-        sym[new] = v[new]
-        table = np.where((sym < 0) & (v >= 240), 256 - v, table)
-    length = np.where(sym >= 0, lens[np.maximum(sym, 0)], 99)
-    ok = length <= bits
-    return np.where(ok, (length << 8) | np.maximum(sym, 0), 0).astype(np.uint16)
+    x = np.arange(1 << bits, dtype=np.int64)
+    agreed = np.full(x.size, -1, np.int64)
+    ok = np.ones(x.size, bool)
+    for c in range(1 << (16 - bits)):
+        w = ((x << (16 - bits)) | c) << 16           # 16 real bits, zeros after
+        v = L[0, (w >> 24) & 0xFF].astype(np.int64)
+        jump = v >= 240
+        v2 = L[np.where(jump, 256 - v, 0), (w >> 16) & 0xFF].astype(np.int64)
+        sym = np.where(jump, v2, v)
+        resolved = sym < 240                         # within the first two tables
+        ok &= resolved & ((agreed < 0) | (agreed == sym))
+        agreed = np.where(agreed < 0, sym, agreed)
+    length = np.where(ok, lens[np.clip(agreed, 0, 255)], 99)
+    ok &= length <= bits
+    return np.where(ok, (length << 8) | np.clip(agreed, 0, 255), 0).astype(np.uint16)
 
 
 def multi_lut(luts, max_syms=3, bits=FAST_BITS):

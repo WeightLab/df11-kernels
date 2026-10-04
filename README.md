@@ -160,6 +160,20 @@ multiplying: the two decode passes the DF11 format needs cost more, on their own
 plain BF16 matrix-vector product. The data will be published with the idx8 kernels,
 whose index removes that cost.
 
+## Corrections
+
+*2026-10-04:* `tables.fast_lut` (behind `multi_lut` and the new kernel's lookups, 12- and
+11-bit) was wrong for some DF11 tables. It decoded each window followed by zeros, assuming a
+prefix code decodes the same whatever follows it; after a code longer than the table the
+zeros can reach a position the official encoder fills with a leftover byte, and return a
+wrong short code. Found in ../idx8-intel (its RESULTS section 5) on a synthetic unit with
+large exponents; fixed the same day (an entry is kept only if every value of the next bits,
+up to 16, gives the same symbol within the first two tables). `testdata/` and
+`test_reference.LargeExponents`, which fail on the old version. No result here is affected:
+every unit was decoded bit for bit against the source, and on the 28 Qwen3-0.6B units
+(df11pack default, the official tables) the fixed tables equal the old ones at 12 and 11
+bits.
+
 ## How this was made
 
 Written with Claude Code (Anthropic), under the author's direction. Claude Code wrote

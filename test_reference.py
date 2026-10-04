@@ -65,3 +65,28 @@ class MultiWindow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LargeExponents(unittest.TestCase):
+    """testdata/: a synthetic DF11 unit with large exponents, on which the old fast_lut was
+    wrong. Every window, decoded with the fast tables (12 and 11 bits), must give the codes
+    the plain reference gives; the plain reference must give the source. Needs no
+    environment variables."""
+
+    def test_every_window(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        d, src = Dir(os.path.join(here, "testdata/df11")), Dir(os.path.join(here, "testdata/source"))
+        u = d.units()[0]
+        t = load_unit(d, u, DF11_FIELDS)
+        want = source_bf16(src, u, ["up_proj", "down_proj"])
+        op = t["output_positions"].view("<u4")
+        got = np.concatenate([df11dec.decode_group(t, g)[1] for g in range(op.size - 1)])
+        np.testing.assert_array_equal(got, want)
+        L = t["luts"].reshape(-1, 256)
+        words = words_be(t["encoded_exponent"])
+        tabs = {b: (multi_lut(t["luts"], 3, b), multi_lut_prefix(t["luts"], b)) for b in (12, 11)}
+        for w in range((t["encoded_exponent"].size + 7) // 8):
+            g = df11dec.gap(t["gaps"], w)
+            a = df11dec.window_symbols(words, L, w, g)
+            for bits, (mlut, mcum) in tabs.items():
+                self.assertEqual(a, df11dec.window_symbols_multi(words, L, w, g, mlut, mcum, bits), f"window {w}, {bits} bits")
