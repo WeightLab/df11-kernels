@@ -1,0 +1,29 @@
+# df11-kernels
+
+> AI-built, human-directed: Claude Code (Anthropic) did most of the coding, debugging and
+> test runs; the author chose what to build and measure, and decides what is published.
+
+Decoders for **standard DFloat11 files** (the official compressor's or
+[df11pack](https://github.com/WeightLab/df11pack)'s default output), read unchanged. One
+folder per backend; each holds its own code, tests and results.
+
+| backend | where | details |
+|---|---|---|
+| NVIDIA GPUs (CUDA) | [`cuda/`](cuda/) | [cuda/README.md](cuda/README.md); also the adapter for the official `dfloat11` package, the fused decode + matvec attempt, and the evidence for the transformers-compatibility fix |
+| Intel GPUs (OpenCL) | [idx8-kernels](https://github.com/WeightLab/idx8-kernels), `intel/` | it shares that folder's harness and session logs with the idx8 OpenCL kernels |
+
+Results, with the GPUs and models they cover, are in each folder's README; they are not
+repeated here. The measurements of the fused attempt are in idx8-kernels, `cuda/results/df11_fused/`.
+
+Until 2026-10-04, `cuda/` was the repository `df11-new-decoders`; its history is in this
+repository's log.
+
+## How this was made
+
+Written with Claude Code (Anthropic), under the author's direction. Claude Code wrote most of
+the code, the kernels and the documentation and ran the tests and measurements; the author
+chose what to build and measure, and decides what to publish. Every commit carries a
+`Co-Authored-By` trailer.
+
+The rules the work follows are in [NORMS.md](NORMS.md); how to report a problem is in
+[REPORTING.md](REPORTING.md).

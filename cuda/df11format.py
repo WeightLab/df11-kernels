@@ -1,5 +1,5 @@
 """Reading standard DFloat11 units from safetensors files (df11pack's default output or
-the official compressor's), without torch. Copied from ../idx8-decode/units.py.
+the official compressor's), without torch. Copied from ../../idx8-kernels/cuda/units.py.
 """
 import json, struct
 from pathlib import Path

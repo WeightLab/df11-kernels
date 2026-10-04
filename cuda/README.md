@@ -1,7 +1,9 @@
-# df11-new-decoders
+# df11-kernels/cuda
 
 > AI-built, human-directed: Claude Code (Anthropic) did most of the coding, debugging and
 > test runs; the author chose what to build and measure, and decides what is published.
+
+**Moved 2026-10-04:** until then this was the repository `df11-new-decoders`; it is now the CUDA folder of df11-kernels. Its history came along, so the commit hashes cited here are in this repository's log. The scripts in `pod/` and `pr43/run_pr43.sh` are kept as they ran: they expect the old layout on the pod (`idx8-decode/`, `df11-new-decoders/`, `mantissa_compression/`, `df11pack/` side by side), so to rerun one, upload this folder under its old name.
 
 New GPU decoders for **standard DFloat11 files**: the files the official DFloat11
 compressor or [df11pack](https://github.com/WeightLab/df11pack) writes, read unchanged.
@@ -20,7 +22,7 @@ kernel on some GPUs and not on others (see "Tested on").
   official kernel and every module the same bits on all three; 2-3% slower per token.
   On Mistral-Nemo this run found a read past the end of `gaps` in the official kernel
   that can fault ("illegal memory access") depending on where the buffer lands in memory;
-  our decoder guards that read. Details: `../idx8-decode/results/families/SESSION.md`.
+  our decoder guards that read. Details: `../../idx8-kernels/cuda/results/families/SESSION.md`.
 
 - **Kernel alone**, NVIDIA GeForce RTX 3090: the new decoder (version 2, 11-bit tables)
   decodes the whole of Qwen3-8B in 40.4 ms against 63.5 ms for the official kernel (1.57x
@@ -58,7 +60,7 @@ tested: the decoder is exact on any standard DF11 file (the format does not depe
 architecture) on NVIDIA GPUs of compute capability 8.0 or newer; whether it is faster than
 the official kernel has to be measured on each GPU.
 
-Found a problem, or a number that does not match? Please tell us: `REPORTING.md` says
+Found a problem, or a number that does not match? Please tell us: `../REPORTING.md` says
 what helps.
 
 | decoder (Qwen3-8B, RTX 3090) | ms | official / this |
@@ -103,7 +105,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 - `df11_kernels.py` was `kernels.py` until 2026-09-27: transformers 5 imports a package
   named `kernels` when it finds one, and picked up this file instead.
 - `df11format.py`, `tables.py`: reading DF11 units from safetensors, and the lookup tables
-  built on the host. Copied from `../idx8-decode`, where they were developed.
+  built on the host. Copied from `../../idx8-kernels/cuda`, where they were developed.
 - `bench.py`: both decoders on the same DF11 files, each checked bit for bit against the
   source weights, both timed (CUDA events, median of 20).
 - `pod/run.sh`: that benchmark on a rented GPU, on Qwen3-8B and Qwen3-0.6B compressed by
@@ -111,7 +113,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 
 ## Checked so far (CPU)
 
-`test_reference.py` on df11pack's DF11 output of Qwen3-0.6B (`../idx8-decode/work`):
+`test_reference.py` on df11pack's DF11 output of Qwen3-0.6B (`../../idx8-kernels/cuda/work`):
 
 - DF11 decoding as `decode.cu` does it, window group by window group, gives the source
   weights bit for bit, and each group's count lands on the next group's
@@ -133,7 +135,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
    `dfloat11` package first (`integration.py`, above).
 2. ~~A fused DF11 decode + matrix-vector product reading standard DF11 files.~~ Tried
    2026-09-28 and set aside: see "A fused kernel, tried" below.
-3. AMD (HIP) and possibly Intel ports; `../idx8-decode/AMD.md` lists what that takes.
+3. AMD (HIP) and possibly Intel ports; `../../idx8-kernels/cuda/AMD.md` lists what that takes.
 
 ## Reproduce
 
@@ -166,7 +168,7 @@ whose index removes that cost.
 11-bit) was wrong for some DF11 tables. It decoded each window followed by zeros, assuming a
 prefix code decodes the same whatever follows it; after a code longer than the table the
 zeros can reach a position the official encoder fills with a leftover byte, and return a
-wrong short code. Found in ../idx8-intel (its RESULTS section 5) on a synthetic unit with
+wrong short code. Found in ../../idx8-kernels/intel (its RESULTS section 5) on a synthetic unit with
 large exponents; fixed the same day (an entry is kept only if every value of the next bits,
 up to 16, gives the same symbol within the first two tables). `testdata/` and
 `test_reference.LargeExponents`, which fail on the old version. No result here is affected:
@@ -179,7 +181,7 @@ bits.
 Written with Claude Code (Anthropic), under the author's direction. Claude Code wrote
 most of the code and documentation and ran the tests; the author chose what to build
 and measure, and decides what to publish. Every commit carries a `Co-Authored-By`
-trailer. The rules the work follows are in [NORMS.md](NORMS.md), shared by all the
+trailer. The rules the work follows are in [NORMS.md](../NORMS.md), shared by all the
 repos of this project.
 
 ## Licence

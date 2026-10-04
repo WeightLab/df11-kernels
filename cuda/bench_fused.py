@@ -2,7 +2,7 @@
 per unit, against the cuBLAS batch-1 BF16 matvec and against decoding first (our v2
 decoder, and the official kernel) then cuBLAS.
 
-Correctness, as for idx8's fused kernel (../idx8-decode/bench_fused.py): y = W x in
+Correctness, as for idx8's fused kernel (../../idx8-kernels/cuda/bench_fused.py): y = W x in
 float64 from the source weights is the reference. Reported per unit: the largest error
 relative to the largest |y| (must be below 2^-8, about one BF16 ulp of the largest value),
 the share of outputs equal to the float64 result rounded to BF16 (and the same for

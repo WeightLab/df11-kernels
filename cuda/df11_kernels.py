@@ -1,7 +1,7 @@
 """Decoders for standard DFloat11 files. Df11Fast is ours; Df11Official launches the
 official kernel (decode.ptx from the dfloat11 package) exactly as dfloat11 0.5.0 does,
 for comparisons. _target, _launch, time_kernel and Df11Official are copied from
-../idx8-decode/kernels.py.
+../../idx8-kernels/cuda/kernels.py.
 
 Df11Fast: a faster decoder for standard DFloat11 files: same inputs as DFloat11's own kernel
 (decode.cu: luts, encoded_exponent, sign_mantissa, output_positions, gaps), same output,
