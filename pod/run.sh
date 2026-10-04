@@ -17,7 +17,7 @@ $X/venv/bin/pip install -q "dfloat11==0.5.0" --no-deps 2>&1 | tail -1         # 
 PY=$X/venv/bin/python
 $X/venv/bin/pip freeze > $R/pip_freeze_$G.txt
 BIN=$X/bin/df11pack
-[ -x $BIN ] || { mkdir -p $X/bin && tar -C $X/bin -xzf <(curl -sSfL https://github.com/ArnauFerma/df11pack/releases/download/v0.1.0/df11pack-v0.1.0-x86_64-unknown-linux-musl.tar.gz); }
+[ -x $BIN ] || { mkdir -p $X/bin && tar -C $X/bin -xzf <(curl -sSfL https://github.com/WeightLab/df11pack/releases/download/v0.1.0/df11pack-v0.1.0-x86_64-unknown-linux-musl.tar.gz); }
 [ -x $BIN ] || BIN=$(find $X/bin -name df11pack -type f | head -1)
 fetch() {
     [ -f $3/config.json ] || $PY -c "
