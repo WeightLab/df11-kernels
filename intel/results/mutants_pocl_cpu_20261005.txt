@@ -1,0 +1,2 @@
+# mutants.py on pocl CPU; date: 2026-10-05T13:49:08Z; commit base: 5b21453 (uncommitted move)
+command: python -B mutants.py

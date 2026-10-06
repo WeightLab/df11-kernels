@@ -1,0 +1,15 @@
+# python (venv with pyopencl) -B mutants.py on pocl CPU; date: 2026-10-06T18:06:05Z; commit base: 5b21453 (uncommitted move)
+command: python (venv with pyopencl) -B mutants.py
+device: pthread-Intel(R) Core(TM) i3-2365M CPU @ 1.40GHz
+unmodified kernel: tests pass
+mutant [df11: gap read one bit off]: caught: the tests crashed (exit -9)
+mutant [df11: prefix sum inclusive instead of exclusive]: caught: the tests crashed (exit -9)
+mutant [df11: windows interleaved instead of consecutive]: caught: the tests crashed (exit -9)
+mutant [df11: window-end cut one bit late]: caught by test_dominant_one_bit_code
+mutant [df11: cut keeps a second code that starts at bit 64]: caught: the tests crashed (exit -9)
+mutant [df11: margin refill one bit off]: caught by test_dominant_one_bit_code, test_real_unit_equals_source, test_repeated_decodes, test_synthetic_large_exponents
+mutant [df11: multi-code count from the wrong field]: caught: the tests crashed (exit -9)
+mutant [df11: lengths table off by one]: caught: the tests did not finish in 600 s (a hang)
+mutant [df11: scan barrier between read and add removed]: caught: the tests crashed (exit -11)
+mutant [df11: head writes the wrong sign/mantissa byte]: caught by test_dominant_one_bit_code, test_real_unit_equals_source, test_repeated_decodes, test_synthetic_large_exponents
+exit: 0

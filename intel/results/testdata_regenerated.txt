@@ -1,0 +1,15 @@
+# make_testdata.py (this folder) rerun into a scratch directory and compared with testdata/
+date: 2026-10-04T19:39:50Z
+df11pack: df11pack 0.1.1 (target/release build of 2026-09-29)
+commands: python make_testdata.py <df11pack>; python make_testdata.py <df11pack> --dominant
+python: 3.12.3 numpy 2.5.3
+
+a78df45f42215b5adf709c0dc03ad1bfcdc229b6032f7b820c95c665184d2703  identical  ./arch.toml
+77ada9858062067c0df51963e12fd06566a8c8f7af413a2b42b3ee9023fb5006  identical  ./df11/config.json
+fa054743e712bd3c6643b172dcd0770b87ef1b14173d121da9fd72f846aa0d6e  identical  ./df11/model_layers_0_mlp.safetensors
+60d95b10b6e140a9626a7058d5038528f2ff80148dc4569b881db56052046509  identical  ./df11/model.safetensors
+77ada9858062067c0df51963e12fd06566a8c8f7af413a2b42b3ee9023fb5006  identical  ./dominant/df11/config.json
+a4cf5c1993c91aae485eb6b6f0df267e99a25894197ea70f2380821af6bcf244  identical  ./dominant/df11/model_layers_0_mlp.safetensors
+60d95b10b6e140a9626a7058d5038528f2ff80148dc4569b881db56052046509  identical  ./dominant/df11/model.safetensors
+14a78cc52e591d59ad6f2f8bd02c53e183339ae6c2ecb2bb5ea5415232ca6b49  identical  ./dominant/source/model.safetensors
+83dcd264141fe0423e00441a3f82206d403ddaddbd8da0db8fb909d37f370f2e  identical  ./source/model.safetensors

@@ -1,0 +1,13 @@
+# test_df11_cl on pocl CPU; date: 2026-10-04T20:26:31Z; commit base: 5b21453 (uncommitted move)
+command: python -B -m unittest -v test_df11_cl
+test_dominant_one_bit_code (test_df11_cl.TestDf11Decoder.test_dominant_one_bit_code) ... ok
+test_real_unit_equals_source (test_df11_cl.TestDf11Decoder.test_real_unit_equals_source) ... ok
+test_repeated_decodes (test_df11_cl.TestDf11Decoder.test_repeated_decodes) ... ok
+test_synthetic_large_exponents (test_df11_cl.TestDf11Decoder.test_synthetic_large_exponents) ... ok
+test_threads_must_divide_512 (test_df11_cl.TestDf11Decoder.test_threads_must_divide_512) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 20.013s
+
+OK
+exit 0

@@ -10,13 +10,14 @@ folder per backend; each holds its own code, tests and results.
 | backend | where | details |
 |---|---|---|
 | NVIDIA GPUs (CUDA) | [`cuda/`](cuda/) | [cuda/README.md](cuda/README.md); also the adapter for the official `dfloat11` package, the fused decode + matvec attempt, and the evidence for the transformers-compatibility fix |
-| Intel GPUs (OpenCL) | [idx8-kernels](https://github.com/WeightLab/idx8-kernels), `intel/` | it shares that folder's harness and session logs with the idx8 OpenCL kernels |
+| Intel GPUs (OpenCL) | [`intel/`](intel/) | [intel/README.md](intel/README.md); made in idx8-kernels/intel and moved here on 2026-10-04 (its first sessions' raw data stays there) |
 
 Results, with the GPUs and models they cover, are in each folder's README; they are not
 repeated here. The measurements of the fused attempt are in idx8-kernels, `cuda/results/df11_fused/`.
 
 Until 2026-10-04, `cuda/` was the repository `df11-new-decoders`; its history is in this
-repository's log.
+repository's log. `intel/` came from idx8-kernels on 2026-10-04 as a copy, without its history; the
+commits its docs cite are in idx8-kernels' log.
 
 ## How this was made
 
