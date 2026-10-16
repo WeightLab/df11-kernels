@@ -10,6 +10,9 @@ cuBLAS), and whether a second run gives the same bits. A deliberately wrong deco
 (every sign flipped) must fail the error check.
 
     python bench_fused.py --df11 DIR --source DIR [--variant 1|2|3] [--units N] [--out results/X.json]
+
+On AMD the official kernel (NVIDIA PTX) is skipped: its fields are null. The "cublas"
+fields are torch's F.linear: cuBLAS on NVIDIA, rocBLAS/hipBLASLt on AMD.
 """
 import argparse, json, platform, time
 from pathlib import Path
@@ -45,10 +48,13 @@ def main():
     units = [u for u in d.units() if u != "model.embed_tokens"][: a.units or None]
     torch.manual_seed(0)
     xs, rows, mutant_caught = {}, [], None
+    hip = bool(cp.cuda.runtime.is_hip)
+    if hip:
+        print("SKIP official DF11 kernel: NVIDIA PTX, no AMD build", flush=True)
     for u in units:
         t = load_unit(d, u, DF11_FIELDS)
         fast = Df11Fast(t)
-        official = Df11Official(t)
+        official = None if hip else Df11Official(t)
         ws = [torch.frombuffer(bytearray(src.read(n).tobytes()), dtype=torch.bfloat16)
               .reshape(src.index[n][3]["shape"]).cuda() for n in names(u)]
         mats, start = [], 0
@@ -95,12 +101,12 @@ def main():
         ms_f, _ = time_kernel(fused, a.repeat)
         ms_c, _ = time_kernel(cublas, a.repeat)
         ms_d, _ = time_kernel(fast.decode, a.repeat)
-        ms_o, _ = time_kernel(official.decode, a.repeat)
+        ms_o = None if hip else time_kernel(official.decode, a.repeat)[0]
         row = {"unit": u, "weights": fast.n, "groups": fast.grid[0], "shapes": [list(w.shape) for w in ws],
                "fused_ms": ms_f, "cublas_matvec_ms": ms_c, "v2_decode_ms": ms_d, "official_decode_ms": ms_o,
                "rel_err_fused": err, "rel_err_cublas_bf16_out": err_cub, "ok": err < TOL, **extra}
         rows.append(row)
-        print(f"{u:24s} fused {ms_f:.3f} ms  cuBLAS {ms_c:.3f}  v2 decode {ms_d:.3f}  official decode {ms_o:.3f}  "
+        print(f"{u:24s} fused {ms_f:.3f} ms  cuBLAS {ms_c:.3f}  v2 decode {ms_d:.3f}  official decode {ms_o if hip else f'{ms_o:.3f}'}  "
               f"err {err:.2e} (cuBLAS {err_cub:.2e}) ok={row['ok']} {extra}", flush=True)
         ws.clear()
         torch.cuda.empty_cache()
@@ -111,12 +117,14 @@ def main():
          "all_ok": all(r["ok"] for r in rows), "mutant_caught": mutant_caught,
          "all_same_on_rerun": all(r["same_on_rerun"] for r in rows),
          "fused_ms": tot("fused_ms"), "cublas_matvec_ms": tot("cublas_matvec_ms"),
-         "v2_decode_ms": tot("v2_decode_ms"), "official_decode_ms": tot("official_decode_ms")}
+         "v2_decode_ms": tot("v2_decode_ms"), "official_decode_ms": None if hip else tot("official_decode_ms"),
+         "is_hip": hip}
     for k in ("frac_equal_to_rounded_ref", "frac_equal_to_cublas", "frac_cublas_equal_to_rounded_ref"):
         s["min_" + k] = min(r[k] for r in rows)
     s["fused_over_cublas"] = s["fused_ms"] / s["cublas_matvec_ms"]
     s["v2_decode_plus_cublas_over_fused"] = (s["v2_decode_ms"] + s["cublas_matvec_ms"]) / s["fused_ms"]
-    s["official_decode_plus_cublas_over_fused"] = (s["official_decode_ms"] + s["cublas_matvec_ms"]) / s["fused_ms"]
+    s["official_decode_plus_cublas_over_fused"] = (None if hip else
+                                                   (s["official_decode_ms"] + s["cublas_matvec_ms"]) / s["fused_ms"])
     print(json.dumps(s, indent=1))
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)

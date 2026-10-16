@@ -42,7 +42,12 @@ def _target(unit, out):
 
 def _launch(fn, grid, block, args, shared, stream):
     if shared > 48 * 1024 and _max_shared.get(id(fn), 0) < shared:
-        fn.max_dynamic_shared_size_bytes = shared   # opt in above the 48 KB default
+        if cp.cuda.runtime.is_hip:                  # AMD: no opt-in; a fixed limit per work-group
+            limit = cp.cuda.runtime.getDeviceProperties(cp.cuda.Device().id)["sharedMemPerBlock"]
+            if shared > limit:
+                raise ValueError(f"{shared} bytes of shared memory, over this GPU's {limit}: use fewer threads")
+        else:
+            fn.max_dynamic_shared_size_bytes = shared   # opt in above the 48 KB default
         _max_shared[id(fn)] = shared
     if stream is None:
         fn(grid, block, args, shared_mem=shared)
@@ -68,6 +73,16 @@ def time_kernel(fn, repeat=20, warmup=3):
 
 
 SRC = r'''
+// Shuffles within groups of 32 lanes: a CUDA warp, or half of an AMD wave64 (the
+// width argument splits the wave; HIP's non-sync shuffles take no mask). Kernels
+// here call such a group a warp: lane = tid & 31, warp = tid >> 5.
+#if defined(__HIP__) || defined(__HIPCC_RTC__)
+#define SHFL_UP32(v, o)   __shfl_up((v), (o), 32)
+#define SHFL_DOWN32(v, o) __shfl_down((v), (o), 32)
+#else
+#define SHFL_UP32(v, o)   __shfl_up_sync(0xffffffffu, (v), (o))
+#define SHFL_DOWN32(v, o) __shfl_down_sync(0xffffffffu, (v), (o))
+#endif
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -165,7 +180,7 @@ extern "C" __global__ void df11_decode_fast(
     int incl = cnt;
     #pragma unroll
     for (int o = 1; o < 32; o <<= 1) {
-        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        const int v = SHFL_UP32(incl, o);
         if (lane >= o) incl += v;
     }
     if (lane == 31) s_warp[warp] = incl;
@@ -175,7 +190,7 @@ extern "C" __global__ void df11_decode_fast(
         int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
         #pragma unroll
         for (int o = 1; o < 32; o <<= 1) {
-            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            const int v = SHFL_UP32(winc, o);
             if (lane >= o) winc += v;
         }
         if (lane < nw) s_warp[lane] = winc - wv;                // exclusive warp offsets
@@ -322,7 +337,7 @@ extern "C" __global__ void df11_decode_fast2(
     int incl = cnt;
     #pragma unroll
     for (int o = 1; o < 32; o <<= 1) {
-        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        const int v = SHFL_UP32(incl, o);
         if (lane >= o) incl += v;
     }
     if (lane == 31) s_warp[warp] = incl;
@@ -332,7 +347,7 @@ extern "C" __global__ void df11_decode_fast2(
         int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
         #pragma unroll
         for (int o = 1; o < 32; o <<= 1) {
-            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            const int v = SHFL_UP32(winc, o);
             if (lane >= o) winc += v;
         }
         if (lane < nw) s_warp[lane] = winc - wv;
@@ -438,7 +453,7 @@ extern "C" __global__ void df11_fused_matvec(
     int incl = cnt;
     #pragma unroll
     for (int o = 1; o < 32; o <<= 1) {
-        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        const int v = SHFL_UP32(incl, o);
         if (lane >= o) incl += v;
     }
     if (lane == 31) s_warp[warp] = incl;
@@ -448,7 +463,7 @@ extern "C" __global__ void df11_fused_matvec(
         int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
         #pragma unroll
         for (int o = 1; o < 32; o <<= 1) {
-            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            const int v = SHFL_UP32(winc, o);
             if (lane >= o) winc += v;
         }
         if (lane < nw) s_warp[lane] = winc - wv;
@@ -478,7 +493,7 @@ extern "C" __global__ void df11_fused_matvec(
             acc = fmaf(bf16_bits_to_f32(w), bf16_bits_to_f32(x[k - row0]), acc);
         }
         #pragma unroll
-        for (int o = 16; o > 0; o >>= 1) acc += __shfl_down_sync(0xffffffffu, acc, o);
+        for (int o = 16; o > 0; o >>= 1) acc += SHFL_DOWN32(acc, o);
         if (lane == 0) s_red[warp] = acc;
         __syncthreads();
         if (tid == 0) {
@@ -547,7 +562,7 @@ extern "C" __global__ void df11_fused_matvec2(
     int incl = cnt;
     #pragma unroll
     for (int o = 1; o < 32; o <<= 1) {
-        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        const int v = SHFL_UP32(incl, o);
         if (lane >= o) incl += v;
     }
     if (lane == 31) s_warp[warp] = incl;
@@ -557,7 +572,7 @@ extern "C" __global__ void df11_fused_matvec2(
         int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
         #pragma unroll
         for (int o = 1; o < 32; o <<= 1) {
-            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            const int v = SHFL_UP32(winc, o);
             if (lane >= o) winc += v;
         }
         if (lane < nw) s_warp[lane] = winc - wv;
@@ -613,7 +628,7 @@ extern "C" __global__ void df11_fused_matvec2(
                 }
             }
             #pragma unroll
-            for (int o = 16; o > 0; o >>= 1) acc += __shfl_down_sync(0xffffffffu, acc, o);
+            for (int o = 16; o > 0; o >>= 1) acc += SHFL_DOWN32(acc, o);
             if (lane == 0) s_chunk[cid] = acc;
         }
     }
@@ -691,7 +706,7 @@ extern "C" __global__ void df11_fused_matvec3(
     int incl = cnt;
     #pragma unroll
     for (int o = 1; o < 32; o <<= 1) {
-        const int v = __shfl_up_sync(0xffffffffu, incl, o);
+        const int v = SHFL_UP32(incl, o);
         if (lane >= o) incl += v;
     }
     if (lane == 31) s_warp[warp] = incl;
@@ -701,7 +716,7 @@ extern "C" __global__ void df11_fused_matvec3(
         int wv = lane < nw ? s_warp[lane] : 0, winc = wv;
         #pragma unroll
         for (int o = 1; o < 32; o <<= 1) {
-            const int v = __shfl_up_sync(0xffffffffu, winc, o);
+            const int v = SHFL_UP32(winc, o);
             if (lane >= o) winc += v;
         }
         if (lane < nw) s_warp[lane] = winc - wv;
@@ -744,7 +759,7 @@ extern "C" __global__ void df11_fused_matvec3(
                 acc = fmaf(bf16_bits_to_f32(w), bf16_bits_to_f32(x[c]), acc);
             }
             #pragma unroll
-            for (int o = 16; o > 0; o >>= 1) acc += __shfl_down_sync(0xffffffffu, acc, o);
+            for (int o = 16; o > 0; o >>= 1) acc += SHFL_DOWN32(acc, o);
             if (lane == 0) s_chunk[cid] = acc;
         }
     }
@@ -866,6 +881,8 @@ class Df11Official:
     _decode = None
 
     def __init__(self, t):
+        if cp.cuda.runtime.is_hip:
+            raise RuntimeError("the official DF11 kernel is NVIDIA PTX (decode.ptx): no AMD build")
         if Df11Official._decode is None:
             # Locate the file without importing the package: importing
             # dfloat11 pulls in torch and transformers, which are not needed.
