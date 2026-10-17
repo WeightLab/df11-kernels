@@ -1,0 +1,64 @@
+{
+ "summary": {
+  "gpu": "AMD Radeon Graphics",
+  "date": "2026-10-17",
+  "cupy": "14.2.0",
+  "python": "3.14.4",
+  "is_hip": true,
+  "baseline": "bf16_copy",
+  "units": 3,
+  "weights": 47185920,
+  "all_bit_identical": false,
+  "total_ms": {
+   "bf16_copy": 4.740243494510651,
+   "2:11": 8.048555493354797
+  },
+  "bf16_copy_over": {
+   "2:11": 0.5889558068431511
+  }
+ },
+ "units": [
+  {
+   "unit": "model.layers.0",
+   "weights": 15728640,
+   "bit_identical": {
+    "2:11": false
+   },
+   "ms": {
+    "bf16_copy": 1.5816779732704163,
+    "2:11": 2.985418438911438
+   },
+   "shared_bytes": {
+    "2:11": 26473
+   }
+  },
+  {
+   "unit": "model.layers.1",
+   "weights": 15728640,
+   "bit_identical": {
+    "2:11": false
+   },
+   "ms": {
+    "bf16_copy": 1.580955982208252,
+    "2:11": 2.2068030834198
+   },
+   "shared_bytes": {
+    "2:11": 26654
+   }
+  },
+  {
+   "unit": "model.layers.2",
+   "weights": 15728640,
+   "bit_identical": {
+    "2:11": false
+   },
+   "ms": {
+    "bf16_copy": 1.5776095390319824,
+    "2:11": 2.8563339710235596
+   },
+   "shared_bytes": {
+    "2:11": 26598
+   }
+  }
+ ]
+}
