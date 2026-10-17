@@ -9,18 +9,28 @@ the share of outputs equal to the float64 result rounded to BF16 (and the same f
 cuBLAS), and whether a second run gives the same bits. A deliberately wrong decode
 (every sign flipped) must fail the error check.
 
-    python bench_fused.py --df11 DIR --source DIR [--variant 1|2|3] [--units N] [--out results/X.json]
+    python bench_fused.py --df11 DIR --source DIR [--variant 1|2|3] [--units N] [--no-torch] [--out results/X.json]
 
 On AMD the official kernel (NVIDIA PTX) is skipped: its fields are null. The "cublas"
 fields are torch's F.linear: cuBLAS on NVIDIA, rocBLAS/hipBLASLt on AMD.
+
+Without torch, or with --no-torch (for GPUs no torch build runs on, such as gfx90c), the
+reference is computed on the CPU (numpy, float64) from the source weights, x is drawn by
+numpy, and the cuBLAS fields are null: correctness only.
 """
 import argparse, json, platform, time
 from pathlib import Path
 
 import cupy as cp
-import torch
-import torch.nn.functional as F
+import numpy as np
 
+try:
+    import torch
+    import torch.nn.functional as F
+except ImportError:
+    torch = None
+
+from hostref import bf16_to_f64, f64_to_bf16, random_bf16
 from df11_kernels import Df11Fast, Df11FusedMatvec, Df11Official, time_kernel
 from df11format import DF11_FIELDS, Dir, load_unit
 
@@ -42,11 +52,20 @@ def main():
     ap.add_argument("--variant", type=int, default=3, choices=(1, 2, 3),
                     help="1: a block-wide sum per row segment; 2: chunks of 256 weights per warp, "
                          "8 consecutive weights per lane; 3: the same chunks, lanes on consecutive weights")
+    ap.add_argument("--no-torch", action="store_true", help="reference on the CPU, no cuBLAS baseline (see above)")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     d, src = Dir(a.df11), Dir(a.source)
     units = [u for u in d.units() if u != "model.embed_tokens"][: a.units or None]
-    torch.manual_seed(0)
+    use_torch = torch is not None and not a.no_torch
+    if use_torch:
+        torch.manual_seed(0)
+    else:
+        rng = np.random.default_rng(0)
+        print("no torch: float64 reference on the CPU, no cuBLAS baseline", flush=True)
+    ptr = (lambda t: t.data_ptr()) if use_torch else (lambda t: t.data.ptr)
+    bits = ((lambda t: t.view(torch.int16).cpu().numpy().view(np.uint16)) if use_torch
+            else (lambda t: cp.asnumpy(t)))
     xs, rows, mutant_caught = {}, [], None
     hip = bool(cp.cuda.runtime.is_hip)
     if hip:
@@ -55,43 +74,54 @@ def main():
         t = load_unit(d, u, DF11_FIELDS)
         fast = Df11Fast(t)
         official = None if hip else Df11Official(t)
-        ws = [torch.frombuffer(bytearray(src.read(n).tobytes()), dtype=torch.bfloat16)
-              .reshape(src.index[n][3]["shape"]).cuda() for n in names(u)]
+        hs = [src.read(n).view(np.uint16).reshape(src.index[n][3]["shape"]) for n in names(u)]
+        if use_torch:
+            ws = [torch.frombuffer(bytearray(h.tobytes()), dtype=torch.bfloat16).reshape(h.shape).cuda() for h in hs]
+        else:
+            ws = [cp.asarray(h) for h in hs]
         mats, start = [], 0
         for w in ws:
             mats.append((start, w.shape[0], w.shape[1]))
-            start += w.numel()
-            xs.setdefault(w.shape[1], torch.randn(w.shape[1], dtype=torch.bfloat16, device="cuda"))
+            start += w.shape[0] * w.shape[1]
+            if w.shape[1] not in xs:
+                xs[w.shape[1]] = (torch.randn(w.shape[1], dtype=torch.bfloat16, device="cuda") if use_torch
+                                  else cp.asarray(random_bf16(rng, w.shape[1])))
         fm = Df11FusedMatvec(fast, mats, variant=a.variant)
-        ref = torch.cat([(w.double() @ xs[w.shape[1]].double()) for w in ws])
-        scale = ref.abs().max().item()
-        cub = torch.cat([F.linear(xs[w.shape[1]].view(1, -1), w).view(-1) for w in ws])
-        err_cub = (cub.double() - ref).abs().max().item() / scale
-        y = torch.empty(ref.numel(), dtype=torch.bfloat16, device="cuda")
+        if use_torch:
+            ref_d = torch.cat([(w.double() @ xs[w.shape[1]].double()) for w in ws])
+            ref, rounded = ref_d.cpu().numpy(), bits(ref_d.to(torch.bfloat16))   # float64 -> BF16, nearest even
+            cub = bits(torch.cat([F.linear(xs[w.shape[1]].view(1, -1), w).view(-1) for w in ws]))
+        else:
+            ref = np.concatenate([bf16_to_f64(h) @ bf16_to_f64(bits(xs[h.shape[1]])) for h in hs])
+            rounded, cub = f64_to_bf16(ref), None
+        del hs
+        scale = np.abs(ref).max()
+        err_cub = None if cub is None else np.abs(bf16_to_f64(cub) - ref).max() / scale
+        y = torch.empty(ref.size, dtype=torch.bfloat16, device="cuda") if use_torch else cp.empty(ref.size, cp.uint16)
         offs = [0]
         for w in ws:
             offs.append(offs[-1] + w.shape[0])
 
         def run(flip=False):
             for i, (w, o) in enumerate(zip(ws, offs)):
-                fm(i, xs[w.shape[1]].data_ptr(), y[o:].data_ptr(), flip_sign=flip)
-            torch.cuda.synchronize()
-            return y.double()
+                fm(i, ptr(xs[w.shape[1]]), ptr(y[o:]), flip_sign=flip)
+            cp.cuda.Device().synchronize()
+            return bf16_to_f64(bits(y))
 
         def fused():
             for i, (w, o) in enumerate(zip(ws, offs)):
-                fm(i, xs[w.shape[1]].data_ptr(), y[o:].data_ptr())
+                fm(i, ptr(xs[w.shape[1]]), ptr(y[o:]))
 
-        err = (run() - ref).abs().max().item() / scale
-        again = y.clone()
+        err = np.abs(run() - ref).max() / scale
+        again = bits(y).copy()
         run()
-        rounded = ref.to(torch.bfloat16)                        # float64 -> BF16, nearest even
-        extra = {"same_on_rerun": bool(torch.equal(again.view(torch.int16), y.view(torch.int16))),
-                 "frac_equal_to_rounded_ref": (y.view(torch.int16) == rounded.view(torch.int16)).float().mean().item(),
-                 "frac_equal_to_cublas": (y.view(torch.int16) == cub.view(torch.int16)).float().mean().item(),
-                 "frac_cublas_equal_to_rounded_ref": (cub.view(torch.int16) == rounded.view(torch.int16)).float().mean().item()}
+        yh = bits(y)                                            # fractions: exact counts / n, in float64
+        extra = {"same_on_rerun": bool(np.array_equal(again, yh)),
+                 "frac_equal_to_rounded_ref": float(np.mean(yh == rounded)),
+                 "frac_equal_to_cublas": None if cub is None else float(np.mean(yh == cub)),
+                 "frac_cublas_equal_to_rounded_ref": None if cub is None else float(np.mean(cub == rounded))}
         if mutant_caught is None:
-            e_mut = (run(flip=True) - ref).abs().max().item() / scale
+            e_mut = np.abs(run(flip=True) - ref).max() / scale
             mutant_caught = bool(e_mut > TOL)
             print(f"mutant (signs flipped): error {e_mut:.3g}, caught={mutant_caught}", flush=True)
 
@@ -99,32 +129,37 @@ def main():
             for w in ws:
                 F.linear(xs[w.shape[1]].view(1, -1), w)
         ms_f, _ = time_kernel(fused, a.repeat)
-        ms_c, _ = time_kernel(cublas, a.repeat)
+        ms_c = time_kernel(cublas, a.repeat)[0] if use_torch else None
         ms_d, _ = time_kernel(fast.decode, a.repeat)
         ms_o = None if hip else time_kernel(official.decode, a.repeat)[0]
         row = {"unit": u, "weights": fast.n, "groups": fast.grid[0], "shapes": [list(w.shape) for w in ws],
                "fused_ms": ms_f, "cublas_matvec_ms": ms_c, "v2_decode_ms": ms_d, "official_decode_ms": ms_o,
-               "rel_err_fused": err, "rel_err_cublas_bf16_out": err_cub, "ok": err < TOL, **extra}
+               "rel_err_fused": err, "rel_err_cublas_bf16_out": err_cub, "ok": bool(err < TOL), **extra}
         rows.append(row)
-        print(f"{u:24s} fused {ms_f:.3f} ms  cuBLAS {ms_c:.3f}  v2 decode {ms_d:.3f}  official decode {ms_o if hip else f'{ms_o:.3f}'}  "
-              f"err {err:.2e} (cuBLAS {err_cub:.2e}) ok={row['ok']} {extra}", flush=True)
+        print(f"{u:24s} fused {ms_f:.3f} ms  cuBLAS {ms_c}  v2 decode {ms_d:.3f}  official decode {ms_o if hip else f'{ms_o:.3f}'}  "
+              f"err {err:.2e} (cuBLAS {err_cub}) ok={row['ok']} {extra}", flush=True)
         ws.clear()
-        torch.cuda.empty_cache()
+        if use_torch:
+            torch.cuda.empty_cache()
         cp.get_default_memory_pool().free_all_blocks()
     tot = lambda k: sum(r[k] for r in rows)
-    s = {"gpu": torch.cuda.get_device_name(), "date": time.strftime("%Y-%m-%d"), "torch": torch.__version__,
+    gpu = (torch.cuda.get_device_name() if use_torch
+           else cp.cuda.runtime.getDeviceProperties(cp.cuda.Device().id)["name"].decode())
+    s = {"gpu": gpu, "date": time.strftime("%Y-%m-%d"), "torch": torch.__version__ if use_torch else None,
+         "reference": "torch float64 on the GPU" if use_torch else "numpy float64 on the CPU",
          "cupy": cp.__version__, "python": platform.python_version(), "variant": a.variant, "units": len(rows), "weights": tot("weights"),
          "all_ok": all(r["ok"] for r in rows), "mutant_caught": mutant_caught,
          "all_same_on_rerun": all(r["same_on_rerun"] for r in rows),
-         "fused_ms": tot("fused_ms"), "cublas_matvec_ms": tot("cublas_matvec_ms"),
+         "fused_ms": tot("fused_ms"), "cublas_matvec_ms": tot("cublas_matvec_ms") if use_torch else None,
          "v2_decode_ms": tot("v2_decode_ms"), "official_decode_ms": None if hip else tot("official_decode_ms"),
          "is_hip": hip}
     for k in ("frac_equal_to_rounded_ref", "frac_equal_to_cublas", "frac_cublas_equal_to_rounded_ref"):
-        s["min_" + k] = min(r[k] for r in rows)
-    s["fused_over_cublas"] = s["fused_ms"] / s["cublas_matvec_ms"]
-    s["v2_decode_plus_cublas_over_fused"] = (s["v2_decode_ms"] + s["cublas_matvec_ms"]) / s["fused_ms"]
-    s["official_decode_plus_cublas_over_fused"] = (None if hip else
-                                                   (s["official_decode_ms"] + s["cublas_matvec_ms"]) / s["fused_ms"])
+        s["min_" + k] = min(r[k] for r in rows) if rows[0][k] is not None else None
+    c = s["cublas_matvec_ms"]
+    s["fused_over_cublas"] = None if c is None else s["fused_ms"] / c
+    s["v2_decode_plus_cublas_over_fused"] = None if c is None else (s["v2_decode_ms"] + c) / s["fused_ms"]
+    s["official_decode_plus_cublas_over_fused"] = (None if hip or c is None else
+                                                   (s["official_decode_ms"] + c) / s["fused_ms"])
     print(json.dumps(s, indent=1))
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
