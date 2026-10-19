@@ -1,0 +1,7 @@
+6 units, 600 warps, 19200 windows: symbols per window mean 23.88, min 8, max 32, percentiles 50/90/99/99.9: [24.0, 27.0, 30.0, 31.0]
+  C = 24 bytes: windows with more 0.43854, warps with at least one 0.9833
+  C = 28 bytes: windows with more 0.03589, warps with at least one 0.6400
+  C = 32 bytes: windows with more 0.00000, warps with at least one 0.0000
+  C = 36 bytes: windows with more 0.00000, warps with at least one 0.0000
+  C = 40 bytes: windows with more 0.00000, warps with at least one 0.0000
+  C = 48 bytes: windows with more 0.00000, warps with at least one 0.0000
