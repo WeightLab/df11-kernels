@@ -49,9 +49,10 @@ def main():
     ap.add_argument("--source", required=True)
     ap.add_argument("--units", type=int, default=0)
     ap.add_argument("--repeat", type=int, default=20)
-    ap.add_argument("--variant", type=int, default=3, choices=(1, 2, 3),
+    ap.add_argument("--variant", type=int, default=3, choices=(1, 2, 3, 4),
                     help="1: a block-wide sum per row segment; 2: chunks of 256 weights per warp, "
-                         "8 consecutive weights per lane; 3: the same chunks, lanes on consecutive weights")
+                         "8 consecutive weights per lane; 3: the same chunks, lanes on consecutive weights; "
+                         "4: variant 3 with one decode pass (rows in shared memory), checked bit for bit against 3")
     ap.add_argument("--no-torch", action="store_true", help="reference on the CPU, no cuBLAS baseline (see above)")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
@@ -66,7 +67,7 @@ def main():
     ptr = (lambda t: t.data_ptr()) if use_torch else (lambda t: t.data.ptr)
     bits = ((lambda t: t.view(torch.int16).cpu().numpy().view(np.uint16)) if use_torch
             else (lambda t: cp.asnumpy(t)))
-    xs, rows, mutant_caught = {}, [], None
+    xs, rows, mutant_caught, ident_mutant_caught = {}, [], None, None
     hip = bool(cp.cuda.runtime.is_hip)
     if hip:
         print("SKIP official DF11 kernel: NVIDIA PTX, no AMD build", flush=True)
@@ -87,6 +88,7 @@ def main():
                 xs[w.shape[1]] = (torch.randn(w.shape[1], dtype=torch.bfloat16, device="cuda") if use_torch
                                   else cp.asarray(random_bf16(rng, w.shape[1])))
         fm = Df11FusedMatvec(fast, mats, variant=a.variant)
+        fm3 = Df11FusedMatvec(fast, mats, variant=3) if a.variant == 4 else None
         if use_torch:
             ref_d = torch.cat([(w.double() @ xs[w.shape[1]].double()) for w in ws])
             ref, rounded = ref_d.cpu().numpy(), bits(ref_d.to(torch.bfloat16))   # float64 -> BF16, nearest even
@@ -120,6 +122,18 @@ def main():
                  "frac_equal_to_rounded_ref": float(np.mean(yh == rounded)),
                  "frac_equal_to_cublas": None if cub is None else float(np.mean(yh == cub)),
                  "frac_cublas_equal_to_rounded_ref": None if cub is None else float(np.mean(cub == rounded))}
+        if fm3 is not None:                                     # variant 4 must give variant 3's bits
+            y3 = torch.empty_like(y) if use_torch else cp.empty_like(y)
+            for i, (w, o) in enumerate(zip(ws, offs)):
+                fm3(i, ptr(xs[w.shape[1]]), ptr(y3[o:]))
+            cp.cuda.Device().synchronize()
+            extra["identical_to_variant3"] = bool(np.array_equal(bits(y3), yh))
+            extra["variant_run"] = fm.variant                   # 3 if the unit's rows were too long for variant 4
+            if ident_mutant_caught is None:                     # the comparison must be able to fail
+                run(flip=True)
+                ident_mutant_caught = not np.array_equal(bits(y3), bits(y))
+                run()
+            print(f"{u}: variant 4 identical to variant 3: {extra['identical_to_variant3']} (ran variant {fm.variant})", flush=True)
         if mutant_caught is None:
             e_mut = np.abs(run(flip=True) - ref).max() / scale
             mutant_caught = bool(e_mut > TOL)
@@ -148,6 +162,8 @@ def main():
     s = {"gpu": gpu, "date": time.strftime("%Y-%m-%d"), "torch": torch.__version__ if use_torch else None,
          "reference": "torch float64 on the GPU" if use_torch else "numpy float64 on the CPU",
          "cupy": cp.__version__, "python": platform.python_version(), "variant": a.variant, "units": len(rows), "weights": tot("weights"),
+         **({"all_identical_to_variant3": all(r["identical_to_variant3"] for r in rows),
+             "identity_mutant_caught": ident_mutant_caught} if a.variant == 4 else {}),
          "all_ok": all(r["ok"] for r in rows), "mutant_caught": mutant_caught,
          "all_same_on_rerun": all(r["same_on_rerun"] for r in rows),
          "fused_ms": tot("fused_ms"), "cublas_matvec_ms": tot("cublas_matvec_ms") if use_torch else None,
