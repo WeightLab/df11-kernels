@@ -37,3 +37,26 @@ Run 1 failed in every prompt, for two reasons (`run.log`, `comfyui_server_run1.l
   also left unloaded, or when it belongs to a DFloat11 unit (tests/test_unexpected.py, mutants U1-U4).
 
 The predictions above stand as written for run 2. A1 was measured in run 1 (`check_idx8_clone.log`).
+
+## Added 2026-10-26, after run 2 (15:25-21:26 UTC), before the kernel check and run 3
+
+Run 2 (`comfyui_server_run2.log`, `comfyui_test_run2.log`): the BF16 reference ran (204.3 s), so the pinning
+hypothesis above held. DF11 with the official kernel failed in the first sampler step with "CUDA error: an illegal
+memory access was encountered"; ComfyUI's worker thread died with it, and every later prompt waited out the 3600 s
+deadline (the driver now stops after a CUDA error). Just before the error the server log shows "Allocated 77856768
+bf16 on device cpu": the clone's decode hook found the unit's `luts` on the CPU and allocated its output there.
+
+- H3 (hypothesis). Run 2's fault is not in the kernels: ComfyUI left the DF11 model's units (at least one) on the CPU
+  (it loads a model that does not fit partially; the BF16 model was loaded 2006 MB on the GPU, 2972 MB offloaded),
+  and the hook launched a GPU kernel with host pointers. Checks:
+  - K1. Outside ComfyUI (`pod/lumina_kernels_gtx1050ti.sh`, CUDA_LAUNCH_BLOCKING=1): the official kernel and v2
+    (11 bits) decode all 30 units of the Lumina DF11 file bit for bit against the BF16 file, with no CUDA error; the
+    idx8 kernel all 30 units of the idx8 file, and its minlen mutant differs on every unit. Official / v2 between
+    1.6 and 2.1 (1.90 on Qwen3-0.6B, `../gtx1050ti/SESSION.md`).
+  - K2. Run 3a, DF11 official alone, cpu_offload off, with the device guard of `comfyui/weightlab_nodes`: the guard
+    refuses a unit whose `luts` are on the CPU, and no illegal memory access happens. H3 is refuted if the guard
+    passes every unit and the illegal memory access recurs.
+- Run 3b, every case with the node's cpu_offload (the README's setting for small GPUs): C1-C3 as written above.
+  Hypothesis: with cpu_offload the units' `luts` are on the GPU and only the streams are copied in per unit, so the
+  guard passes and no CUDA error happens. If the guard refuses here too, the node's model placement on this GPU is
+  the problem, not the kernels, and that is recorded as the result.
