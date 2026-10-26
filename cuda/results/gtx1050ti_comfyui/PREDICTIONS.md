@@ -69,3 +69,19 @@ pin_memory=True (our choice, not the node's default behaviour hidden from us); t
 run 2's image (same pixel hash). Run 3c is run 3b with the node's pin_memory off (`NOPIN=1`). The prediction written
 for run 3b applies to run 3c unchanged; besides, the loader's progress line must not say "memory pinned" (the option
 has its effect).
+
+## Added 2026-10-26, during run 3c, before the Anima setup and run (a second model, at the author's request)
+
+Model: Anima Turbo v1.1 (circlestone-labs/Anima at f973fc41ec7545364ac9776c2440285f43ff2a30,
+`split_files/diffusion_models/anima-turbo-v1.1.safetensors`, 4.18 GB; text encoder qwen_3_06b_base, VAE
+qwen_image_vae), a Cosmos-based model with an LLM adapter, so units of another architecture than Lumina's. Compressed
+by df11pack (`--arch anima-comfyui`, and `--index idx8 --idx8-block 64`; `pod/setup_anima_gtx1050ti.sh`). Workflow
+(`comfyui_test.py --model anima`): 512 x 512, 8 steps, euler, CFG 1 (the card's Turbo settings), AuraFlow shift 3 and
+CLIP type of mingyi456's Anima workflow, seed 20260929. Run as run 3c: cpu_offload on, pin_memory off.
+
+- N1. The DF11 file df11pack writes has the sha256 of mingyi456's release of the same file
+  (`anima-turbo-v1.1-DF11.safetensors`, LFS sha256 starting 54d1972a090c2f8b), as Lumina's did.
+- N2. C1 and C2 as written for Lumina: the BF16 reference runs; DF11 with the official kernel, DF11 with v2 and idx8
+  reproduce it pixel for pixel; repeats equal their first run; the other seed differs; the device guard passes every
+  unit.
+- N3. Sampler time of DF11 v2 within 5% of the official kernel's (as C3).
