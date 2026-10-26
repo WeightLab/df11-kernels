@@ -10,8 +10,16 @@ compressor or [df11pack](https://github.com/WeightLab/df11pack) writes, read unc
 The aim is a decoder that is faster than DFloat11's own kernel, gives the same weights
 bit for bit, and can later run on more GPUs than NVIDIA's.
 
-**Status (2026-09-28):** exact on every model and GPU tested; faster than the official
-kernel on some GPUs and not on others (see "Tested on").
+**Status (2026-10-26):** exact on every model and GPU tested; faster than the official
+kernel on some GPUs and not on others (see "Tested on"). Why the ratio differs between
+GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
+
+- **2026-10-26, NVIDIA GTX 1050 Ti (compute capability 6.1), the author's desktop**
+  (`results/gtx1050ti/SESSION.md`): first run below compute capability 8.0 and first GPU run
+  of the WeightLab/dfloat11 clone with v2 integrated. Qwen3-0.6B: every unit bit for bit
+  against the source, both kernels; kernel alone 1.90x the official kernel (29.77 against
+  56.63 ms); inside the clone the same tokens and all 28 modules the same bits, 1.085x per
+  token, a figure set by this desktop's CPU (the BF16 model needs 72.16 ms per token alone).
 
 - **2026-09-28, NVIDIA L40S, three more families** (`results/families/`): on
   DeepSeek-R1-Distill-Llama-8B, Mistral-Nemo-Instruct-2407 and Phi-4-reasoning-plus
@@ -44,21 +52,28 @@ kernel on some GPUs and not on others (see "Tested on").
   about 15% of it; the rest is not explained, and is within the 2.6% the official
   kernel's time varied between two runs.
 
-## Tested on (2026-09-28)
+## Tested on (2026-09-28, GTX 1050 Ti added 2026-10-26)
 
 Only these combinations were tested; each result names its files.
 
 | what | models | GPUs |
 |---|---|---|
-| decoder alone (version 2), every unit bit for bit against the source | Qwen3-0.6B, Qwen3-8B, DeepSeek-R1-Distill-Llama-8B, Mistral-Nemo-Instruct-2407, Phi-4-reasoning-plus | RTX 3090, L40S (version 1 also on an A40) |
+| decoder alone (version 2), every unit bit for bit against the source | Qwen3-0.6B, Qwen3-8B, DeepSeek-R1-Distill-Llama-8B, Mistral-Nemo-Instruct-2407, Phi-4-reasoning-plus | RTX 3090, L40S, GTX 1050 Ti (Qwen3-0.6B, 2026-10-26) (version 1 also on an A40) |
+| inside the WeightLab/dfloat11 clone (v2 integrated): same tokens as `decoder="official"`, every module the same bits | Qwen3-0.6B (transformers 5.17.0) | GTX 1050 Ti (2026-10-26) |
 | inside the `dfloat11` package: same tokens as its kernel, every module the same bits | Qwen3-0.6B and Qwen3-8B (dfloat11 0.5.0, transformers 4.57.6); the three models above (with the transformers-compat fix, transformers 5.17) | A40, L40S |
 
 Speed, official kernel's time / ours: 1.57x on the RTX 3090 (Qwen3-8B), 1.26x per token
-inside the package on the A40 (Qwen3-8B), 0.96-0.97x on the L40S (the three models above).
-The reason for the difference between GPUs is not known. What we expect beyond this, not
-tested: the decoder is exact on any standard DF11 file (the format does not depend on the
-architecture) on NVIDIA GPUs of compute capability 8.0 or newer; whether it is faster than
-the official kernel has to be measured on each GPU.
+inside the package on the A40 (Qwen3-8B), 0.96-0.97x on the L40S (the three models above),
+1.90x on the GTX 1050 Ti (Qwen3-0.6B, kernel alone).
+~~The reason for the difference between GPUs is not known.~~ 2026-10-26: hypothesis, with
+one prediction confirmed and the measurements still missing, in `SPEED_ACROSS_GPUS.md`: the
+ratio follows each GPU's compute per byte of bandwidth (where the official kernel already
+runs near the memory bandwidth, as on the L40S, there is nothing left to gain).
+
+What we expect beyond this, not tested: the decoder is exact on any standard DF11 file (the
+format does not depend on the architecture) on NVIDIA GPUs of compute capability 6.1 or newer
+(the lowest run so far, 2026-10-26); whether it is faster than the official kernel has to be
+measured on each GPU.
 
 Found a problem, or a number that does not match? Please tell us: `../REPORTING.md` says
 what helps.

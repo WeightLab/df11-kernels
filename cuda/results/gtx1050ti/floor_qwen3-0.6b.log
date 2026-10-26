@@ -1,0 +1,51 @@
+model.layers.0           floor   0.519 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.1           floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.2           floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.3           floor   0.520 ms   100.9 GB/s  (copy   97.2 GB/s)
+model.layers.4           floor   0.519 ms   101.0 GB/s  (copy   97.4 GB/s)
+model.layers.5           floor   0.519 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.6           floor   0.520 ms   100.9 GB/s  (copy   97.2 GB/s)
+model.layers.7           floor   0.519 ms   101.0 GB/s  (copy   97.2 GB/s)
+model.layers.8           floor   0.519 ms   101.0 GB/s  (copy   97.2 GB/s)
+model.layers.9           floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.10          floor   0.519 ms   101.1 GB/s  (copy   97.3 GB/s)
+model.layers.11          floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.12          floor   0.520 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.13          floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.14          floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.15          floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.16          floor   0.520 ms   101.0 GB/s  (copy   97.4 GB/s)
+model.layers.17          floor   0.521 ms   100.7 GB/s  (copy   97.3 GB/s)
+model.layers.18          floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.19          floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.20          floor   0.520 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.21          floor   0.521 ms   100.7 GB/s  (copy   97.3 GB/s)
+model.layers.22          floor   0.520 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.23          floor   0.520 ms   100.8 GB/s  (copy   97.2 GB/s)
+model.layers.24          floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.25          floor   0.519 ms   101.1 GB/s  (copy   97.3 GB/s)
+model.layers.26          floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.27          floor   0.519 ms   100.9 GB/s  (copy   97.3 GB/s)
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "units": 28,
+ "bytes": 1469483721,
+ "floor_ms": 14.562144249677658,
+ "floor_GB_per_s": 100.91121855440541,
+ "grid": 48,
+ "block": 256,
+ "copy_GB_per_s": 97.28577518562466,
+ "decoder_over_floor": {
+  "official": 3.8891162593595725,
+  "2:11": 2.0445450666829976,
+  "2:10": 1.952988206716512,
+  "2:12": 2.5634192019266395
+ },
+ "decoder_GB_per_s": {
+  "official": 25.947082016782556,
+  "2:11": 49.35631901629854,
+  "2:10": 51.670162783043,
+  "2:12": 39.3658666825003
+ }
+}

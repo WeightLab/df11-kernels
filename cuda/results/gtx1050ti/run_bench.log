@@ -1,0 +1,112 @@
+[2026-10-26T13:16:25Z] start; df11-kernels 902cd3b; clone 974238c
+[2026-10-26T13:16:25Z] bench, version 2 at 11/10/12 bits
+model.layers.0           official   3.613 ms  2:11   1.331 (x2.72)  2:10   1.270 (x2.85)  2:12   1.617 (x2.23)  ok=True
+model.layers.1           official   2.346 ms  2:11   1.224 (x1.92)  2:10   1.164 (x2.02)  2:12   1.495 (x1.57)  ok=True
+model.layers.2           official   2.074 ms  2:11   1.118 (x1.85)  2:10   0.997 (x2.08)  2:12   1.338 (x1.55)  ok=True
+model.layers.3           official   1.945 ms  2:11   1.044 (x1.86)  2:10   0.986 (x1.97)  2:12   1.312 (x1.48)  ok=True
+model.layers.4           official   1.940 ms  2:11   1.042 (x1.86)  2:10   0.985 (x1.97)  2:12   1.321 (x1.47)  ok=True
+model.layers.5           official   1.932 ms  2:11   1.038 (x1.86)  2:10   1.020 (x1.89)  2:12   1.319 (x1.46)  ok=True
+model.layers.6           official   1.937 ms  2:11   1.037 (x1.87)  2:10   1.021 (x1.90)  2:12   1.296 (x1.50)  ok=True
+model.layers.7           official   1.930 ms  2:11   1.040 (x1.86)  2:10   1.020 (x1.89)  2:12   1.332 (x1.45)  ok=True
+model.layers.8           official   1.940 ms  2:11   1.045 (x1.86)  2:10   1.027 (x1.89)  2:12   1.317 (x1.47)  ok=True
+model.layers.9           official   1.947 ms  2:11   1.047 (x1.86)  2:10   0.990 (x1.97)  2:12   1.312 (x1.48)  ok=True
+model.layers.10          official   1.952 ms  2:11   1.065 (x1.83)  2:10   1.013 (x1.93)  2:12   1.335 (x1.46)  ok=True
+model.layers.11          official   1.960 ms  2:11   1.052 (x1.86)  2:10   0.995 (x1.97)  2:12   1.299 (x1.51)  ok=True
+model.layers.12          official   1.941 ms  2:11   1.044 (x1.86)  2:10   1.028 (x1.89)  2:12   1.319 (x1.47)  ok=True
+model.layers.13          official   1.952 ms  2:11   1.051 (x1.86)  2:10   1.033 (x1.89)  2:12   1.328 (x1.47)  ok=True
+model.layers.14          official   1.859 ms  2:11   1.010 (x1.84)  2:10   0.952 (x1.95)  2:12   1.284 (x1.45)  ok=True
+model.layers.15          official   1.957 ms  2:11   1.053 (x1.86)  2:10   1.038 (x1.89)  2:12   1.325 (x1.48)  ok=True
+model.layers.16          official   1.913 ms  2:11   1.020 (x1.88)  2:10   0.963 (x1.99)  2:12   1.302 (x1.47)  ok=True
+model.layers.17          official   1.958 ms  2:11   1.054 (x1.86)  2:10   1.037 (x1.89)  2:12   1.317 (x1.49)  ok=True
+model.layers.18          official   1.961 ms  2:11   1.049 (x1.87)  2:10   0.995 (x1.97)  2:12   1.307 (x1.50)  ok=True
+model.layers.19          official   1.966 ms  2:11   1.058 (x1.86)  2:10   0.999 (x1.97)  2:12   1.325 (x1.48)  ok=True
+model.layers.20          official   1.960 ms  2:11   1.062 (x1.85)  2:10   1.002 (x1.96)  2:12   1.341 (x1.46)  ok=True
+model.layers.21          official   1.955 ms  2:11   1.043 (x1.87)  2:10   0.990 (x1.98)  2:12   1.312 (x1.49)  ok=True
+model.layers.22          official   1.946 ms  2:11   1.040 (x1.87)  2:10   0.986 (x1.97)  2:12   1.302 (x1.50)  ok=True
+model.layers.23          official   1.935 ms  2:11   1.040 (x1.86)  2:10   0.983 (x1.97)  2:12   1.327 (x1.46)  ok=True
+model.layers.24          official   1.939 ms  2:11   1.038 (x1.87)  2:10   0.983 (x1.97)  2:12   1.299 (x1.49)  ok=True
+model.layers.25          official   1.948 ms  2:11   1.039 (x1.87)  2:10   0.986 (x1.98)  2:12   1.313 (x1.48)  ok=True
+model.layers.26          official   2.006 ms  2:11   1.056 (x1.90)  2:10   1.000 (x2.01)  2:12   1.331 (x1.51)  ok=True
+model.layers.27          official   1.922 ms  2:11   1.031 (x1.86)  2:10   0.975 (x1.97)  2:12   1.304 (x1.47)  ok=True
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "is_hip": false,
+ "baseline": "official",
+ "units": 28,
+ "weights": 440401920,
+ "all_bit_identical": true,
+ "total_ms": {
+  "official": 56.63387197256088,
+  "2:11": 29.77296018600464,
+  "2:10": 28.439695984125137,
+  "2:12": 37.328880190849304
+ },
+ "official_over": {
+  "2:11": 1.902191505941782,
+  "2:10": 1.9913669964747007,
+  "2:12": 1.5171596812712305
+ }
+}
+[2026-10-26T13:17:12Z] bench exit 0
+[2026-10-26T13:17:12Z] version 1 (P3: expected not to launch), one unit
+[2026-10-26T13:17:13Z] bench v1 exit 1
+  File "cupy_backends/cuda/api/driver.pyx", line 328, in cupy_backends.cuda.api.driver.funcSetAttribute
+  File "cupy_backends/cuda/api/driver.pyx", line 73, in cupy_backends.cuda.api.driver.check_status
+cupy_backends.cuda.api.driver.CUDADriverError: CUDA_ERROR_INVALID_VALUE: invalid argument
+[2026-10-26T13:17:13Z] floor
+model.layers.0           floor   0.519 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.1           floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.2           floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.3           floor   0.520 ms   100.9 GB/s  (copy   97.2 GB/s)
+model.layers.4           floor   0.519 ms   101.0 GB/s  (copy   97.4 GB/s)
+model.layers.5           floor   0.519 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.6           floor   0.520 ms   100.9 GB/s  (copy   97.2 GB/s)
+model.layers.7           floor   0.519 ms   101.0 GB/s  (copy   97.2 GB/s)
+model.layers.8           floor   0.519 ms   101.0 GB/s  (copy   97.2 GB/s)
+model.layers.9           floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.10          floor   0.519 ms   101.1 GB/s  (copy   97.3 GB/s)
+model.layers.11          floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.12          floor   0.520 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.13          floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.14          floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.15          floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.16          floor   0.520 ms   101.0 GB/s  (copy   97.4 GB/s)
+model.layers.17          floor   0.521 ms   100.7 GB/s  (copy   97.3 GB/s)
+model.layers.18          floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.19          floor   0.521 ms   100.8 GB/s  (copy   97.3 GB/s)
+model.layers.20          floor   0.520 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.21          floor   0.521 ms   100.7 GB/s  (copy   97.3 GB/s)
+model.layers.22          floor   0.520 ms   101.0 GB/s  (copy   97.3 GB/s)
+model.layers.23          floor   0.520 ms   100.8 GB/s  (copy   97.2 GB/s)
+model.layers.24          floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.25          floor   0.519 ms   101.1 GB/s  (copy   97.3 GB/s)
+model.layers.26          floor   0.520 ms   100.9 GB/s  (copy   97.3 GB/s)
+model.layers.27          floor   0.519 ms   100.9 GB/s  (copy   97.3 GB/s)
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "units": 28,
+ "bytes": 1469483721,
+ "floor_ms": 14.562144249677658,
+ "floor_GB_per_s": 100.91121855440541,
+ "grid": 48,
+ "block": 256,
+ "copy_GB_per_s": 97.28577518562466,
+ "decoder_over_floor": {
+  "official": 3.8891162593595725,
+  "2:11": 2.0445450666829976,
+  "2:10": 1.952988206716512,
+  "2:12": 2.5634192019266395
+ },
+ "decoder_GB_per_s": {
+  "official": 25.947082016782556,
+  "2:11": 49.35631901629854,
+  "2:10": 51.670162783043,
+  "2:12": 39.3658666825003
+ }
+}
+[2026-10-26T13:17:16Z] floor exit 0
+[2026-10-26T13:17:16Z] ALL DONE

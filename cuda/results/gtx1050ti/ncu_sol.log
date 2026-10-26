@@ -1,0 +1,4 @@
+[2026-10-26T13:24:02Z] ncu Version 2024.3.2.0 (build 34861637) (public-release)
+==PROF== Connected to process 446 (/usr/bin/python3.12)
+==ERROR== The application returned an error code (11).
+[2026-10-26T13:24:37Z] exit 0

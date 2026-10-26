@@ -1,0 +1,27 @@
+dfloat11 from ~/compression/runs/df11_gtx1050ti/code/dfloat11/dfloat11/dfloat11.py
+Total model size: 1.2229 GB
+Allocated 15728640 bf16 on device cuda:0
+official {"prefill_ms": 557.5278510000032, "ms_per_token": 88.48605114960621, "gpu_peak_GB": 1.10815232}
+Total model size: 1.2229 GB
+v2 {"prefill_ms": 549.2629150000141, "ms_per_token": 81.54890810236226, "gpu_peak_GB": 1.108163072, "weights": {"modules": 28, "identical": 28, "mutant_identical": 0}}
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.17.0",
+  "dfloat11": "WeightLab clone (commit in the run's conditions.txt)",
+  "python": "3.12.3"
+ },
+ "prompt_tokens": 512,
+ "new_tokens": 128,
+ "same_tokens": true,
+ "weights": {
+  "modules": 28,
+  "identical": 28,
+  "mutant_identical": 0
+ },
+ "official_ms_per_token": 88.48605114960621,
+ "v2_ms_per_token": 81.54890810236226,
+ "official_over_v2": 1.085067270778614
+}

@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "~/compression/runs/df11_gtx1050ti/code/df11k/cuda/bench.py", line 75, in <module>
+    main()
+  File "~/compression/runs/df11_gtx1050ti/code/df11k/cuda/bench.py", line 50, in main
+    ok[v] = bool(cp.array_equal(fast.decode(), want))
+                                ^^^^^^^^^^^^^
+  File "~/compression/runs/df11_gtx1050ti/code/df11k/cuda/df11_kernels.py", line 1007, in decode
+    _launch(kernel("df11_decode_fast"), self.grid, (self.THREADS,),
+  File "~/compression/runs/df11_gtx1050ti/code/df11k/cuda/df11_kernels.py", line 50, in _launch
+    fn.max_dynamic_shared_size_bytes = shared   # opt in above the 48 KB default
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "cupy/_core/raw.pyx", line 272, in cupy._core.raw.RawKernel.max_dynamic_shared_size_bytes.__set__
+  File "cupy_backends/cuda/api/driver.pyx", line 328, in cupy_backends.cuda.api.driver.funcSetAttribute
+  File "cupy_backends/cuda/api/driver.pyx", line 73, in cupy_backends.cuda.api.driver.check_status
+cupy_backends.cuda.api.driver.CUDADriverError: CUDA_ERROR_INVALID_VALUE: invalid argument

@@ -1,0 +1,11 @@
+[2026-10-26T13:19:00Z] bf16_token, df11-kernels e819c68
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "torch": "2.14.1+cu126",
+ "prompt_tokens": 512,
+ "new_tokens": 128,
+ "prefill_ms": 507.86761200004094,
+ "ms_per_token": 72.16042256692883
+}
+[2026-10-26T13:21:17Z] exit 0
