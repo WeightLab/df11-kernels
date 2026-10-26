@@ -22,3 +22,18 @@ encoder, VAE), compressed by df11pack to DF11 (`--arch lumina2-comfyui`) and to 
   weights (about 0.34 s with the official kernel, scaled from Qwen3-0.6B's 56.63 ms per 440 million weights, an
   estimate) is small against the transformer's compute (about 10 s per step at about 1.1 TFLOP/s of BF16, an
   estimate), so the faster kernel cannot show here.
+
+## Added 2026-10-26, after run 1 (15:09-15:17 UTC), before run 2
+
+Run 1 failed in every prompt, for two reasons (`run.log`, `comfyui_server_run1.log`):
+
+- BF16 reference: "CUDA error: out of memory" in the sampler, after 297 "Pin error." warnings. Hypothesis: WSL2
+  refuses ComfyUI's pinning of host memory, and CUDA reports that as out of memory; not a real lack of GPU memory.
+  Run 2 starts the server with `--disable-pinned-memory`. If the error remains, the hypothesis is wrong.
+- DF11 and idx8: the clone refused to load ("no module 'norm_final' in the model"): Lumina's checkpoint holds
+  `norm_final.weight`, which ComfyUI's NextDiT does not have (ComfyUI's own load reports it as "unet unexpected" and
+  ignores it). The clone's fail-instead-of-partial-load rule counted it as a problem although no model weight was
+  left unloaded. On branch idx8 (not main), a tensor without a module is now an error only when some model weight is
+  also left unloaded, or when it belongs to a DFloat11 unit (tests/test_unexpected.py, mutants U1-U4).
+
+The predictions above stand as written for run 2. A1 was measured in run 1 (`check_idx8_clone.log`).
