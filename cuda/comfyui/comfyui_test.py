@@ -3,7 +3,9 @@ server: the BF16 model through WeightLabBF16Loader (the reference: same compute 
 DF11 file through WeightLabDFloat11Loader with the clone's official kernel and with v2, and the idx8 file (clone
 branch idx8). Each is run twice; the reference once more with another seed, which must differ, so the comparison can
 fail. Images compared pixel for pixel with the reference. Start the server with --cache-none, or repeats are served
-from its cache (each run's record says whether the sampler executed).
+from its cache (each run's record says whether the sampler executed). A CUDA error ends the run: after one, the
+server's worker thread is dead (run 2, 2026-10-26: every later prompt waited out the deadline). --cases runs a subset;
+the comparison then covers the cases run.
 
 Adapted from df11pack's gpu_session/comfyui_load_test.py (2026-09-29): 512 x 512 and 8 steps instead of 768 and 20,
 for a 4 GiB GPU; the loaders differ as above.
@@ -87,6 +89,7 @@ def main():
     ap.add_argument("--clip", required=True)
     ap.add_argument("--vae", required=True)
     ap.add_argument("--cpu-offload", action="store_true")
+    ap.add_argument("--cases", nargs="*", help="run only these cases (names as in the results), in plan order")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     ref = {"class_type": "WeightLabBF16Loader", "inputs": {"unet_name": a.bf16}}
@@ -98,12 +101,24 @@ def main():
     if a.idx8:
         plan.append(("idx8", df11(a.idx8, "v2"), None))
     plan += [(k + "_again", ld, s) for k, ld, s in plan] + [("ref_other_seed", ref, 20260930)]
-    runs = {}
+    if a.cases:
+        unknown = set(a.cases) - {k for k, _, _ in plan}
+        if unknown:
+            sys.exit(f"unknown cases: {sorted(unknown)}")
+        plan = [p for p in plan if p[0] in a.cases]
+    runs, stopped = {}, None
     for k, loader, seed in plan:
         runs[k] = run(a.url, loader, a.clip, a.vae, k, seed)
         print(k, json.dumps({x: y for x, y in runs[k].items() if x != "_px"}), flush=True)
-    res = {"runs": {k: {x: y for x, y in v.items() if x != "_px"} for k, v in runs.items()}}
-    ok = all(v["ok"] for v in runs.values())
+        if "CUDA error" in json.dumps(runs[k].get("status", "")):
+            stopped = f"after {k}: CUDA error, the server's worker is dead"
+            print("STOP", stopped, flush=True)
+            break
+    res = {"runs": {k: {x: y for x, y in v.items() if x != "_px"} for k, v in runs.items()},
+           "not_run": [k for k, _, _ in plan if k not in runs], "stopped": stopped}
+    ok = all(v["ok"] for v in runs.values()) and stopped is None
+    if "ref" not in runs:
+        res["compare"], ok = "no reference among the cases run: nothing compared", False
     if ok:
         px = {k: v["_px"].astype(int) for k, v in runs.items()}
 
@@ -112,11 +127,12 @@ def main():
                     "max_abs_diff": int(abs(px[x] - px[y]).max()),
                     "same_sha256": runs[x]["pixels_sha256"] == runs[y]["pixels_sha256"]}
         res["compare"] = {f"ref vs {k}": cmp("ref", k) for k in runs if k != "ref"}
-        res["other_seed_differs"] = not res["compare"]["ref vs ref_other_seed"]["same_sha256"]
+        res["other_seed_differs"] = (None if "ref_other_seed" not in runs     # not run: the check cannot fail
+                                     else not res["compare"]["ref vs ref_other_seed"]["same_sha256"])
         res["all_executed"] = all(v["sampler_executed"] for v in runs.values())
         same = [k for k in runs if k not in ("ref", "ref_other_seed")]
         res["identical_to_ref"] = {k: res["compare"][f"ref vs {k}"]["same_sha256"] for k in same}
-        ok = res["other_seed_differs"] and res["all_executed"] and all(res["identical_to_ref"].values())
+        ok = res["other_seed_differs"] is True and res["all_executed"] and all(res["identical_to_ref"].values())
     res["pass"] = bool(ok)
     print(json.dumps({k: v for k, v in res.items() if k != "runs"}, indent=1))
     with open(a.out, "w") as f:

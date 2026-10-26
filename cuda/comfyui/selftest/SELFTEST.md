@@ -1,0 +1,19 @@
+# Local checks of comfyui_test.py and the device guard (2026-10-26, CPU, no ComfyUI)
+
+`fake_server.py` answers every prompt with an error, the first with a CUDA error. `guard_check.py` loads
+`weightlab_nodes/__init__.py` with stand-ins for ComfyUI's modules and decodes a unit whose tensors are on the CPU.
+Mutants made by editing a copy: the driver without the `break` after the CUDA error; the guard with its condition
+replaced by `if False:`. Output, transcribed from the terminal (weaker evidence than a data file, NORMS 1.2):
+
+| check | observed |
+|---|---|
+| driver, full plan | 1 case run, 8 not run, `stopped`: "after ref: CUDA error, the server's worker is dead" |
+| driver mutant (no stop) | 9 cases run, 0 not run |
+| driver `--cases df11_official idx8` | df11_official run, idx8 not run (stopped), compare: "no reference among the cases run" |
+| driver `--cases nope` | exit 1, "unknown cases: ['nope']" |
+| guard, unit on the CPU | refused (RuntimeError), the inner decode not called; wrapping twice wraps once |
+| guard mutant | not refused, the inner decode called |
+
+    python3 fake_server.py &   # port 8199
+    python3 ../comfyui_test.py --url http://127.0.0.1:8199 --bf16 a --df11 b --idx8 c --clip d --vae e --out o.json
+    python guard_check.py ../weightlab_nodes/__init__.py   # needs torch

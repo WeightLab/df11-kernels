@@ -2,17 +2,18 @@
 # results/gtx1050ti_comfyui (2026-10-26), after setup_comfyui_gtx1050ti.sh: A1 (the clone's idx8 decoder on Qwen3-0.6B),
 # then ComfyUI with the clone (branch idx8) as `dfloat11`, comfyui_test.py against a server with --cache-none.
 # Variables: B (setup's work directory), C (this folder), D (the clone), Q (df11-kernels' gtx1050ti work directory),
-# OFFLOAD (1: the DF11 loader's cpu_offload), TAG (names this run's files), FLAGS (more server flags).
+# OFFLOAD (1: the DF11 loader's cpu_offload), TAG (names this run's files), FLAGS (more server flags), CASES (a subset
+# of comfyui_test.py's cases; all when empty).
 # Run 1 (2026-10-26 15:09) had no --disable-pinned-memory: WSL2 refused the pinning (297 "Pin error"), and the
 # BF16 runs ended in "CUDA error: out of memory"; it is now on by default in FLAGS.
 set -uo pipefail
 B=${B:?}; C=${C:?}; D=${D:?}; Q=${Q:?}; OFFLOAD=${OFFLOAD:-0}; TAG=${TAG:-run$OFFLOAD}
-FLAGS=${FLAGS:---disable-pinned-memory}
+FLAGS=${FLAGS:---disable-pinned-memory}; CASES=${CASES:-}
 export PATH=$HOME/cuda-12.6/bin:$PATH CUDA_PATH=$HOME/cuda-12.6
 R=$C/results/gtx1050ti_comfyui; mkdir -p $R; PY=$B/cvenv/bin/python
 LOG=$R/run.log
 log() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
-log "start $TAG; df11-kernels $(cat $C/COMMIT); clone $(cat $D/COMMIT); offload $OFFLOAD; flags $FLAGS"
+log "start $TAG; df11-kernels $(cat $C/COMMIT); clone $(cat $D/COMMIT); offload $OFFLOAD; flags $FLAGS; cases ${CASES:-all}"
 nvidia-smi --query-gpu=timestamp,clocks.sm,clocks.mem,temperature.gpu,utilization.gpu,memory.used \
     --format=csv -l 2 > $R/gpu_monitor_$TAG.csv 2>&1 &
 MON=$!
@@ -29,7 +30,7 @@ PYTHONPATH=$D $PY main.py --listen 127.0.0.1 --port 8188 --disable-auto-launch -
 SRV=$!
 for i in $(seq 1 120); do curl -s -o /dev/null http://127.0.0.1:8188/system_stats && break; sleep 5; done
 log "server up after ~$((i * 5)) s (pid $SRV)"
-X=""; [ "$OFFLOAD" = 1 ] && X="--cpu-offload"
+X=""; [ "$OFFLOAD" = 1 ] && X="--cpu-offload"; [ -n "$CASES" ] && X="$X --cases $CASES"
 $PY $C/comfyui/comfyui_test.py --bf16 lumina_2_model_bf16.safetensors --df11 lumina2_df11.safetensors \
     --idx8 lumina2_idx8.safetensors --clip gemma_2_2b_fp16.safetensors --vae ae.safetensors $X \
     --out $R/comfyui_test_$TAG.json > $R/comfyui_test_$TAG.log 2>&1

@@ -7,6 +7,10 @@
 - WeightLabDFloat11Loader: Extended's DFloat11ModelLoaderAdvanced with the decoder of the WeightLab/dfloat11 clone
   chosen first ("official" decode.ptx or "v2"); an idx8 file (clone branch idx8) decodes with the idx8 kernel
   whatever the choice.
+
+Device guard (added 2026-10-26 after run 2's illegal memory access, a diagnostic): the clone's `_decode_unit` is
+wrapped so that each call logs, once per unit, the devices of the unit's tensors, and raises before the launch when
+one of them is not on a CUDA device (the kernels would be given host pointers). The decoding itself is unchanged.
 """
 import comfy.model_detection
 import comfy.model_management
@@ -38,6 +42,28 @@ class WeightLabBF16Loader:
                                                  offload_device=comfy.model_management.unet_offload_device()),)
 
 
+def _guard(dfl):
+    if getattr(dfl._decode_unit, "_weightlab_guard", False):
+        return
+    inner, seen = dfl._decode_unit, set()
+
+    def decode_unit(module, *args):
+        fields = ("luts", "encoded_exponent", "sign_mantissa", "output_positions", "gaps", "idx8_lengths")
+        devices = {k: str(getattr(module, k).device) for k in fields if isinstance(getattr(module, k, None), torch.Tensor)}
+        off = sorted(getattr(module, "offloaded_tensors", {}))
+        if id(module) not in seen:
+            seen.add(id(module))
+            print(f"[weightlab] unit {len(seen)}: {devices} offloaded {off}", flush=True)
+        # an offloaded tensor is copied to the luts' device by _decode_unit itself
+        bad = {k: d for k, d in devices.items() if not d.startswith("cuda") and k not in off}
+        if bad or not devices.get("luts", "").startswith("cuda"):
+            raise RuntimeError(f"[weightlab] DFloat11 unit not on a CUDA device: {devices}, offloaded {off}")
+        return inner(module, *args)
+
+    decode_unit._weightlab_guard = True
+    dfl._decode_unit = decode_unit
+
+
 class WeightLabDFloat11Loader:
     @classmethod
     def INPUT_TYPES(cls):
@@ -55,6 +81,7 @@ class WeightLabDFloat11Loader:
         import nodes
         from dfloat11 import dfloat11 as dfl
         dfl.set_decoder(decoder)
+        _guard(dfl)
         print(f"[weightlab] dfloat11 decoder {dfl.get_decoder()}, package {dfl.__file__.rsplit('/', 3)[-3]}", flush=True)
         return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
             dfloat11_model_name, cpu_offload, 0, True, "custom_ops")
