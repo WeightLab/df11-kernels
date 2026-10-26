@@ -89,6 +89,7 @@ def main():
     ap.add_argument("--clip", required=True)
     ap.add_argument("--vae", required=True)
     ap.add_argument("--cpu-offload", action="store_true")
+    ap.add_argument("--no-pin-memory", action="store_true", help="with --cpu-offload: the node's pin_memory off (WSL2)")
     ap.add_argument("--cases", nargs="*", help="run only these cases (names as in the results), in plan order")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -96,7 +97,8 @@ def main():
 
     def df11(name, decoder):
         return {"class_type": "WeightLabDFloat11Loader",
-                "inputs": {"dfloat11_model_name": name, "decoder": decoder, "cpu_offload": a.cpu_offload}}
+                "inputs": {"dfloat11_model_name": name, "decoder": decoder, "cpu_offload": a.cpu_offload,
+                           "pin_memory": not a.no_pin_memory}}
     plan = [("ref", ref, None), ("df11_official", df11(a.df11, "official"), None), ("df11_v2", df11(a.df11, "v2"), None)]
     if a.idx8:
         plan.append(("idx8", df11(a.idx8, "v2"), None))
