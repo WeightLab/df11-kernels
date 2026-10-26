@@ -1,5 +1,5 @@
-"""ComfyUI, Lumina-Image-2.0 text to image with one workflow and one seed, through several loaders on the same
-server: the BF16 model through WeightLabBF16Loader (the reference: same compute dtype path as the DF11 loader), the
+"""ComfyUI, Lumina-Image-2.0 (or Anima, --model anima) text to image with one workflow and one seed, through several
+loaders on the same server: the BF16 model through WeightLabBF16Loader (the reference: same compute dtype path as the DF11 loader), the
 DF11 file through WeightLabDFloat11Loader with the clone's official kernel and with v2, and the idx8 file (clone
 branch idx8). Each is run twice; the reference once more with another seed, which must differ, so the comparison can
 fail. Images compared pixel for pixel with the reference. Start the server with --cache-none, or repeats are served
@@ -38,14 +38,34 @@ WORKFLOW = {
 }
 
 
+# Anima (circlestone-labs/Anima, added 2026-10-26): its card's settings for the Turbo version (CFG 1, 8-12 steps),
+# the CLIPLoader type and AuraFlow shift of mingyi456's Anima DF11 workflow (anima-preview-DF11-workflow.json), the
+# card's recommended prompt prefix; euler as for Lumina, 512 x 512.
+ANIMA = {
+    "clip": {"class_type": "CLIPLoader", "inputs": {"clip_name": None, "type": "stable_diffusion"}},
+    "shift": {"class_type": "ModelSamplingAuraFlow", "inputs": {"model": ["loader", 0], "shift": 3.0}},
+    "pos": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["clip", 0], "text":
+            "masterpiece, best quality, score_7, safe, a red fox sitting in fresh snow at dawn, detailed fur, "
+            "soft light"}},
+    "neg": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["clip", 0], "text":
+            "worst quality, low quality, blurry"}},
+    "latent": {"class_type": "EmptyLatentImage", "inputs": {"width": 512, "height": 512, "batch_size": 1}},
+    "sample": {"class_type": "KSampler", "inputs": {
+        "model": ["shift", 0], "positive": ["pos", 0], "negative": ["neg", 0], "latent_image": ["latent", 0],
+        "seed": 20260929, "steps": 8, "cfg": 1.0, "sampler_name": "euler", "scheduler": "simple",
+        "denoise": 1.0}},
+}
+MODELS = {"lumina": {}, "anima": ANIMA}     # nodes that differ from WORKFLOW (Lumina's)
+
+
 def call(url, path, data=None):
     req = urllib.request.Request(url + path, data=json.dumps(data).encode() if data is not None else None,
                                  headers={"Content-Type": "application/json"})
     return json.loads(urllib.request.urlopen(req, timeout=60).read())
 
 
-def run(url, loader, clip, vae, prefix, seed=None):
-    wf = json.loads(json.dumps(WORKFLOW))
+def run(url, loader, clip, vae, prefix, seed=None, model="lumina"):
+    wf = json.loads(json.dumps({**WORKFLOW, **MODELS[model]}))
     wf["loader"] = loader
     wf["clip"]["inputs"]["clip_name"] = clip
     wf["vae"]["inputs"]["vae_name"] = vae
@@ -83,6 +103,7 @@ def run(url, loader, clip, vae, prefix, seed=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--url", default="http://127.0.0.1:8188")
+    ap.add_argument("--model", choices=sorted(MODELS), default="lumina", help="the workflow's model-specific nodes")
     ap.add_argument("--bf16", required=True)
     ap.add_argument("--df11", required=True)
     ap.add_argument("--idx8")
@@ -110,13 +131,13 @@ def main():
         plan = [p for p in plan if p[0] in a.cases]
     runs, stopped = {}, None
     for k, loader, seed in plan:
-        runs[k] = run(a.url, loader, a.clip, a.vae, k, seed)
+        runs[k] = run(a.url, loader, a.clip, a.vae, k, seed, a.model)
         print(k, json.dumps({x: y for x, y in runs[k].items() if x != "_px"}), flush=True)
         if "CUDA error" in json.dumps(runs[k].get("status", "")):
             stopped = f"after {k}: CUDA error, the server's worker is dead"
             print("STOP", stopped, flush=True)
             break
-    res = {"runs": {k: {x: y for x, y in v.items() if x != "_px"} for k, v in runs.items()},
+    res = {"model": a.model, "runs": {k: {x: y for x, y in v.items() if x != "_px"} for k, v in runs.items()},
            "not_run": [k for k, _, _ in plan if k not in runs], "stopped": stopped}
     ok = all(v["ok"] for v in runs.values()) and stopped is None
     if "ref" not in runs:

@@ -4,17 +4,18 @@
 # Variables: B (setup's work directory), C (this folder), D (the clone), Q (df11-kernels' gtx1050ti work directory),
 # OFFLOAD (1: the DF11 loader's cpu_offload), TAG (names this run's files), FLAGS (more server flags), CASES (a subset
 # of comfyui_test.py's cases; all when empty), NOPIN (1: the node's pin_memory off; run 3b, 2026-10-26, failed
-# with pinning on: "CUDA error: out of memory" in pin_memory()).
+# with pinning on: "CUDA error: out of memory" in pin_memory()), MODEL (lumina, the default, or anima: the files
+# setup_anima_gtx1050ti.sh adds).
 # Run 1 (2026-10-26 15:09) had no --disable-pinned-memory: WSL2 refused the pinning (297 "Pin error"), and the
 # BF16 runs ended in "CUDA error: out of memory"; it is now on by default in FLAGS.
 set -uo pipefail
 B=${B:?}; C=${C:?}; D=${D:?}; Q=${Q:?}; OFFLOAD=${OFFLOAD:-0}; TAG=${TAG:-run$OFFLOAD}
-FLAGS=${FLAGS:---disable-pinned-memory}; CASES=${CASES:-}; NOPIN=${NOPIN:-0}
+FLAGS=${FLAGS:---disable-pinned-memory}; CASES=${CASES:-}; NOPIN=${NOPIN:-0}; MODEL=${MODEL:-lumina}
 export PATH=$HOME/cuda-12.6/bin:$PATH CUDA_PATH=$HOME/cuda-12.6
 R=$C/results/gtx1050ti_comfyui; mkdir -p $R; PY=$B/cvenv/bin/python
 LOG=$R/run.log
 log() { echo "[$(date -u +%FT%TZ)] $*" | tee -a "$LOG"; }
-log "start $TAG; df11-kernels $(cat $C/COMMIT); clone $(cat $D/COMMIT); offload $OFFLOAD; flags $FLAGS; cases ${CASES:-all}; nopin $NOPIN"
+log "start $TAG; df11-kernels $(cat $C/COMMIT); clone $(cat $D/COMMIT); offload $OFFLOAD; flags $FLAGS; cases ${CASES:-all}; nopin $NOPIN; model $MODEL"
 nvidia-smi --query-gpu=timestamp,clocks.sm,clocks.mem,temperature.gpu,utilization.gpu,memory.used \
     --format=csv -l 2 > $R/gpu_monitor_$TAG.csv 2>&1 &
 MON=$!
@@ -32,8 +33,14 @@ SRV=$!
 for i in $(seq 1 120); do curl -s -o /dev/null http://127.0.0.1:8188/system_stats && break; sleep 5; done
 log "server up after ~$((i * 5)) s (pid $SRV)"
 X=""; [ "$OFFLOAD" = 1 ] && X="--cpu-offload"; [ -n "$CASES" ] && X="$X --cases $CASES"; [ "$NOPIN" = 1 ] && X="$X --no-pin-memory"
-$PY $C/comfyui/comfyui_test.py --bf16 lumina_2_model_bf16.safetensors --df11 lumina2_df11.safetensors \
-    --idx8 lumina2_idx8.safetensors --clip gemma_2_2b_fp16.safetensors --vae ae.safetensors $X \
+if [ "$MODEL" = anima ]; then
+    F="--bf16 anima-turbo-v1.1.safetensors --df11 anima_df11.safetensors --idx8 anima_idx8.safetensors"
+    F="$F --clip qwen_3_06b_base.safetensors --vae qwen_image_vae.safetensors --model anima"
+else
+    F="--bf16 lumina_2_model_bf16.safetensors --df11 lumina2_df11.safetensors --idx8 lumina2_idx8.safetensors"
+    F="$F --clip gemma_2_2b_fp16.safetensors --vae ae.safetensors"
+fi
+$PY $C/comfyui/comfyui_test.py $F $X \
     --out $R/comfyui_test_$TAG.json > $R/comfyui_test_$TAG.log 2>&1
 log "test exit $?"; tail -40 $R/comfyui_test_$TAG.log | tee -a "$LOG"
 grep -E "Prompt executed|weightlab|DFloat11:|Error|error" $R/comfyui_server_$TAG.log | tail -40 | tee -a "$LOG"

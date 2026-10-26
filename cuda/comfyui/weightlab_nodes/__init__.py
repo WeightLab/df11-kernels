@@ -3,7 +3,8 @@
 - WeightLabBF16Loader: a BF16 diffusion model loaded the way Extended's DFloat11ModelLoader builds its model
   (model_config_from_unet, set_inference_dtype(bfloat16, bfloat16), get_model), with the BF16 weights. ComfyUI's own
   UNETLoader picks another compute dtype on GPUs without native BF16 (compute capability below 8.0), so its images
-  are not the reference for a DF11 model there; this loader's are.
+  are not the reference for a DF11 model there; this loader's are. The checkpoint's key prefix, if any, is removed
+  first, as ComfyUI's loader does (added 2026-10-26 for Anima, whose keys start with "net."; Lumina's have none).
 - WeightLabDFloat11Loader: Extended's DFloat11ModelLoaderAdvanced with the decoder of the WeightLab/dfloat11 clone
   chosen first ("official" decode.ptx or "v2"); an idx8 file (clone branch idx8) decodes with the idx8 kernel
   whatever the choice. pin_memory (with cpu_offload; added 2026-10-26 after run 3b) is the node's own option: under
@@ -33,6 +34,10 @@ class WeightLabBF16Loader:
     def load(self, unet_name):
         path = folder_paths.get_full_path_or_raise("diffusion_models", unet_name)
         sd = comfy.utils.load_torch_file(path)
+        # the checkpoint's key prefix ("net." for Anima), removed as comfy.sd.load_diffusion_model_state_dict does
+        prefix = comfy.model_detection.unet_prefix_from_state_dict(sd)
+        stripped = comfy.utils.state_dict_prefix_replace(dict(sd), {prefix: ""}, filter_keys=True)
+        sd = stripped or sd                   # no key had it (Lumina: the fallback "model."): kept as it is
         cfg = comfy.model_detection.model_config_from_unet(sd, "")
         assert cfg is not None, "unable to detect the model type"
         cfg.set_inference_dtype(torch.bfloat16, torch.bfloat16)
