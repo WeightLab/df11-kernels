@@ -1,0 +1,41 @@
+decoder_idx8 from dfloat11
+context_refiner.0             77,856,768 ok=True mutant_ok=False 7.214 ms
+context_refiner.1             77,856,768 ok=True mutant_ok=False 7.203 ms
+layers.0                      87,293,952 ok=True mutant_ok=False 8.047 ms
+layers.1                      87,293,952 ok=True mutant_ok=False 8.050 ms
+layers.2                      87,293,952 ok=True mutant_ok=False 8.081 ms
+layers.3                      87,293,952 ok=True mutant_ok=False 8.128 ms
+layers.4                      87,293,952 ok=True mutant_ok=False 8.154 ms
+layers.5                      87,293,952 ok=True mutant_ok=False 8.048 ms
+layers.6                      87,293,952 ok=True mutant_ok=False 8.106 ms
+layers.7                      87,293,952 ok=True mutant_ok=False 8.054 ms
+layers.8                      87,293,952 ok=True mutant_ok=False 8.017 ms
+layers.9                      87,293,952 ok=True mutant_ok=False 8.023 ms
+layers.10                     87,293,952 ok=True mutant_ok=False 8.083 ms
+layers.11                     87,293,952 ok=True mutant_ok=False 8.060 ms
+layers.12                     87,293,952 ok=True mutant_ok=False 8.065 ms
+layers.13                     87,293,952 ok=True mutant_ok=False 8.064 ms
+layers.14                     87,293,952 ok=True mutant_ok=False 8.106 ms
+layers.15                     87,293,952 ok=True mutant_ok=False 8.008 ms
+layers.16                     87,293,952 ok=True mutant_ok=False 8.069 ms
+layers.17                     87,293,952 ok=True mutant_ok=False 8.080 ms
+layers.18                     87,293,952 ok=True mutant_ok=False 8.064 ms
+layers.19                     87,293,952 ok=True mutant_ok=False 8.204 ms
+layers.20                     87,293,952 ok=True mutant_ok=False 7.983 ms
+layers.21                     87,293,952 ok=True mutant_ok=False 8.070 ms
+layers.22                     87,293,952 ok=True mutant_ok=False 8.052 ms
+layers.23                     87,293,952 ok=True mutant_ok=False 8.084 ms
+layers.24                     87,293,952 ok=True mutant_ok=False 8.083 ms
+layers.25                     87,293,952 ok=True mutant_ok=False 8.040 ms
+noise_refiner.0               87,293,952 ok=True mutant_ok=False 8.190 ms
+noise_refiner.1               87,293,952 ok=True mutant_ok=False 8.126 ms
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "units": 30,
+ "weights": 2599944192,
+ "all_bit_identical": true,
+ "mutant_identical_units": 0,
+ "total_ms": 240.55748772621155,
+ "threads": 256
+}

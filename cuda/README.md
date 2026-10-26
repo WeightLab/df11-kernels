@@ -14,6 +14,13 @@ bit for bit, and can later run on more GPUs than NVIDIA's.
 kernel on some GPUs and not on others (see "Tested on"). Why the ratio differs between
 GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
 
+- **2026-10-26, ComfyUI on the same GTX 1050 Ti** (`results/gtx1050ti_comfyui/SESSION.md`): through
+  mingyi456's ComfyUI-DFloat11-Extended with the clone (branch idx8) in place of `dfloat11`, Lumina-Image-2.0
+  and Anima Turbo v1.1, 512 x 512, 8 steps: DF11 with the official kernel, DF11 with v2 and idx8 each give the
+  BF16 reference image pixel for pixel (first run and repeat; another seed differs). Only with the node's
+  cpu_offload: without it, on this 4 GiB GPU, ComfyUI left the units on the CPU and the clone launched the
+  kernel with host pointers (illegal memory access). Sampler times do not separate the decoders here.
+
 - **2026-10-26, NVIDIA GTX 1050 Ti (compute capability 6.1), the author's desktop**
   (`results/gtx1050ti/SESSION.md`): first run below compute capability 8.0 and first GPU run
   of the WeightLab/dfloat11 clone with v2 integrated. Qwen3-0.6B: every unit bit for bit
@@ -52,7 +59,7 @@ GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
   about 15% of it; the rest is not explained, and is within the 2.6% the official
   kernel's time varied between two runs.
 
-## Tested on (2026-09-28, GTX 1050 Ti added 2026-10-26)
+## Tested on (2026-09-28, GTX 1050 Ti and ComfyUI added 2026-10-26)
 
 Only these combinations were tested; each result names its files.
 
@@ -60,11 +67,13 @@ Only these combinations were tested; each result names its files.
 |---|---|---|
 | decoder alone (version 2), every unit bit for bit against the source | Qwen3-0.6B, Qwen3-8B, DeepSeek-R1-Distill-Llama-8B, Mistral-Nemo-Instruct-2407, Phi-4-reasoning-plus | RTX 3090, L40S, GTX 1050 Ti (Qwen3-0.6B, 2026-10-26) (version 1 also on an A40) |
 | inside the WeightLab/dfloat11 clone (v2 integrated): same tokens as `decoder="official"`, every module the same bits | Qwen3-0.6B (transformers 5.17.0) | GTX 1050 Ti (2026-10-26) |
+| inside ComfyUI (Extended node, clone branch idx8, cpu_offload): image equal to the BF16 reference pixel for pixel, official, v2 and idx8 | Lumina-Image-2.0, Anima Turbo v1.1 | GTX 1050 Ti (2026-10-26) |
+| decoder alone on Lumina-Image-2.0's 30 DF11 units: bit for bit, official, v2 and idx8 | Lumina-Image-2.0 | GTX 1050 Ti (2026-10-26) |
 | inside the `dfloat11` package: same tokens as its kernel, every module the same bits | Qwen3-0.6B and Qwen3-8B (dfloat11 0.5.0, transformers 4.57.6); the three models above (with the transformers-compat fix, transformers 5.17) | A40, L40S |
 
 Speed, official kernel's time / ours: 1.57x on the RTX 3090 (Qwen3-8B), 1.26x per token
 inside the package on the A40 (Qwen3-8B), 0.96-0.97x on the L40S (the three models above),
-1.90x on the GTX 1050 Ti (Qwen3-0.6B, kernel alone).
+1.90x on the GTX 1050 Ti (Qwen3-0.6B, kernel alone), 1.82x there on Lumina-Image-2.0's units.
 ~~The reason for the difference between GPUs is not known.~~ 2026-10-26: hypothesis, with
 one prediction confirmed and the measurements still missing, in `SPEED_ACROSS_GPUS.md`: the
 ratio follows each GPU's compute per byte of bandwidth (where the official kernel already

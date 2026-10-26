@@ -1,0 +1,944 @@
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[32m[INFO][0m setup plugin alembic.autogenerate.comments
+[32m[INFO][0m setup plugin alembic.ext.checkconstraint_byname
+[1m[33m[WARNING][0m WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+WARNING WARNING WARNING
+If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+
+[32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'int8_linear_modulated', 'int8_linear_rms_modulated', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m Total VRAM 4096 MB, total RAM 24037 MB
+[32m[INFO][0m pytorch version: 2.14.1+cu126
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA GeForce GTX 1050 Ti : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Enabled pinned memory 15844
+[32m[INFO][0m Using pytorch attention
+[32m[INFO][0m Python version: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+[32m[INFO][0m ComfyUI version: 0.42.0
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-kitchen version: 0.2.40
+[1m[33m[WARNING][0m Dynamic vram disabled with argument. If you have any issues with dynamic vram enabled please give us a detailed reports as this argument will be removed soon. If you use gguf we recommend keeping dynamic vram enabled and using native ComfyUI model formats instead. ComfyUI native formats like fp8, int8 and w4a8 will be faster even if they are larger than your memory.
+[1m[33m[WARNING][0m ****** User settings have been changed to be stored on the server instead of browser storage. ******
+[1m[33m[WARNING][0m ****** For multi-user setups add the --multi-user CLI argument to enable multiple user profiles. ******
+[32m[INFO][0m comfyui-frontend-package version: 1.57.1
+[32m[INFO][0m comfyui-workflow-templates version: 0.11.96
+[32m[INFO][0m comfyui-embedded-docs version: 0.5.14
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-kitchen version: 0.2.40
+[32m[INFO][0m [Prompt Server] web root: ~/compression/runs/comfyui/cvenv/lib/python3.12/site-packages/comfyui_frontend_package/static
+[32m[INFO][0m Asset seeder disabled
+[32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/pattern_dict.py:100: SyntaxWarning: invalid escape sequence '\.'
+  "double_stream_modulation_img\.lin": [],
+~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/pattern_dict.py:101: SyntaxWarning: invalid escape sequence '\.'
+  "double_stream_modulation_txt\.lin": [],
+~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/pattern_dict.py:102: SyntaxWarning: invalid escape sequence '\.'
+  "single_stream_modulation\.lin": [],
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m    0.0 seconds: ~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes
+[32m[INFO][0m    0.0 seconds: ~/compression/runs/comfyui/ComfyUI/custom_nodes/websocket_image_save.py
+[32m[INFO][0m    0.3 seconds: ~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended
+[32m[INFO][0m 
+[32m[INFO][0m Disabling intermediate node cache.
+[32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:8188
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+[1m[33m[WARNING][0m unet unexpected: ['norm_final.weight']
+[32m[INFO][0m Requested to load Lumina2
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[32m[INFO][0m loaded partially; 2128.20 MB usable, 2006.13 MB loaded, 2971.61 MB offloaded, 121.50 MB buffer reserved, lowvram patches: 0
+[1m[31m[ERROR][0m !!! Exception during processing !!! CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/nodes.py", line 1633, in sample
+    return common_ksampler(model, seed, steps, cfg, sampler_name, scheduler, positive, negative, latent_image, denoise=denoise)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/nodes.py", line 1597, in common_ksampler
+    samples = comfy.sample.sample(model, noise, steps, cfg, sampler_name, scheduler, positive, negative, latent_image,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/sample.py", line 82, in sample
+    samples = sampler.sample(noise, positive, negative, cfg=cfg, latent_image=latent_image, start_step=start_step, last_step=last_step, force_full_denoise=force_full_denoise, denoise_mask=noise_mask, sigmas=sigmas, callback=callback, disable_pbar=disable_pbar, seed=seed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1464, in sample
+    return sample(self.model, noise, positive, negative, cfg, self.device, sampler, sigmas, self.model_options, latent_image=latent_image, denoise_mask=denoise_mask, callback=callback, disable_pbar=disable_pbar, seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1354, in sample
+    return cfg_guider.sample(noise, latent_image, sampler, sigmas, denoise_mask, callback, disable_pbar, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1336, in sample
+    output = executor.execute(noise, latent_image, sampler, sigmas, denoise_mask, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1263, in outer_sample
+    output = self.inner_sample(noise, latent_image, device, sampler, sigmas, denoise_mask, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1223, in inner_sample
+    if latent_image is not None and torch.count_nonzero(latent_image) > 0: #Don't shift the empty latent image.
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+
+[32m[INFO][0m Memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 0            |        cudaMalloc retries: 0         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |   2006 MiB |   2007 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Active memory         |   2006 MiB |   2007 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Requested memory      |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |   2016 MiB |   2016 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Non-releasable memory |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Allocations           |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Active allocs         |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+[1m[31m[ERROR][0m Got an OOM, unloading all loaded models.
+[32m[INFO][0m [32mPrompt executed in 113.78 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[weightlab] dfloat11 decoder official, package dfloat11
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+Loading DFloat11 safetensors:   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.32s/it]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.32s/it]
+[1m[31m[ERROR][0m !!! Exception during processing !!! 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes/__init__.py", line 59, in load
+    return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/dfloat11_model_loader.py", line 155, in load_dfloat11_model_advanced
+    DFloat11Model.from_single_file(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 857, in from_single_file
+    return cls.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 811, in from_pretrained
+    load_and_replace_tensors(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 670, in load_and_replace_tensors
+    raise ValueError(
+ValueError: 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+
+[32m[INFO][0m [32mPrompt executed in 20.03 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[weightlab] dfloat11 decoder v2, package dfloat11
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+Loading DFloat11 safetensors:   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:03<00:00,  3.70s/it]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:03<00:00,  3.70s/it]
+[1m[31m[ERROR][0m !!! Exception during processing !!! 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes/__init__.py", line 59, in load
+    return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/dfloat11_model_loader.py", line 155, in load_dfloat11_model_advanced
+    DFloat11Model.from_single_file(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 857, in from_single_file
+    return cls.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 811, in from_pretrained
+    load_and_replace_tensors(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 670, in load_and_replace_tensors
+    raise ValueError(
+ValueError: 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+
+[32m[INFO][0m [32mPrompt executed in 26.21 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[weightlab] dfloat11 decoder v2, package dfloat11
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+Loading DFloat11 safetensors:   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it]
+[1m[31m[ERROR][0m !!! Exception during processing !!! 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes/__init__.py", line 59, in load
+    return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/dfloat11_model_loader.py", line 155, in load_dfloat11_model_advanced
+    DFloat11Model.from_single_file(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 857, in from_single_file
+    return cls.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 811, in from_pretrained
+    load_and_replace_tensors(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 670, in load_and_replace_tensors
+    raise ValueError(
+ValueError: 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+
+[32m[INFO][0m [32mPrompt executed in 84.02 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+[1m[33m[WARNING][0m unet unexpected: ['norm_final.weight']
+[32m[INFO][0m Requested to load Lumina2
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[32m[INFO][0m loaded partially; 2122.20 MB usable, 2000.70 MB loaded, 2977.04 MB offloaded, 121.50 MB buffer reserved, lowvram patches: 0
+[1m[31m[ERROR][0m !!! Exception during processing !!! CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/nodes.py", line 1633, in sample
+    return common_ksampler(model, seed, steps, cfg, sampler_name, scheduler, positive, negative, latent_image, denoise=denoise)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/nodes.py", line 1597, in common_ksampler
+    samples = comfy.sample.sample(model, noise, steps, cfg, sampler_name, scheduler, positive, negative, latent_image,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/sample.py", line 82, in sample
+    samples = sampler.sample(noise, positive, negative, cfg=cfg, latent_image=latent_image, start_step=start_step, last_step=last_step, force_full_denoise=force_full_denoise, denoise_mask=noise_mask, sigmas=sigmas, callback=callback, disable_pbar=disable_pbar, seed=seed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1464, in sample
+    return sample(self.model, noise, positive, negative, cfg, self.device, sampler, sigmas, self.model_options, latent_image=latent_image, denoise_mask=denoise_mask, callback=callback, disable_pbar=disable_pbar, seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1354, in sample
+    return cfg_guider.sample(noise, latent_image, sampler, sigmas, denoise_mask, callback, disable_pbar, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1336, in sample
+    output = executor.execute(noise, latent_image, sampler, sigmas, denoise_mask, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1263, in outer_sample
+    output = self.inner_sample(noise, latent_image, device, sampler, sigmas, denoise_mask, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1223, in inner_sample
+    if latent_image is not None and torch.count_nonzero(latent_image) > 0: #Don't shift the empty latent image.
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+
+[32m[INFO][0m Memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 0            |        cudaMalloc retries: 0         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |   2001 MiB |   2007 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Active memory         |   2001 MiB |   2007 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Requested memory      |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |   2016 MiB |   2016 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Non-releasable memory |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Allocations           |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Active allocs         |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+[1m[31m[ERROR][0m Got an OOM, unloading all loaded models.
+[32m[INFO][0m [32mPrompt executed in 55.59 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[weightlab] dfloat11 decoder official, package dfloat11
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+Loading DFloat11 safetensors:   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.36s/it]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.36s/it]
+[1m[31m[ERROR][0m !!! Exception during processing !!! 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes/__init__.py", line 59, in load
+    return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/dfloat11_model_loader.py", line 155, in load_dfloat11_model_advanced
+    DFloat11Model.from_single_file(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 857, in from_single_file
+    return cls.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 811, in from_pretrained
+    load_and_replace_tensors(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 670, in load_and_replace_tensors
+    raise ValueError(
+ValueError: 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+
+[32m[INFO][0m [32mPrompt executed in 10.73 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[weightlab] dfloat11 decoder v2, package dfloat11
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+Loading DFloat11 safetensors:   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.31s/it]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.31s/it]
+[1m[31m[ERROR][0m !!! Exception during processing !!! 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes/__init__.py", line 59, in load
+    return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/dfloat11_model_loader.py", line 155, in load_dfloat11_model_advanced
+    DFloat11Model.from_single_file(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 857, in from_single_file
+    return cls.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 811, in from_pretrained
+    load_and_replace_tensors(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 670, in load_and_replace_tensors
+    raise ValueError(
+ValueError: 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+
+[32m[INFO][0m [32mPrompt executed in 12.70 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[weightlab] dfloat11 decoder v2, package dfloat11
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+Loading DFloat11 safetensors:   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it]Loading DFloat11 safetensors: 100%|██████████| 1/1 [00:01<00:00,  1.43s/it]
+[1m[31m[ERROR][0m !!! Exception during processing !!! 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes/__init__.py", line 59, in load
+    return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/dfloat11_model_loader.py", line 155, in load_dfloat11_model_advanced
+    DFloat11Model.from_single_file(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 857, in from_single_file
+    return cls.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 811, in from_pretrained
+    load_and_replace_tensors(
+  File "~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py", line 670, in load_and_replace_tensors
+    raise ValueError(
+ValueError: 1 part(s) of the DFloat11 checkpoint could not be loaded into NextDiT; the model would run with uninitialized weights:
+  norm_final.weight: no module 'norm_final' in the model
+
+[32m[INFO][0m [32mPrompt executed in 12.52 seconds[0m
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m loaded completely;  4986.46 MB loaded, full load: True
+[32m[INFO][0m CLIP/text encoder model load device: cpu, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+[1m[33m[WARNING][0m unet unexpected: ['norm_final.weight']
+[32m[INFO][0m Requested to load Lumina2
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[1m[33m[WARNING][0m Pin error.
+[32m[INFO][0m loaded partially; 2122.20 MB usable, 2000.70 MB loaded, 2977.04 MB offloaded, 121.50 MB buffer reserved, lowvram patches: 0
+[1m[31m[ERROR][0m !!! Exception during processing !!! CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+[1m[31m[ERROR][0m Traceback (most recent call last):
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 548, in execute
+    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 353, in get_output_data
+    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 327, in _async_map_node_over_list
+    await process_inputs(input_dict, i)
+  File "~/compression/runs/comfyui/ComfyUI/execution.py", line 315, in process_inputs
+    result = f(**inputs)
+             ^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/nodes.py", line 1633, in sample
+    return common_ksampler(model, seed, steps, cfg, sampler_name, scheduler, positive, negative, latent_image, denoise=denoise)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/nodes.py", line 1597, in common_ksampler
+    samples = comfy.sample.sample(model, noise, steps, cfg, sampler_name, scheduler, positive, negative, latent_image,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/sample.py", line 82, in sample
+    samples = sampler.sample(noise, positive, negative, cfg=cfg, latent_image=latent_image, start_step=start_step, last_step=last_step, force_full_denoise=force_full_denoise, denoise_mask=noise_mask, sigmas=sigmas, callback=callback, disable_pbar=disable_pbar, seed=seed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1464, in sample
+    return sample(self.model, noise, positive, negative, cfg, self.device, sampler, sigmas, self.model_options, latent_image=latent_image, denoise_mask=denoise_mask, callback=callback, disable_pbar=disable_pbar, seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1354, in sample
+    return cfg_guider.sample(noise, latent_image, sampler, sigmas, denoise_mask, callback, disable_pbar, seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1336, in sample
+    output = executor.execute(noise, latent_image, sampler, sigmas, denoise_mask, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/patcher_extension.py", line 113, in execute
+    return self.original(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1263, in outer_sample
+    output = self.inner_sample(noise, latent_image, device, sampler, sigmas, denoise_mask, callback, disable_pbar, seed, latent_shapes=latent_shapes)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/compression/runs/comfyui/ComfyUI/comfy/samplers.py", line 1223, in inner_sample
+    if latent_image is not None and torch.count_nonzero(latent_image) > 0: #Don't shift the empty latent image.
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+
+[32m[INFO][0m Memory summary:
+|===========================================================================|
+|                  PyTorch CUDA memory summary, device ID 0                 |
+|---------------------------------------------------------------------------|
+|            CUDA OOMs: 0            |        cudaMalloc retries: 0         |
+|===========================================================================|
+|        Metric         | Cur Usage  | Peak Usage | Tot Alloc  | Tot Freed  |
+|---------------------------------------------------------------------------|
+| Allocated memory      |   2001 MiB |   2007 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Active memory         |   2001 MiB |   2007 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Requested memory      |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| GPU reserved memory   |   2016 MiB |   2016 MiB |      0 B   |      0 B   |
+|       from large pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|       from small pool |      0 MiB |      0 MiB |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Non-releasable memory |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from large pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|       from small pool |      0 B   |      0 B   |      0 B   |      0 B   |
+|---------------------------------------------------------------------------|
+| Allocations           |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Active allocs         |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| GPU reserved segments |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Non-releasable allocs |       0    |       0    |       0    |       0    |
+|       from large pool |       0    |       0    |       0    |       0    |
+|       from small pool |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize allocations  |       0    |       0    |       0    |       0    |
+|---------------------------------------------------------------------------|
+| Oversize GPU segments |       0    |       0    |       0    |       0    |
+|===========================================================================|
+
+[1m[31m[ERROR][0m Got an OOM, unloading all loaded models.
+[32m[INFO][0m [32mPrompt executed in 25.03 seconds[0m

@@ -1,0 +1,224 @@
+{
+ "summary": {
+  "gpu": "NVIDIA GeForce GTX 1050 Ti",
+  "date": "2026-10-26",
+  "units": 30,
+  "weights": 2599944192,
+  "all_bit_identical": true,
+  "mutant_identical_units": 0,
+  "total_ms": 240.55748772621155,
+  "threads": 256
+ },
+ "units": [
+  {
+   "unit": "context_refiner.0",
+   "weights": 77856768,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 7.214128017425537
+  },
+  {
+   "unit": "context_refiner.1",
+   "weights": 77856768,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 7.2028961181640625
+  },
+  {
+   "unit": "layers.0",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.047487735748291
+  },
+  {
+   "unit": "layers.1",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.049824237823486
+  },
+  {
+   "unit": "layers.2",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.081455707550049
+  },
+  {
+   "unit": "layers.3",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.128448009490967
+  },
+  {
+   "unit": "layers.4",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.154208183288574
+  },
+  {
+   "unit": "layers.5",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.048064231872559
+  },
+  {
+   "unit": "layers.6",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.105920314788818
+  },
+  {
+   "unit": "layers.7",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.053936004638672
+  },
+  {
+   "unit": "layers.8",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.017391681671143
+  },
+  {
+   "unit": "layers.9",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.02347183227539
+  },
+  {
+   "unit": "layers.10",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.082592010498047
+  },
+  {
+   "unit": "layers.11",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.059999942779541
+  },
+  {
+   "unit": "layers.12",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.065055847167969
+  },
+  {
+   "unit": "layers.13",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.064032077789307
+  },
+  {
+   "unit": "layers.14",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.105855941772461
+  },
+  {
+   "unit": "layers.15",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.00819206237793
+  },
+  {
+   "unit": "layers.16",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.06868839263916
+  },
+  {
+   "unit": "layers.17",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.079887866973877
+  },
+  {
+   "unit": "layers.18",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.064223766326904
+  },
+  {
+   "unit": "layers.19",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.20359992980957
+  },
+  {
+   "unit": "layers.20",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 7.982591867446899
+  },
+  {
+   "unit": "layers.21",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.070032119750977
+  },
+  {
+   "unit": "layers.22",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.051760196685791
+  },
+  {
+   "unit": "layers.23",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.083967685699463
+  },
+  {
+   "unit": "layers.24",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.083312034606934
+  },
+  {
+   "unit": "layers.25",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.040016174316406
+  },
+  {
+   "unit": "noise_refiner.0",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.190335750579834
+  },
+  {
+   "unit": "noise_refiner.1",
+   "weights": 87293952,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 8.12611198425293
+  }
+ ]
+}

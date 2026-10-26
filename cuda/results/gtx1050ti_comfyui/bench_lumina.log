@@ -1,0 +1,48 @@
+context_refiner.0        official  12.265 ms  2:11   5.927 (x2.07)  ok=True
+context_refiner.1        official   9.499 ms  2:11   5.188 (x1.83)  ok=True
+layers.0                 official  10.531 ms  2:11   5.909 (x1.78)  ok=True
+layers.1                 official  10.472 ms  2:11   5.943 (x1.76)  ok=True
+layers.2                 official  10.455 ms  2:11   5.837 (x1.79)  ok=True
+layers.3                 official  10.636 ms  2:11   5.976 (x1.78)  ok=True
+layers.4                 official  10.758 ms  2:11   5.930 (x1.81)  ok=True
+layers.5                 official  10.514 ms  2:11   5.708 (x1.84)  ok=True
+layers.6                 official  10.551 ms  2:11   5.762 (x1.83)  ok=True
+layers.7                 official  10.516 ms  2:11   5.753 (x1.83)  ok=True
+layers.8                 official  10.407 ms  2:11   5.740 (x1.81)  ok=True
+layers.9                 official  10.438 ms  2:11   5.733 (x1.82)  ok=True
+layers.10                official  10.431 ms  2:11   5.871 (x1.78)  ok=True
+layers.11                official  10.418 ms  2:11   5.867 (x1.78)  ok=True
+layers.12                official  10.446 ms  2:11   5.825 (x1.79)  ok=True
+layers.13                official  10.366 ms  2:11   5.783 (x1.79)  ok=True
+layers.14                official  10.470 ms  2:11   5.814 (x1.80)  ok=True
+layers.15                official  10.433 ms  2:11   5.743 (x1.82)  ok=True
+layers.16                official  10.327 ms  2:11   5.691 (x1.81)  ok=True
+layers.17                official  10.331 ms  2:11   5.733 (x1.80)  ok=True
+layers.18                official  10.488 ms  2:11   5.838 (x1.80)  ok=True
+layers.19                official  10.430 ms  2:11   5.819 (x1.79)  ok=True
+layers.20                official  10.444 ms  2:11   5.885 (x1.77)  ok=True
+layers.21                official  10.409 ms  2:11   5.751 (x1.81)  ok=True
+layers.22                official  10.546 ms  2:11   5.898 (x1.79)  ok=True
+layers.23                official  10.579 ms  2:11   5.834 (x1.81)  ok=True
+layers.24                official  13.543 ms  2:11   6.739 (x2.01)  ok=True
+layers.25                official  10.535 ms  2:11   5.887 (x1.79)  ok=True
+noise_refiner.0          official  11.152 ms  2:11   6.030 (x1.85)  ok=True
+noise_refiner.1          official  10.593 ms  2:11   5.914 (x1.79)  ok=True
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "is_hip": false,
+ "baseline": "official",
+ "units": 30,
+ "weights": 2599944192,
+ "all_bit_identical": true,
+ "total_ms": {
+  "official": 318.98110485076904,
+  "2:11": 175.32982444763184
+ },
+ "official_over": {
+  "2:11": 1.8193202774011987
+ }
+}

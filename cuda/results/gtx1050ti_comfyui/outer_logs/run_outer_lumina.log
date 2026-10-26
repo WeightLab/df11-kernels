@@ -1,0 +1,40 @@
+[2026-10-26T21:50:35Z] lumina kernels; df11-kernels 8153752; clone 3a80524
+[2026-10-26T21:52:33Z] bench exit 0
+layers.24                official  13.543 ms  2:11   6.739 (x2.01)  ok=True
+layers.25                official  10.535 ms  2:11   5.887 (x1.79)  ok=True
+noise_refiner.0          official  11.152 ms  2:11   6.030 (x1.85)  ok=True
+noise_refiner.1          official  10.593 ms  2:11   5.914 (x1.79)  ok=True
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "is_hip": false,
+ "baseline": "official",
+ "units": 30,
+ "weights": 2599944192,
+ "all_bit_identical": true,
+ "total_ms": {
+  "official": 318.98110485076904,
+  "2:11": 175.32982444763184
+ },
+ "official_over": {
+  "2:11": 1.8193202774011987
+ }
+}
+[2026-10-26T21:53:42Z] idx8 exit 0
+layers.24                     87,293,952 ok=True mutant_ok=False 8.083 ms
+layers.25                     87,293,952 ok=True mutant_ok=False 8.040 ms
+noise_refiner.0               87,293,952 ok=True mutant_ok=False 8.190 ms
+noise_refiner.1               87,293,952 ok=True mutant_ok=False 8.126 ms
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-26",
+ "units": 30,
+ "weights": 2599944192,
+ "all_bit_identical": true,
+ "mutant_identical_units": 0,
+ "total_ms": 240.55748772621155,
+ "threads": 256
+}
+[2026-10-26T21:53:42Z] lumina kernels done

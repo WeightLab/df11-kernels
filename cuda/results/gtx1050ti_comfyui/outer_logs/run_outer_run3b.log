@@ -1,0 +1,29 @@
+[2026-10-26T21:56:45Z] start run3b; df11-kernels 8153752; clone 3a80524; offload 1; flags --disable-pinned-memory; cases all
+[2026-10-26T21:57:03Z] server up after ~20 s (pid 817)
+[2026-10-26T22:00:08Z] test exit 1
+ref {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "ref_00001_.png", "seconds": 157.5, "pixels_sha256": "c50fc89a2c134a8c21ba789c4cbe3b239abc4c2c7a9f70ec1226b0a2fca84be2", "shape": [512, 512, 3], "mean": 205.24889755249023}
+df11_official {"ok": false, "status": {"status_str": "error", "completed": false, "messages": [["execution_start", {"prompt_id": "669bae45-7592-4057-b2fc-b93e833bc76d", "timestamp": 1793051981391}], ["execution_cached", {"nodes": [], "prompt_id": "669bae45-7592-4057-b2fc-b93e833bc76d", "timestamp": 1793051981391}], ["execution_error", {"prompt_id": "669bae45-7592-4057-b2fc-b93e833bc76d", "node_id": "loader", "node_type": "WeightLabDFloat11Loader", "executed": ["neg", "clip", "latent", "vae", "pos"], "exception_message": "CUDA error: out of memory\nSearch for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\n\nThis error means you ran out of memory on your GPU.\n\nTIPS: If the workflow worked before you might have accidentally set the batch_size to a large number.", "exception_type": "torch.AcceleratorError", "traceback": ["  File \"~/compression/runs/comfyui/ComfyUI/execution.py\", line 548, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n", "  File \"~/compression/runs/comfyui/ComfyUI/execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n", "  File \"~/compression/runs/comfyui/ComfyUI/execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n", "  File \"~/compression/runs/comfyui/ComfyUI/execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n", "  File \"~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes/__init__.py\", line 86, in load\n    return nodes.NODE_CLASS_MAPPINGS[\"DFloat11ModelLoaderAdvanced\"]().load_dfloat11_model_advanced(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n", "  File \"~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended/dfloat11_model_loader.py\", line 155, in load_dfloat11_model_advanced\n    DFloat11Model.from_single_file(\n", "  File \"~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py\", line 876, in from_single_file\n    return cls.from_pretrained(\n           ^^^^^^^^^^^^^^^^^^^^\n", "  File \"~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py\", line 830, in from_pretrained\n    load_and_replace_tensors(\n", "  File \"~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py\", line 594, in load_and_replace_tensors\n    module.offloaded_tensors[parts[-1]] = tensor_value.pin_memory() if pin_memory else tensor_value\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^\n"], "current_inputs": {"dfloat11_model_name": ["lumina2_df11.safetensors"], "decoder": ["official"], "cpu_offload": [true]}, "current_outputs": [], "timestamp": 1793052008012}]]}, "seconds": 27.0}
+STOP after df11_official: CUDA error, the server's worker is dead
+{
+ "not_run": [
+  "df11_v2",
+  "idx8",
+  "ref_again",
+  "df11_official_again",
+  "df11_v2_again",
+  "idx8_again",
+  "ref_other_seed"
+ ],
+ "stopped": "after df11_official: CUDA error, the server's worker is dead",
+ "pass": false
+}
+[32m[INFO][0m    0.0 seconds: ~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes
+[32m[INFO][0m [32mPrompt executed in 145.20 seconds[0m
+[weightlab] dfloat11 decoder official, package dfloat11
+[1m[31m[ERROR][0m !!! Exception during processing !!! CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+  File "~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes/__init__.py", line 86, in load
+torch.AcceleratorError: CUDA error: out of memory
+Search for `cudaErrorMemoryAllocation' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+[32m[INFO][0m [32mPrompt executed in 23.69 seconds[0m
+[2026-10-26T22:00:08Z] ALL DONE

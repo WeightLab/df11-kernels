@@ -1,0 +1,85 @@
+# ComfyUI on the author's desktop, GTX 1050 Ti, 2026-10-26
+
+DF11 (official kernel and v2) and idx8 inside ComfyUI, through mingyi456/ComfyUI-DFloat11-Extended (6bb020e) with the
+WeightLab/dfloat11 clone (branch idx8, 3a80524) as the `dfloat11` package. Machine as in `../gtx1050ti/SESSION.md`:
+GTX 1050 Ti (compute capability 6.1, 4 GiB), driver 560.94, WSL2, 23 GiB of RAM in WSL; ComfyUI cdf272f3
+(2026-10-26), torch 2.14.1+cu126, cupy-cuda12x 14.2.0 (`pip_freeze_comfyui.txt`). Own hardware, no cost. Predictions:
+`PREDICTIONS.md`, each part committed before its runs. Times in the GPU monitor files are local time (UTC+1); the
+logs use UTC.
+
+Models (sha256 in `models_sha256.txt`, `models_sha256_anima.txt`):
+
+- Lumina-Image-2.0, Comfy-Org/Lumina_Image_2.0_Repackaged at 5b072540 (2.60 billion weights in 30 DF11 units);
+  df11pack 0.1.2 wrote the DF11 file, with the sha256 of mingyi456's release (mingyi456/Lumina-Image-2.0-DF11-ComfyUI
+  at f1f19eff, `lumina_2_model_bf16-DF11.safetensors`, cf33f6d2...98d2), and the idx8 file.
+- Anima Turbo v1.1, circlestone-labs/Anima at f973fc41; df11pack's DF11 file has the sha256 of mingyi456's release of
+  the same file (mingyi456/Anima-DF11-ComfyUI at d8a6090f, `anima-turbo-v1.1-DF11.safetensors`, 54d1972a...5c26),
+  and an idx8 file. Both release hashes read from the Hugging Face API on 2026-10-26 (LFS sha256), full hash compared.
+
+Workflows (`../../comfyui/comfyui_test.py`): 512 x 512, 8 steps, euler, seed 20260929 (another seed once); Lumina CFG 4,
+Anima CFG 1. Each run: the BF16 reference (`WeightLabBF16Loader`), DF11 official, DF11 v2, idx8, each twice, and the
+reference with another seed. Images compared pixel for pixel.
+
+## Runs, in order (UTC)
+
+| run | when | settings | outcome |
+|---|---|---|---|
+| A1 | 15:08 | `check_idx8_clone.py` on Qwen3-0.6B | 28/28 bit for bit, mutant 0/28, 52.47 ms |
+| 1 | 15:09-15:17 | cpu_offload off | every prompt failed: BF16 "out of memory" after 297 "Pin error"; DF11/idx8 refused by the clone's loader (`norm_final.weight`) |
+| 2 | 15:25-21:26 | `--disable-pinned-memory`, loader fix (clone 3a80524) | BF16 ran; DF11 official: illegal memory access; ComfyUI's worker died, the other 7 prompts waited out 3600 s each; stopped by hand (test exit 143) |
+| kernels | 21:50-21:53 | `pod/lumina_kernels_gtx1050ti.sh`, outside ComfyUI | all 30 Lumina units bit for bit, official, v2 and idx8 |
+| 3a | 21:53-21:56 | DF11 official only, cpu_offload off, device guard | guard refused: every tensor of the unit on the CPU |
+| 3b | 21:56-22:00 | cpu_offload on, pin_memory on | BF16 ran; DF11 load failed, "out of memory" in `pin_memory()` |
+| 3c | 22:02-22:23 | cpu_offload on, pin_memory off | **pass**: 7/7 images equal the reference |
+| anima1 | 22:23-22:45 | Anima setup (to 22:37), then as 3c | **pass**: 7/7 images equal the reference |
+
+## Results (measured)
+
+ComfyUI, run 3c (Lumina, `comfyui_test_run3c.json`) and anima1 (`comfyui_test_anima1.json`): every DF11 and idx8
+image, first run and repeat, has the pixel hash of the BF16 reference (0 pixels differ); the other seed differs in
+262,137 of 262,144 pixels in both; the sampler executed in every prompt. The device guard logged 179 (Lumina) and 216
+(Anima) decoded units, all with tables on `cuda:0` and the two streams offloaded; no error in either server log.
+
+Sampler time for 8 steps (tqdm totals in `comfyui_server_*.log`, whole seconds):
+
+| | BF16 | DF11 official | DF11 v2 | idx8 |
+|---|---|---|---|---|
+| Lumina, first / repeat | 81 / 81 | 106 / 89 | 85 / 88 | 103 / 91 |
+| Anima, first / repeat | 32 / 32 | 33 / 33 | 29 / 32 | 33 / 32 |
+
+Kernels alone on Lumina's units (CUDA_LAUNCH_BLOCKING=1, SM clock 1657-1708 MHz, `bench_lumina.json`,
+`check_idx8_clone_lumina.json`), summed over 30 units, median of 20 per unit: official 318.98 ms, v2 (11 bits)
+175.33 ms (official / v2 = 1.82), idx8 240.56 ms; all bit for bit against the BF16 file; the idx8 minlen mutant
+differs on all 30 units.
+
+## Predictions against the results
+
+| prediction | result | |
+|---|---|---|
+| A1 bit for bit, mutant differs, time within 15% of 47.71 ms (1341 MHz) | 28/28, mutant 0/28, 52.47 ms (+10.0%) at 1303 MHz | right |
+| C1 runs with the clone; offload if the model does not fit | runs only with cpu_offload (and pinning off under WSL2) | right, after runs 1-3b |
+| C2 official, v2, idx8 reproduce the reference; repeats equal; other seed differs | 3c: all | right |
+| C3 v2 sampler time within 5% of official | 85 vs 106 s, then 88 vs 89 s | undecided: the two runs disagree |
+| H3 run 2's fault: a unit on the CPU, not the kernels | K1 and K2 below | right |
+| K1 kernels alone exact on Lumina, no CUDA error; official / v2 1.6-2.1 | 30/30 each, 1.82 | right |
+| K2 guard refuses a CPU unit, no illegal access | refused, all tensors on the CPU | right |
+| run 3b/3c: tables on the GPU with cpu_offload, guard passes | 3c and anima1: all units on `cuda:0` | right (3c; 3b failed earlier, at pinning) |
+| N1 Anima DF11 file equals mingyi456's release | same sha256 | right |
+| N2 Anima as C1/C2 | all 7 equal, other seed differs | right |
+| N3 Anima v2 within 5% of official | 29 vs 33 s, then 32 vs 33 s | undecided, as C3 |
+
+## What this says
+
+- On this GPU (compute capability 6.1) and these two models, the clone's official kernel, its v2 decoder and its
+  idx8 decoder give inside ComfyUI the same image as the BF16 weights, bit for bit at the pixel level.
+- The failures were not in the kernels. On a 4 GiB GPU, without the node's cpu_offload, ComfyUI kept the DF11 model
+  on the CPU, and the clone launched the GPU kernel with host pointers (illegal memory access, run 2). The clone does
+  not check the device of a unit before the launch; our test node now does (`comfyui/weightlab_nodes`). Under WSL2,
+  memory pinning fails and CUDA reports it as "out of memory" (runs 1 and 3b).
+- Sampler time: these runs cannot separate the decoders. With cpu_offload, every step copies the compressed streams
+  from host memory, and the first DF11 run after a load is slower than its repeat; whole-second totals of two runs do
+  not resolve a few percent.
+- idx8 is slower than v2 here as a kernel (240.56 vs 175.33 ms), as on Qwen3-0.6B (`../../../../idx8-kernels/cuda/results/gtx1050ti/SESSION.md`).
+
+Scripts as they ran: `pod/setup_comfyui_gtx1050ti.sh`, `pod/setup_anima_gtx1050ti.sh`, `pod/run_comfyui_gtx1050ti.sh`
+(variables in `run.log`'s start lines), `pod/lumina_kernels_gtx1050ti.sh`; the outer logs in `outer_logs/`.

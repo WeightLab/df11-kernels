@@ -1,0 +1,15 @@
+[2026-10-26T22:23:42Z] anima setup start
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  reads: device reports rotational=1, so reads are serialised to avoid seeks
+  wrote 1 safetensors file -> ~/compression/runs/comfyui/anima_df11
+  reads: device reports rotational=1, so reads are serialised to avoid seeks
+  wrote 1 safetensors file -> ~/compression/runs/comfyui/anima_idx8
+fba11953276b57edf59d1dc4f1857ac05aa079c56f982b4d7c20298d57d3f7eb  anima-turbo-v1.1.safetensors
+54d1972a090c2f8be277f472f11582e2e211cf98617a3ce5eac31f8a517f5c26  anima_df11.safetensors
+2d1f2c0a2ca79d570e76ee636f2db27db42f17141506e347278930364451aed9  anima_idx8.safetensors
+cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba  qwen_3_06b_base.safetensors
+a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f  qwen_image_vae.safetensors
+[2026-10-26T22:37:38Z] mingyi456 anima-turbo-v1.1-DF11.safetensors LFS sha256 prefix 54d1972a090c2f8b
+[2026-10-26T22:37:38Z] df11pack df11pack 0.1.2
+[2026-10-26T22:37:38Z] anima setup done

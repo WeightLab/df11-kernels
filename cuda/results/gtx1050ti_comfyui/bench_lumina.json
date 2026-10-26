@@ -1,0 +1,472 @@
+{
+ "summary": {
+  "gpu": "NVIDIA GeForce GTX 1050 Ti",
+  "date": "2026-10-26",
+  "cupy": "14.2.0",
+  "python": "3.12.3",
+  "is_hip": false,
+  "baseline": "official",
+  "units": 30,
+  "weights": 2599944192,
+  "all_bit_identical": true,
+  "total_ms": {
+   "official": 318.98110485076904,
+   "2:11": 175.32982444763184
+  },
+  "official_over": {
+   "2:11": 1.8193202774011987
+  }
+ },
+ "units": [
+  {
+   "unit": "context_refiner.0",
+   "weights": 77856768,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 12.265071868896484,
+    "2:11": 5.927487850189209
+   },
+   "shared_bytes": {
+    "2:11": 26611
+   }
+  },
+  {
+   "unit": "context_refiner.1",
+   "weights": 77856768,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 9.499311923980713,
+    "2:11": 5.188000202178955
+   },
+   "shared_bytes": {
+    "2:11": 26592
+   }
+  },
+  {
+   "unit": "layers.0",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.531280040740967,
+    "2:11": 5.90883207321167
+   },
+   "shared_bytes": {
+    "2:11": 26610
+   }
+  },
+  {
+   "unit": "layers.1",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.472352027893066,
+    "2:11": 5.942784070968628
+   },
+   "shared_bytes": {
+    "2:11": 26524
+   }
+  },
+  {
+   "unit": "layers.2",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.455055713653564,
+    "2:11": 5.836927890777588
+   },
+   "shared_bytes": {
+    "2:11": 26509
+   }
+  },
+  {
+   "unit": "layers.3",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.635776042938232,
+    "2:11": 5.975536108016968
+   },
+   "shared_bytes": {
+    "2:11": 26788
+   }
+  },
+  {
+   "unit": "layers.4",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.75817584991455,
+    "2:11": 5.930016040802002
+   },
+   "shared_bytes": {
+    "2:11": 26484
+   }
+  },
+  {
+   "unit": "layers.5",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.513855934143066,
+    "2:11": 5.707887887954712
+   },
+   "shared_bytes": {
+    "2:11": 26561
+   }
+  },
+  {
+   "unit": "layers.6",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.550928115844727,
+    "2:11": 5.76201605796814
+   },
+   "shared_bytes": {
+    "2:11": 26520
+   }
+  },
+  {
+   "unit": "layers.7",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.515856266021729,
+    "2:11": 5.753200054168701
+   },
+   "shared_bytes": {
+    "2:11": 26482
+   }
+  },
+  {
+   "unit": "layers.8",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.40656042098999,
+    "2:11": 5.739504098892212
+   },
+   "shared_bytes": {
+    "2:11": 26500
+   }
+  },
+  {
+   "unit": "layers.9",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.437616348266602,
+    "2:11": 5.733360052108765
+   },
+   "shared_bytes": {
+    "2:11": 26499
+   }
+  },
+  {
+   "unit": "layers.10",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.430912017822266,
+    "2:11": 5.8707520961761475
+   },
+   "shared_bytes": {
+    "2:11": 26838
+   }
+  },
+  {
+   "unit": "layers.11",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.417648315429688,
+    "2:11": 5.867408037185669
+   },
+   "shared_bytes": {
+    "2:11": 26620
+   }
+  },
+  {
+   "unit": "layers.12",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.445823669433594,
+    "2:11": 5.8246400356292725
+   },
+   "shared_bytes": {
+    "2:11": 26891
+   }
+  },
+  {
+   "unit": "layers.13",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.36561632156372,
+    "2:11": 5.78270411491394
+   },
+   "shared_bytes": {
+    "2:11": 26548
+   }
+  },
+  {
+   "unit": "layers.14",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.469759941101074,
+    "2:11": 5.814303874969482
+   },
+   "shared_bytes": {
+    "2:11": 26815
+   }
+  },
+  {
+   "unit": "layers.15",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.432511806488037,
+    "2:11": 5.743167877197266
+   },
+   "shared_bytes": {
+    "2:11": 26329
+   }
+  },
+  {
+   "unit": "layers.16",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.326879978179932,
+    "2:11": 5.691392183303833
+   },
+   "shared_bytes": {
+    "2:11": 26603
+   }
+  },
+  {
+   "unit": "layers.17",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.330624103546143,
+    "2:11": 5.733423948287964
+   },
+   "shared_bytes": {
+    "2:11": 26536
+   }
+  },
+  {
+   "unit": "layers.18",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.487728118896484,
+    "2:11": 5.838032007217407
+   },
+   "shared_bytes": {
+    "2:11": 26573
+   }
+  },
+  {
+   "unit": "layers.19",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.429887771606445,
+    "2:11": 5.819263935089111
+   },
+   "shared_bytes": {
+    "2:11": 26555
+   }
+  },
+  {
+   "unit": "layers.20",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.444240093231201,
+    "2:11": 5.885280132293701
+   },
+   "shared_bytes": {
+    "2:11": 26504
+   }
+  },
+  {
+   "unit": "layers.21",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.409424304962158,
+    "2:11": 5.750928163528442
+   },
+   "shared_bytes": {
+    "2:11": 26520
+   }
+  },
+  {
+   "unit": "layers.22",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.545536041259766,
+    "2:11": 5.898303985595703
+   },
+   "shared_bytes": {
+    "2:11": 26367
+   }
+  },
+  {
+   "unit": "layers.23",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.578976154327393,
+    "2:11": 5.834111928939819
+   },
+   "shared_bytes": {
+    "2:11": 26430
+   }
+  },
+  {
+   "unit": "layers.24",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 13.543488025665283,
+    "2:11": 6.738879919052124
+   },
+   "shared_bytes": {
+    "2:11": 26384
+   }
+  },
+  {
+   "unit": "layers.25",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.53502368927002,
+    "2:11": 5.887375831604004
+   },
+   "shared_bytes": {
+    "2:11": 26362
+   }
+  },
+  {
+   "unit": "noise_refiner.0",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 11.152384281158447,
+    "2:11": 6.03001594543457
+   },
+   "shared_bytes": {
+    "2:11": 27304
+   }
+  },
+  {
+   "unit": "noise_refiner.1",
+   "weights": 87293952,
+   "bit_identical": {
+    "official": true,
+    "2:11": true
+   },
+   "ms": {
+    "official": 10.592799663543701,
+    "2:11": 5.91428804397583
+   },
+   "shared_bytes": {
+    "2:11": 27129
+   }
+  }
+ ]
+}

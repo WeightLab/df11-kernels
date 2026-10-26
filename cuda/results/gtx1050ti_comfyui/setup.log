@@ -1,0 +1,17 @@
+[2026-10-26T14:55:45Z] setup start
+[2026-10-26T14:56:13Z] ComfyUI cdf272f3514353aab04dc2d9fceef57a260dc156 2026-10-26 06:50:39 -0700
+[2026-10-26T14:56:13Z] Extended 6bb020e01c61a8997262825ad931a9cf48df6da3 2026-10-23 00:49:24 +0800
+torch 2.14.1+cu126 True
+  reads: device reports rotational=1, so reads are serialised to avoid seeks
+  wrote 1 safetensors file -> ~/compression/runs/comfyui/lumina_df11
+  reads: device reports rotational=1, so reads are serialised to avoid seeks
+  wrote 1 safetensors file -> ~/compression/runs/comfyui/lumina_idx8
+total 12017936
+drwxr-xr-x  2 <user> <user>       4096 Oct 26 16:07 .
+drwxr-xr-x 28 <user> <user>       4096 Oct 26 15:56 ..
+-rw-r--r--  1 <user> <user> 3554794874 Oct 26 16:06 lumina2_df11.safetensors
+-rw-r--r--  1 <user> <user> 3531959870 Oct 26 16:07 lumina2_idx8.safetensors
+-rw-r--r--  1 <user> <user> 5219585680 Oct 26 16:03 lumina_2_model_bf16.safetensors
+-rw-r--r--  1 <user> <user>          0 Oct 26 15:56 put_diffusion_model_files_here
+[2026-10-26T15:07:58Z] df11pack df11pack 0.1.2
+[2026-10-26T15:07:58Z] setup done
