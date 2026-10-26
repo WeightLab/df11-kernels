@@ -60,3 +60,12 @@ bf16 on device cpu": the clone's decode hook found the unit's `luts` on the CPU 
   Hypothesis: with cpu_offload the units' `luts` are on the GPU and only the streams are copied in per unit, so the
   guard passes and no CUDA error happens. If the guard refuses here too, the node's model placement on this GPU is
   the problem, not the kernels, and that is recorded as the result.
+
+## Added 2026-10-26, after the kernel check and runs 3a and 3b (21:41-22:00 UTC), before run 3c
+
+Outcomes are written in SESSION.md; in short: K1 and K2 as predicted; run 3b failed while loading, "CUDA error: out
+of memory" in `pin_memory()` of the clone's offload path, because our test node passed the Extended node's
+pin_memory=True (our choice, not the node's default behaviour hidden from us); the BF16 reference ran first and equals
+run 2's image (same pixel hash). Run 3c is run 3b with the node's pin_memory off (`NOPIN=1`). The prediction written
+for run 3b applies to run 3c unchanged; besides, the loader's progress line must not say "memory pinned" (the option
+has its effect).
