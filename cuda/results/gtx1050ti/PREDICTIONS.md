@@ -37,3 +37,9 @@ desktop's CPU (Ryzen 3 1300X): the per-token time is set by the host, not by the
 generation with the plain BF16 model (no DF11, no decode), same prompt and settings, takes at least 73 ms per token
 (0.9 x v2's 81.55), with GPU utilization under 80%. If it takes clearly less (under 60 ms), H2 is wrong and the
 missing time is in the DF11 path.
+
+## Added 2026-10-26, before the Nsight Compute run (ncu, SpeedOfLight section, 3 units)
+
+If H1 holds on this GPU, both kernels are limited by their own work: for each, "Compute (SM) Throughput" above
+"Memory Throughput" (DRAM), and the official kernel's DRAM throughput under 40% of peak. If ncu cannot read the
+counters on WSL2 (GeForce counters need permission set on the Windows side), the run is recorded as not possible.
