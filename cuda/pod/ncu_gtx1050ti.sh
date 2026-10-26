@@ -5,4 +5,4 @@ cd $C
 PYTHONPATH=$B/code/dfloat11 ncu --section SpeedOfLight --section Occupancy --section LaunchStats -k regex:"^(decode|df11_decode_fast2)$" -c 6 \
   $HOME/venv_gpu/bin/python bench.py --df11 $B/work/df11_06 --source $B/work/src06 --units 3 --repeat 1 --variants 2:11 2>&1
 echo "[$(date -u +%FT%TZ)] exit $?"; } > $R/ncu_sol.log 2>&1
-grep -v -i warn $R/ncu_sol.log | sed 's|/home/<wsl-user>/|~/|g' | head -150
+grep -v -i warn $R/ncu_sol.log | sed "s|$HOME/|~/|g" | head -150
