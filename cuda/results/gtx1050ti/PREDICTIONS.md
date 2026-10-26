@@ -24,3 +24,29 @@ its speed against the official kernel varied by GPU: 1.57x on an RTX 3090, 0.96-
 - P6. Inside the clone: the same 128 generated tokens with both decoders; every compressed module decoded the same
   bits by both; the mutant (version 2 with every gap read as 0) differs on every module.
 - P7. Per token, official / v2 between 0.95 and the kernel ratio of P4 (the decode is only part of a token's time).
+
+## Added 2026-10-26, during the run, before bench.py had started (run.log: still downloading)
+
+A hypothesis for why the speedup differs between GPUs, from data already committed (estimates; bytes from the
+Qwen3-0.6B DF11 files: 600,605,829 bytes of layer files for 440,401,920 weights, 1.364 bytes per weight read, plus
+2 bytes per weight written, 3.364 bytes per weight in all; the same per-weight count assumed for the 8B models):
+
+| GPU (spec bandwidth) | model | official: ms, GB/s, % of spec | v2 (11 bits): ms, GB/s, % of spec | official / v2 |
+|---|---|---|---|---|
+| RTX 3090 (936 GB/s) | Qwen3-0.6B | 3.778, 392, 42% | 2.572, 576, 62% | 1.47 |
+| RTX 3090 (936 GB/s) | Qwen3-8B | 63.46, 434, 46% | 40.42, 682, 73% | 1.57 |
+| A40 (696 GB/s) | Qwen3-8B | 69.09, 399, 57% | not measured (v1 only) | |
+| L40S (864 GB/s) | DeepSeek-R1-Distill-Llama-8B | 40.31, 670, 78% | 41.81, 646, 75% | 0.96 |
+
+H1 (hypothesis): v2 does less work per weight but moves the same bytes. Where the official kernel is limited by its
+own work (RTX 3090: 42-46% of the bandwidth), v2 is faster; where the official kernel already runs near the memory
+bandwidth (L40S: 78%), there is nothing left to gain and v2 ties. The L40S has about 2.9x the 3090's SM count times
+clock (142 x 2.52 GHz against 82 x 1.95 GHz, clocks from the runs' monitors) for 0.92x its bandwidth, so the same
+kernel is bandwidth-bound there. The speedup is not set by how big the GPU is but by its compute / bandwidth balance.
+Known confound: the L40S ran Llama/Mistral/Phi, the 3090 Qwen3; the three L40S models gave the same ratio
+(0.964-0.966).
+
+Prediction from H1 for this run: the GTX 1050 Ti (6 SMs, 112 GB/s spec) has about 0.09 SM-GHz per GB/s, less than
+the 3090's 0.17, so the official kernel is bound by its own work here: below 50% of the measured copy bandwidth,
+and official / v2 at least 1.4 on Qwen3-0.6B. P4 above (1.3, range 0.9-1.7) stands as written. If the ratio comes
+out under 1.2 with the official kernel well below the bandwidth, H1 is wrong or incomplete.
