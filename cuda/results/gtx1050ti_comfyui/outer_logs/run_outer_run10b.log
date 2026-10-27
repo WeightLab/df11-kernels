@@ -1,0 +1,66 @@
+[2026-10-27T17:36:45Z] start run10b; df11-kernels 50b6a25; clone 6f3d820; offload 1; flags --disable-pinned-memory; cases all; nopin 1; model lumina; ext 0; dyn 1; blocks -1; cache-none 0; seeds 20260929 20260930 20260931 20260932
+[2026-10-27T17:36:57Z] server up after ~15 s (pid 701)
+[2026-10-27T17:51:50Z] test exit 0
+df11_v2_s20260929 {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "df11_v2_s20260929_00001_.png", "seconds": 180.9, "pixels_sha256": "97eaa04d9b2ffda6d8d3d6c9beb3fe4a225aaf01f7fa3de039173e4a9cc822a6", "shape": [512, 512, 3], "mean": 205.04745737711588}
+df11_v2_s20260930 {"ok": true, "sampler_executed": true, "cached_nodes": ["loader", "clip", "vae", "shift", "pos", "neg", "latent"], "file": "df11_v2_s20260930_00001_.png", "seconds": 87.3, "pixels_sha256": "0b1cdbb63121834c70cbfbfca18728199787671ff5ced6156588c89178fa6ca0", "shape": [512, 512, 3], "mean": 211.7373390197754}
+df11_v2_s20260931 {"ok": true, "sampler_executed": true, "cached_nodes": ["loader", "clip", "vae", "shift", "pos", "neg", "latent"], "file": "df11_v2_s20260931_00001_.png", "seconds": 87.9, "pixels_sha256": "684d7b98fabc99e40edaaf4a0db1f31bc9d000c3c9c617decc1453ee0d536621", "shape": [512, 512, 3], "mean": 223.41709899902344}
+ref_s20260929 {"ok": true, "sampler_executed": true, "cached_nodes": ["clip", "vae", "pos", "neg", "latent"], "file": "ref_s20260929_00001_.png", "seconds": 144.4, "pixels_sha256": "97eaa04d9b2ffda6d8d3d6c9beb3fe4a225aaf01f7fa3de039173e4a9cc822a6", "shape": [512, 512, 3], "mean": 205.04745737711588}
+ref_s20260930 {"ok": true, "sampler_executed": true, "cached_nodes": ["loader", "clip", "vae", "shift", "pos", "neg", "latent"], "file": "ref_s20260930_00001_.png", "seconds": 87.9, "pixels_sha256": "0b1cdbb63121834c70cbfbfca18728199787671ff5ced6156588c89178fa6ca0", "shape": [512, 512, 3], "mean": 211.7373390197754}
+ref_s20260931 {"ok": true, "sampler_executed": true, "cached_nodes": ["loader", "clip", "vae", "shift", "pos", "neg", "latent"], "file": "ref_s20260931_00001_.png", "seconds": 85.7, "pixels_sha256": "684d7b98fabc99e40edaaf4a0db1f31bc9d000c3c9c617decc1453ee0d536621", "shape": [512, 512, 3], "mean": 223.41709899902344}
+ref_s20260932 {"ok": true, "sampler_executed": true, "cached_nodes": ["loader", "clip", "vae", "shift", "pos", "neg", "latent"], "file": "ref_s20260932_00001_.png", "seconds": 96.4, "pixels_sha256": "8cac26826053e7c08aaa093f2cbd1ad2e5569593ceb5341f98678bd4f5532d8a", "shape": [512, 512, 3], "mean": 201.4942372639974}
+df11_v2_s20260932 {"ok": true, "sampler_executed": true, "cached_nodes": ["clip", "vae", "pos", "neg", "latent"], "file": "df11_v2_s20260932_00001_.png", "seconds": 121.9, "pixels_sha256": "8cac26826053e7c08aaa093f2cbd1ad2e5569593ceb5341f98678bd4f5532d8a", "shape": [512, 512, 3], "mean": 201.4942372639974}
+{
+ "model": "lumina",
+ "not_run": [],
+ "stopped": null,
+ "identical_to_ref": {
+  "df11_v2_s20260929": true,
+  "df11_v2_s20260930": true,
+  "df11_v2_s20260931": true,
+  "df11_v2_s20260932": true
+ },
+ "references_differ": true,
+ "all_executed": true,
+ "pass": true
+}
+[weightlab] dfloat11 decoder v2, package dfloat11
+Loading DFloat11 safetensors (offloaded to CPU):   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors (offloaded to CPU): 100%|██████████| 1/1 [00:10<00:00, 10.94s/it]Loading DFloat11 safetensors (offloaded to CPU): 100%|██████████| 1/1 [00:10<00:00, 10.94s/it]
+DFloat11: 1 checkpoint tensor(s) not used by NextDiT (every model weight is loaded): norm_final.weight
+[weightlab] mem size: model 88245692 = whole-unit streams 0 (0 of 30 units whole) + the rest of the unit modules 69672348 + other weights 18573344
+[weightlab] auto: budget 2029597451 reserve 0: 16 of 30 units whole, model_size 1926250779
+[weightlab] mem partially_load: extra 2029597451 used 0 model_size 1926250779 lowvram False free 3308021311
+[weightlab] mem load: lowvram_model_memory 2029597451 full_load True
+[weightlab] mem after load: 30 of 30 units' tables on cuda, loaded 1926250779
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ][weightlab] unit 31: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 32: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 33: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 34: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 35: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 36: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 37: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 38: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 39: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 40: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 41: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 42: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 43: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 44: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 45: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 46: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 47: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 48: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 49: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 50: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 51: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 52: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 53: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 54: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 55: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 56: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 57: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 58: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 59: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 60: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[32m[INFO][0m Model AutoencodingEngine prepared for dynamic VRAM loading. 319MB Staged. 0 patches attached. Force pre-loaded 108 weights: 182 KB.
+[32m[INFO][0m [32mPrompt executed in 111.36 seconds[0m
+[2026-10-27T17:51:50Z] ALL DONE

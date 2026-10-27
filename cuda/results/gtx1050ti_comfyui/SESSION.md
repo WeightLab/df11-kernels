@@ -41,6 +41,8 @@ reference with another seed. Images compared pixel for pixel.
 | 7 | 2026-10-27 | as 6b, DF11 v2 only, cpu_offload_blocks 24, 18, 12, 6, 3 | 24 and 18: both prompts equal the reference; 12: the first; 6 and 3: none (units left on the CPU, refused) |
 | 8 | 2026-10-27 | as 7 at cpu_offload_blocks 18, 12, 6, with the test node's memory log | as run 7 at each N; a prompt runs exactly when ComfyUI makes the DF11 load full |
 | 9 | 2026-10-27 | as 8 with the test node's automatic split (cpu_offload_blocks -1) | **pass**: both prompts equal the reference, 16 of 30 units whole each time |
+| 10a | 2026-10-27 | Anima, as 9 (automatic split) | DF11: 22 of 36 units whole, both prompts ran, same image; the BF16 reference failed in the test node's BF16 loader ("Cannot copy out of meta tensor"), so nothing compared |
+| 10b | 2026-10-27 | Lumina, as 9 with the server's cache on, `--seeds` (4 seeds) | **pass**: 4 of 4 DF11 images equal the BF16 image of their seed |
 
 ## Results (measured)
 
@@ -160,6 +162,44 @@ d67e579): as run 8 with cpu_offload_blocks -1. Bytes, measured.
 - Speed: 79 and 84 s against 80 and 83 s at N = 18 (run 8): no difference these whole-second, two-prompt timings
   resolve. On this GPU the gain of the automatic split is that no value has to be found by hand, not speed.
 
+Run 10 (2026-10-27, `comfyui_test_run10a.json`, `comfyui_test_run10b.json`, server logs of the same names;
+df11-kernels 50b6a25). Bytes and seconds, measured; prompt times are ComfyUI's "Prompt executed".
+
+10a, Anima, automatic split, `--cache-none`:
+
+| prompt | budget | reserve | units whole | model_size | full load | outcome |
+|---|---|---|---|---|---|---|
+| ref (BF16) | | | | | | failed in WeightLabBF16Loader: `model.to()` on a model built on the meta device |
+| df11_v2 | 2,206,282,507 | 138,412,032 | 22 of 36 | 2,055,260,855 | yes | ran, 67.36 s (sampler 29 s) |
+| df11_v2_again | 1,999,975,179 | 0 | 22 of 36 | 1,984,429,534 | yes | ran, same pixels (19b85679...), 33.87 s (28 s) |
+| ref_other_seed (BF16) | | | | | | failed, as ref |
+
+- Anima's units differ in size (22.3 to 96.5 MB of streams), so the same count of 22 is a different set of units in
+  the two prompts (model_size 71 MB apart). Prompt 2's budget was 206,307,328 lower, more than the decode buffer
+  (138,412,032).
+- The BF16 failure is in the test node, not in DF11: under dynamic VRAM, ComfyUI builds Anima (not Lumina) partly on
+  the meta device, and the node's loader called `.to()` where ComfyUI's own loader does not (it skips `.to()` for a
+  CPU offload device and assigns the weights). Runs 1-5 had dynamic VRAM off (hypothesis: why Anima passed in
+  `anima1`). Fixed after this run; the DF11 images still need a reference (run 10c).
+
+10b, Lumina, automatic split, the server's cache on, seeds 20260929-20260932:
+
+| prompt | loads the DF11 model | units whole | prompt s | sampler s | equals BF16 of its seed |
+|---|---|---|---|---|---|
+| DF11 20260929 | yes (budget 2,206,282,507, reserve 174,587,904) | 16 | 166.97 | 81 | yes (97eaa04d..., run 6's reference) |
+| DF11 20260930 | yes (2,029,597,451, reserve 0) | 16 | 81.25 | 85 | yes |
+| DF11 20260931 | yes (2,029,597,451) | 16 | 79.40 | 81 | yes |
+| BF16 20260929-32 | | | 133.37, 79.67, 79.25, 87.39 | 83, 83, 82, 96 | (the references; all four differ) |
+| DF11 20260932 | yes (2,029,597,451) | 16 | 111.36 | 83 | yes |
+
+- With the cache on, the loader and text encoding were served from the cache, but the DF11 model was loaded again for
+  every prompt: loading the VAE to decode unloads it on this GPU (each DF11 prompt logs "Requested to load
+  AutoencodingEngine" and the next one an `auto:` split with nothing loaded). The reload cost no visible time:
+  prompts 2 and 3 took 81.25 and 79.40 s, less than their tqdm sampler totals (85 and 81 s; why the two clocks
+  disagree by up to 4 s was not identified).
+- The DF11 model reloaded after the four BF16 prompts got the same 16 units.
+- Peak GPU memory (nvidia-smi, 2 s): 3244 MiB (10a), 3808 MiB (10b).
+
 ## Predictions against the results
 
 | prediction | result | |
@@ -195,6 +235,13 @@ d67e579): as run 8 with cpu_offload_blocks -1. Bytes, measured.
 | U2 prompt 1: budget 2,206,282,507, reserve 174,587,904, 16 units whole (15-17) | exactly these | right |
 | U3 prompt 2: budget about 176.7 MB lower, reserve 0, same number of units | 176,685,056 lower, 0, 16 | right |
 | U4 sampler time 75-83 s per prompt | 79 and 84 s | wrong by 1 s on prompt 2 (N = 18 gave 83 s in run 8: the spread between prompts is larger than the gain) |
+| V1 Anima pass | DF11 ran twice with the same pixels; no reference (BF16 loader failed) | undecided: a test-node bug, run 10c |
+| V2 budget 2,106-2,306 MB, reserve 138,412,032, model_size within 96.5 MB of budget less reserve | 2,206,282,507; 138,412,032; 12,609,620 below | right |
+| V3 22 to 28 of 36 units whole | 22 | right (at the low end) |
+| V4 prompt 2: reserve 0, budget lower by about the buffer, same count or one more | 0; lower by 206,307,328 (buffer 138,412,032); 22 | right except the budget drop, 67.9 MB more than the buffer (cause not identified) |
+| W1 Lumina, cache on: each DF11 image equals the BF16 image of its seed; references differ; 20260929 has 97eaa04d... | 4 of 4; yes; yes | right |
+| W2 the first three DF11 prompts load the model once; prompts 2 and 3 within their sampler time plus 15 s | loaded three times (the VAE unloads it); 81.25 and 79.40 s | wrong on the loading (the VAE's load was not foreseen); right on the time |
+| W3 the last DF11 prompt loads the model again, 16 or 17 units whole | again, 16 | right |
 
 ## What this says
 
