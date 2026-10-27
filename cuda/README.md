@@ -25,7 +25,8 @@ GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
   Lumina's 30 units whole on the GPU (cpu_offload_blocks 18) is the most that fitted reliably, about 5% faster (run 7).
   Why: ComfyUI moves the DF11 model to the GPU only when its budget exceeds the model's size, else no unit at all
   (run 8). The test node's cpu_offload_blocks -1 chooses the split from that budget at each load: 16 units whole,
-  both prompts equal the reference, no value set by hand (run 9; `comfyui/weightlab_nodes`).
+  both prompts equal the reference, no value set by hand (run 9; `comfyui/weightlab_nodes`); also on Anima (22 of
+  36 units whole, run 10c) and with ComfyUI's cache on (4 seeds, run 10b). Only on this GPU.
   Sampler times do not separate the decoders here.
 
 - **2026-10-26, NVIDIA GTX 1050 Ti (compute capability 6.1), the author's desktop**

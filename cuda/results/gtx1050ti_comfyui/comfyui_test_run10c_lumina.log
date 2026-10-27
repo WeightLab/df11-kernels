@@ -1,0 +1,11 @@
+ref {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "ref_00001_.png", "seconds": 210.6, "pixels_sha256": "97eaa04d9b2ffda6d8d3d6c9beb3fe4a225aaf01f7fa3de039173e4a9cc822a6", "shape": [512, 512, 3], "mean": 205.04745737711588}
+{
+ "model": "lumina",
+ "not_run": [],
+ "stopped": null,
+ "compare": {},
+ "other_seed_differs": null,
+ "all_executed": true,
+ "identical_to_ref": {},
+ "pass": false
+}

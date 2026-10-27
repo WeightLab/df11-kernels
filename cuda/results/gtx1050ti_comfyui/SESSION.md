@@ -43,6 +43,7 @@ reference with another seed. Images compared pixel for pixel.
 | 9 | 2026-10-27 | as 8 with the test node's automatic split (cpu_offload_blocks -1) | **pass**: both prompts equal the reference, 16 of 30 units whole each time |
 | 10a | 2026-10-27 | Anima, as 9 (automatic split) | DF11: 22 of 36 units whole, both prompts ran, same image; the BF16 reference failed in the test node's BF16 loader ("Cannot copy out of meta tensor"), so nothing compared |
 | 10b | 2026-10-27 | Lumina, as 9 with the server's cache on, `--seeds` (4 seeds) | **pass**: 4 of 4 DF11 images equal the BF16 image of their seed |
+| 10c | 2026-10-27 | Anima as 10a with the BF16 loader fixed; then Lumina's BF16 reference alone | **pass**: Anima's 2 DF11 images equal the BF16 reference, other seed differs; Lumina's reference unchanged (97eaa04d...) |
 
 ## Results (measured)
 
@@ -200,6 +201,20 @@ df11-kernels 50b6a25). Bytes and seconds, measured; prompt times are ComfyUI's "
 - The DF11 model reloaded after the four BF16 prompts got the same 16 units.
 - Peak GPU memory (nvidia-smi, 2 s): 3244 MiB (10a), 3808 MiB (10b).
 
+Run 10c (2026-10-27, `comfyui_test_run10c_anima.json`, `comfyui_test_run10c_lumina.json`; test node 83026ae,
+df11-kernels b7b2578): Anima as 10a, then Lumina's BF16 reference on its own server.
+
+| case | pixels | prompt s | split |
+|---|---|---|---|
+| Anima ref (BF16) | 19b85679... | 92.14 | |
+| Anima df11_v2 | 19b85679..., 0 pixels differ | 61.16 | budget 2,204,185,355, reserve 138,412,032, 22 of 36 whole, model_size 2,055,260,855 |
+| Anima df11_v2_again | 19b85679..., 0 pixels differ | 33.89 | budget 1,999,975,179, reserve 0, 22 of 36, 1,984,429,534 |
+| Anima ref_other_seed | ffa9c6e5..., 262,142 of 262,144 pixels differ | 33.22 | |
+| Lumina ref (BF16) | 97eaa04d... (run 6's reference) | (test 210.6) | |
+
+No error and no weight left on meta in either server log. The Lumina file's `pass` is false only because a single
+case has no other seed to compare with (the driver's rule); its hash is the check.
+
 ## Predictions against the results
 
 | prediction | result | |
@@ -235,13 +250,17 @@ df11-kernels 50b6a25). Bytes and seconds, measured; prompt times are ComfyUI's "
 | U2 prompt 1: budget 2,206,282,507, reserve 174,587,904, 16 units whole (15-17) | exactly these | right |
 | U3 prompt 2: budget about 176.7 MB lower, reserve 0, same number of units | 176,685,056 lower, 0, 16 | right |
 | U4 sampler time 75-83 s per prompt | 79 and 84 s | wrong by 1 s on prompt 2 (N = 18 gave 83 s in run 8: the spread between prompts is larger than the gain) |
-| V1 Anima pass | DF11 ran twice with the same pixels; no reference (BF16 loader failed) | undecided: a test-node bug, run 10c |
+| V1 Anima pass | DF11 ran twice with the same pixels; no reference (BF16 loader failed) | undecided in 10a (a test-node bug); right in 10c (X2) |
 | V2 budget 2,106-2,306 MB, reserve 138,412,032, model_size within 96.5 MB of budget less reserve | 2,206,282,507; 138,412,032; 12,609,620 below | right |
 | V3 22 to 28 of 36 units whole | 22 | right (at the low end) |
 | V4 prompt 2: reserve 0, budget lower by about the buffer, same count or one more | 0; lower by 206,307,328 (buffer 138,412,032); 22 | right except the budget drop, 67.9 MB more than the buffer (cause not identified) |
 | W1 Lumina, cache on: each DF11 image equals the BF16 image of its seed; references differ; 20260929 has 97eaa04d... | 4 of 4; yes; yes | right |
 | W2 the first three DF11 prompts load the model once; prompts 2 and 3 within their sampler time plus 15 s | loaded three times (the VAE unloads it); 81.25 and 79.40 s | wrong on the loading (the VAE's load was not foreseen); right on the time |
 | W3 the last DF11 prompt loads the model again, 16 or 17 units whole | again, 16 | right |
+| X1 the fixed loader loads Anima under dynamic VRAM, no weight on meta | as predicted | right |
+| X2 both Anima DF11 images equal the reference and 10a's pixels; other seed differs | as predicted | right (and V1 with it) |
+| X3 Lumina's reference keeps 97eaa04d... | as predicted | right |
+| X4 20 to 24 of 36 units whole | 22 and 22 | right |
 
 ## What this says
 

@@ -1,0 +1,33 @@
+ref {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "ref_00001_.png", "seconds": 102.4, "pixels_sha256": "19b85679ea7b93f2c399801cdce68efabdcd2f893390af512114a3970c454cfc", "shape": [512, 512, 3], "mean": 88.51646931966145}
+df11_v2 {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "df11_v2_00001_.png", "seconds": 68.4, "pixels_sha256": "19b85679ea7b93f2c399801cdce68efabdcd2f893390af512114a3970c454cfc", "shape": [512, 512, 3], "mean": 88.51646931966145}
+df11_v2_again {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "df11_v2_again_00001_.png", "seconds": 36.7, "pixels_sha256": "19b85679ea7b93f2c399801cdce68efabdcd2f893390af512114a3970c454cfc", "shape": [512, 512, 3], "mean": 88.51646931966145}
+ref_other_seed {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "ref_other_seed_00001_.png", "seconds": 36.9, "pixels_sha256": "ffa9c6e5856b84a8449105b1578152e67c7e07322cf4417ef312233ef61200f9", "shape": [512, 512, 3], "mean": 124.754945119222}
+{
+ "model": "anima",
+ "not_run": [],
+ "stopped": null,
+ "compare": {
+  "ref vs df11_v2": {
+   "pixels_differing": 0,
+   "max_abs_diff": 0,
+   "same_sha256": true
+  },
+  "ref vs df11_v2_again": {
+   "pixels_differing": 0,
+   "max_abs_diff": 0,
+   "same_sha256": true
+  },
+  "ref vs ref_other_seed": {
+   "pixels_differing": 262142,
+   "max_abs_diff": 255,
+   "same_sha256": false
+  }
+ },
+ "other_seed_differs": true,
+ "all_executed": true,
+ "identical_to_ref": {
+  "df11_v2": true,
+  "df11_v2_again": true
+ },
+ "pass": true
+}

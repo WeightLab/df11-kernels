@@ -1,0 +1,28 @@
+[2026-10-27T18:02:09Z] start run10c_lumina; df11-kernels b7b2578; clone 6f3d820; offload 1; flags --disable-pinned-memory; cases ref; nopin 1; model lumina; ext 0; dyn 1; blocks -1; cache-none 1; seeds none
+[2026-10-27T18:02:22Z] server up after ~15 s (pid 778)
+[2026-10-27T18:05:52Z] test exit 1
+ref {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "ref_00001_.png", "seconds": 210.6, "pixels_sha256": "97eaa04d9b2ffda6d8d3d6c9beb3fe4a225aaf01f7fa3de039173e4a9cc822a6", "shape": [512, 512, 3], "mean": 205.04745737711588}
+{
+ "model": "lumina",
+ "not_run": [],
+ "stopped": null,
+ "compare": {},
+ "other_seed_differs": null,
+ "all_executed": true,
+ "identical_to_ref": {},
+ "pass": false
+}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce GTX 1050 Ti (VRAM: 4095 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[32m[INFO][0m    0.0 seconds: ~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes
+[32m[INFO][0m Model LuminaTEModel_ prepared for dynamic VRAM loading. 4986MB Staged. 0 patches attached. Force pre-loaded 105 weights: 472 KB.
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model LuminaTEModel_ prepared for dynamic VRAM loading. 4986MB Staged. 0 patches attached. Force pre-loaded 105 weights: 472 KB.
+[32m[INFO][0m loaded partially; 2104.07 MB usable, 1982.57 MB loaded, 2995.16 MB offloaded, 121.50 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m Model AutoencodingEngine prepared for dynamic VRAM loading. 319MB Staged. 0 patches attached. Force pre-loaded 108 weights: 182 KB.
+[32m[INFO][0m [32mPrompt executed in 192.17 seconds[0m
+[2026-10-27T18:05:52Z] ALL DONE
