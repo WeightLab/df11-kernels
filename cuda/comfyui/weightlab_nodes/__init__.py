@@ -14,6 +14,11 @@
 Device guard (added 2026-10-26 after run 2's illegal memory access, a diagnostic): the clone's `_decode_unit` is
 wrapped so that each call logs, once per unit, the devices of the unit's tensors, and raises before the launch when
 one of them is not on a CUDA device (the kernels would be given host pointers). The decoding itself is unchanged.
+
+Memory log (added 2026-10-27 for run 8, a diagnostic): the DF11 model patcher's partially_load and load are wrapped to
+log, in bytes, the budget ComfyUI passes, the model size it compares it with, the free memory, whether the load is
+full, and afterwards how many units have their tables on a CUDA device; the node logs the model's size split into
+the streams of the units kept whole, the rest of the units, and the other weights. Nothing is changed.
 """
 import comfy.model_detection
 import comfy.model_management
@@ -71,6 +76,42 @@ def _guard(dfl):
     dfl._decode_unit = decode_unit
 
 
+def _units(model):
+    return [m for m in model.modules() if isinstance(getattr(m, "luts", None), torch.Tensor)]
+
+
+def _memlog(cls):
+    if getattr(cls, "_weightlab_memlog", False):
+        return
+    partially_load, load = cls.partially_load, cls.load
+
+    def partially_load_logged(self, device_to, extra_memory=0, force_patch_weights=False):
+        print(f"[weightlab] mem partially_load: extra {int(extra_memory)} used {self.model.model_loaded_weight_memory} "
+              f"model_size {self.model_size()} lowvram {self.model.model_lowvram} "
+              f"free {comfy.model_management.get_free_memory(device_to)}", flush=True)
+        return partially_load(self, device_to, extra_memory, force_patch_weights=force_patch_weights)
+
+    def load_logged(self, device_to=None, lowvram_model_memory=0, force_patch_weights=False, full_load=False):
+        print(f"[weightlab] mem load: lowvram_model_memory {int(lowvram_model_memory)} full_load {full_load}", flush=True)
+        out = load(self, device_to, lowvram_model_memory, force_patch_weights=force_patch_weights, full_load=full_load)
+        units = _units(self.model)
+        print(f"[weightlab] mem after load: {sum(u.luts.device.type == 'cuda' for u in units)} of {len(units)} units' "
+              f"tables on cuda, loaded {self.model.model_loaded_weight_memory}", flush=True)
+        return out
+
+    cls.partially_load, cls.load, cls._weightlab_memlog = partially_load_logged, load_logged, True
+
+
+def _size_split(model):
+    units = _units(model)
+    whole = [u for u in units if not getattr(u, "offloaded_tensors", None)]
+    streams = sum(getattr(u, k).nbytes for u in whole for k in ("encoded_exponent", "sign_mantissa"))
+    total = comfy.model_management.module_size(model)
+    rest = sum(comfy.model_management.module_size(u) for u in units) - streams
+    print(f"[weightlab] mem size: model {total} = whole-unit streams {streams} ({len(whole)} of {len(units)} units whole)"
+          f" + the rest of the unit modules {rest} + other weights {total - streams - rest}", flush=True)
+
+
 class WeightLabDFloat11Loader:
     @classmethod
     def INPUT_TYPES(cls):
@@ -92,8 +133,11 @@ class WeightLabDFloat11Loader:
         dfl.set_decoder(decoder)
         _guard(dfl)
         print(f"[weightlab] dfloat11 decoder {dfl.get_decoder()}, package {dfl.__file__.rsplit('/', 3)[-3]}", flush=True)
-        return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
+        out = nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
             dfloat11_model_name, cpu_offload, cpu_offload_blocks, pin_memory, "custom_ops")
+        _memlog(type(out[0]))
+        _size_split(out[0].model)
+        return out
 
 
 NODE_CLASS_MAPPINGS = {"WeightLabBF16Loader": WeightLabBF16Loader, "WeightLabDFloat11Loader": WeightLabDFloat11Loader}

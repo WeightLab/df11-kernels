@@ -16,7 +16,10 @@ replaced by `if False:`. Output, transcribed from the terminal (weaker evidence 
 | driver `--cases df11_extended` without `--extended` | exit 1, "unknown cases: ['df11_extended']" |
 | guard, unit on the CPU | refused (RuntimeError), the inner decode not called; wrapping twice wraps once |
 | guard mutant | not refused, the inner decode called |
+| memory log (2026-10-27, `memlog_check.py`): size split of a stand-in model, a stand-in patcher wrapped twice | PASS: 466 = 300 + 150 + 16, one line per call |
+| memory log mutants: every unit counted whole; the wrap-once flag ignored; the unit streams not subtracted from the unit modules | AttributeError (exit 1); FAIL; FAIL |
 
     python3 fake_server.py &   # port 8199
     python3 ../comfyui_test.py --url http://127.0.0.1:8199 --bf16 a --df11 b --idx8 c --clip d --vae e --out o.json
     python guard_check.py ../weightlab_nodes/__init__.py   # needs torch
+    python memlog_check.py ../weightlab_nodes              # needs torch
