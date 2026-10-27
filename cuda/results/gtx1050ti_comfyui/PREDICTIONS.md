@@ -169,3 +169,18 @@ test node's memory log (node commit after a34e2b6), which changes nothing.
 - T4. At N = 12 the budget (`used + extra`) is above model_size in prompt 1 and below it in prompt 2, and lower in
   prompt 2 than in prompt 1 (run 7's hypothesis: memory held after the first prompt).
 - T5. Every completed prompt has run 6's reference hash (97eaa04d...).
+
+## Added 2026-10-27, after run 8, before run 9 (the test node's automatic split, cpu_offload_blocks -1)
+
+Run 9: as run 8 (dynamic VRAM on, cpu_offload on, pin_memory off, clone 6f3d820, DF11 v2, cases df11_v2 and
+df11_v2_again) with the node's cpu_offload_blocks -1 (test node fbceb3f): every unit loaded offloaded, the patcher
+reporting the all-whole size (about 3.58 GB), then at each load as many units whole, in module order, as keep
+model_size below ComfyUI's budget less the missing part of the decode buffer. From run 8: other weights and unit
+tables 88,245,692 bytes, streams 116.4-116.7 MB per unit on average.
+
+- U1. Both prompts complete with run 6's reference hash (97eaa04d...); no refusal, no "out of memory".
+- U2. Prompt 1: budget 2,206,282,507 (as run 8's prompt 1 at N = 12 and 6, where ComfyUI could not free as much as
+  it was asked for), reserve 174,587,904, 16 units whole (15-17: the units are not all the same size).
+- U3. Prompt 2: budget lower by about 176.7 MB (the decode buffer kept), reserve 0, the same number of whole units.
+- U4. Sampler time 75-83 s per prompt: at most run 8's N = 18 (80 and 83 s), by little (2 to 4 more units whole
+  than N = 18's 12; run 7 gained 4 s from 0 to 12 whole).
