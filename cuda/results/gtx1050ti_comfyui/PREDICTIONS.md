@@ -184,3 +184,32 @@ tables 88,245,692 bytes, streams 116.4-116.7 MB per unit on average.
 - U3. Prompt 2: budget lower by about 176.7 MB (the decode buffer kept), reserve 0, the same number of whole units.
 - U4. Sampler time 75-83 s per prompt: at most run 8's N = 18 (80 and 83 s), by little (2 to 4 more units whole
   than N = 18's 12; run 7 gained 4 s from 0 to 12 whole).
+
+## Added 2026-10-27, after run 9, before run 10 (the automatic split on Anima, and with ComfyUI's cache on)
+
+From the DF11 files' headers (read on the desktop, 2026-10-27): Anima has 36 units, 28 of 69,206,016 weights, one of
+32,899,072 and 7 of 16,777,216; streams 2,822,858,713 bytes in all (22,286,864 to 96,506,447 per unit), tables
+58,168,576, other tensors 5,921,792. Lumina: 30 units, 28 of 87,293,952 weights and 2 of 77,856,768 (not 30 of
+77,856,768, as the note before S1 said), streams 103,055,479 to 117,642,096 per unit.
+
+Run 10a: Anima, as run 9 (dynamic VRAM, cpu_offload, pin_memory off, cpu_offload_blocks -1, --cache-none), cases
+ref, df11_v2, df11_v2_again, ref_other_seed.
+
+- V1. Pass: both DF11 images equal this run's BF16 reference, the other seed differs; no refusal, no out of memory.
+- V2. Prompt 1: budget 2,106-2,306 MB (run 9's 2,206,282,507 within 100 MB: the free memory once ComfyUI has
+  unloaded everything it can), reserve 138,412,032 (the largest unit's buffer), model_size after the split within
+  96.5 MB (the largest unit's streams) below budget less reserve.
+- V3. 22 to 28 of the 36 units whole (about 1.9-2.0 GB of the 2.82 GB of streams fit; the count depends on which
+  units come first in module order).
+- V4. Prompt 2: reserve 0, budget lower by about the buffer, the same number of whole units or one more.
+
+Run 10b: Lumina, as run 9 but with the server's cache on (no --cache-none), comfyui_test.py --seeds 20260929 20260930
+20260931 20260932: DF11 v2 with the first three seeds, BF16 with all four, DF11 v2 with the last.
+
+- W1. Pass: each DF11 image equals the BF16 image of its seed, the four BF16 images differ, every sampler executed;
+  seed 20260929's images have run 6's reference hash (97eaa04d...).
+- W2. The first three DF11 prompts load the model once: one `[weightlab] auto:` line for them, and prompts 2 and 3
+  each take at most their sampler time plus 15 s.
+- W3. The last DF11 prompt loads the model again (the BF16 prompts unloaded it): a second `auto:` line, 16 or 17
+  units whole (the reloaded patcher asks ComfyUI for its split's size, 1.93 GB, and ComfyUI frees at least
+  1.1 times that plus its reserve, which leaves a budget of about 2.1 GB or more).
