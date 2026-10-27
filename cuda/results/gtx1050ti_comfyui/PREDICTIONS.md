@@ -213,3 +213,16 @@ Run 10b: Lumina, as run 9 but with the server's cache on (no --cache-none), comf
 - W3. The last DF11 prompt loads the model again (the BF16 prompts unloaded it): a second `auto:` line, 16 or 17
   units whole (the reloaded patcher asks ComfyUI for its split's size, 1.93 GB, and ComfyUI frees at least
   1.1 times that plus its reserve, which leaves a budget of about 2.1 GB or more).
+
+## Added 2026-10-27, after run 10, before run 10c (Anima again, with the BF16 loader fixed in 83026ae)
+
+Run 10c: Anima as 10a (cases ref, df11_v2, df11_v2_again, ref_other_seed), then Lumina's BF16 reference alone
+(case ref), each on its own server, test node 83026ae.
+
+- X1. The fixed loader loads Anima's BF16 model under dynamic VRAM: no error, no weight left on the meta device.
+- X2. Both Anima DF11 images equal this run's BF16 reference and have run 10a's pixels (19b85679...); the other seed
+  differs.
+- X3. Lumina's BF16 reference keeps run 6's hash (97eaa04d...): no Lumina weight is on meta, so the loader's only
+  change for it is a skipped `.to()` to the CPU, where the weights already are.
+- X4. 20 to 24 of Anima's 36 units whole in each DF11 prompt (10a: 22; the BF16 prompt before them may change the
+  budget).
