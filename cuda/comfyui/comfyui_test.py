@@ -5,7 +5,9 @@ branch idx8). Each is run twice; the reference once more with another seed, whic
 fail. Images compared pixel for pixel with the reference. Start the server with --cache-none, or repeats are served
 from its cache (each run's record says whether the sampler executed). A CUDA error ends the run: after one, the
 server's worker thread is dead (run 2, 2026-10-26: every later prompt waited out the deadline). --cases runs a subset;
-the comparison then covers the cases run.
+the comparison then covers the cases run. --extended adds df11_extended: the DF11 file through mingyi456's own
+DFloat11ModelLoaderAdvanced, with whatever `dfloat11` package the server imports (the clone, or the official one) and
+without the test node's decoder choice or device guard (added 2026-10-27, run 4).
 
 Adapted from df11pack's gpu_session/comfyui_load_test.py (2026-09-29): 512 x 512 and 8 steps instead of 768 and 20,
 for a 4 GiB GPU; the loaders differ as above.
@@ -111,6 +113,7 @@ def main():
     ap.add_argument("--vae", required=True)
     ap.add_argument("--cpu-offload", action="store_true")
     ap.add_argument("--no-pin-memory", action="store_true", help="with --cpu-offload: the node's pin_memory off (WSL2)")
+    ap.add_argument("--extended", action="store_true", help="add df11_extended (mingyi456's node, unwrapped)")
     ap.add_argument("--cases", nargs="*", help="run only these cases (names as in the results), in plan order")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -123,6 +126,10 @@ def main():
     plan = [("ref", ref, None), ("df11_official", df11(a.df11, "official"), None), ("df11_v2", df11(a.df11, "v2"), None)]
     if a.idx8:
         plan.append(("idx8", df11(a.idx8, "v2"), None))
+    if a.extended:
+        plan.append(("df11_extended", {"class_type": "DFloat11ModelLoaderAdvanced", "inputs": {
+            "dfloat11_model_name": a.df11, "cpu_offload": a.cpu_offload, "cpu_offload_blocks": 0,
+            "pin_memory": not a.no_pin_memory, "dynamic_vram_compatibility": "custom_ops"}}, None))
     plan += [(k + "_again", ld, s) for k, ld, s in plan] + [("ref_other_seed", ref, 20260930)]
     if a.cases:
         unknown = set(a.cases) - {k for k, _, _ in plan}
