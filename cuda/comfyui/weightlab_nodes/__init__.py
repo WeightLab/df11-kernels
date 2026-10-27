@@ -5,6 +5,7 @@
   UNETLoader picks another compute dtype on GPUs without native BF16 (compute capability below 8.0), so its images
   are not the reference for a DF11 model there; this loader's are. The checkpoint's key prefix, if any, is removed
   first, as ComfyUI's loader does (added 2026-10-26 for Anima, whose keys start with "net."; Lumina's have none).
+  Weights are placed as ComfyUI's loader places them (2026-10-27, after run 10a failed for Anima under dynamic VRAM).
 - WeightLabDFloat11Loader: Extended's DFloat11ModelLoaderAdvanced with the decoder of the WeightLab/dfloat11 clone
   chosen first ("official" decode.ptx or "v2"); an idx8 file (clone branch idx8) decodes with the idx8 kernel
   whatever the choice. pin_memory (with cpu_offload; added 2026-10-26 after run 3b) is the node's own option: under
@@ -61,8 +62,16 @@ class WeightLabBF16Loader:
         assert cfg is not None, "unable to detect the model type"
         cfg.set_inference_dtype(torch.bfloat16, torch.bfloat16)
         model = cfg.get_model(sd, "")
-        model = model.to(comfy.model_management.unet_offload_device())
-        model.load_model_weights(sd, "")
+        # as comfy.sd.load_diffusion_model_state_dict (2026-10-27, run 10a): no .to() to a CPU offload device, and
+        # weights assigned when the model was built on the meta device (Anima under dynamic VRAM; .to() then raised
+        # "Cannot copy out of meta tensor"); a weight still on meta afterwards is an error, not a silent gap
+        offload = comfy.model_management.unet_offload_device()
+        if not comfy.model_management.is_device_cpu(offload):
+            model = model.to(offload)
+        model.load_model_weights(sd, "", assign=any(t.is_meta for t in model.parameters()))
+        meta = [k for k, t in list(model.named_parameters()) + list(model.named_buffers()) if t.is_meta]
+        if meta:
+            raise RuntimeError(f"[weightlab] {len(meta)} weights not loaded (still on the meta device): {meta[:5]}")
         return (comfy.model_patcher.ModelPatcher(model, load_device=comfy.model_management.get_torch_device(),
                                                  offload_device=comfy.model_management.unet_offload_device()),)
 
