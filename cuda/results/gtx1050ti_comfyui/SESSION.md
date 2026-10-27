@@ -141,7 +141,7 @@ prompt changed ComfyUI's estimate). Keeping 12 units whole on the GPU (N = 18) s
 | R2 the reference keeps run 3c's hash | 97eaa04d..., not c50fc89a... | wrong: the text encoder moved from the CPU to the GPU (hypothesis for the cause, above) |
 | R3 6a: DF11 images equal the reference; if not, a refusal, never an illegal access | units on the CPU, refused; no CUDA error | wrong in its main part; its fallback right |
 | R4 6b as R3 | pass | right |
-| S1 every completed prompt has run 6's reference hash | 7 of 7 completed prompts | right |
+| S1 every completed prompt has run 6's reference hash | 5 of 5 completed prompts | right |
 | S2 time falls as N falls, by at most about 10% (estimate 3-4 s of 92) | 84 to 80 s of sampler time (about 5%) | right |
 | S3 24 and 18 run; smallest N that runs 12 or 18; 6 and 3 fail with out of memory | 24, 18 run; 12 once; 6 and 3 fail, by units left on the CPU, not out of memory | right on which N run; wrong on how the others fail |
 

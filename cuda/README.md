@@ -21,6 +21,8 @@ GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
   cpu_offload: without it, on this 4 GiB GPU, ComfyUI left the units on the CPU and the clone launched the
   kernel with host pointers (illegal memory access). The official `dfloat11` 0.5.0 fails the same way in that
   node (2026-10-27, run 4a); the clone now refuses such a unit with a RuntimeError that ComfyUI survives (run 4b).
+  With ComfyUI's dynamic VRAM (its default) the same holds: cpu_offload is needed on this GPU (run 6); keeping 12 of
+  Lumina's 30 units whole on the GPU (cpu_offload_blocks 18) is the most that fitted reliably, about 5% faster (run 7).
   Sampler times do not separate the decoders here.
 
 - **2026-10-26, NVIDIA GTX 1050 Ti (compute capability 6.1), the author's desktop**
