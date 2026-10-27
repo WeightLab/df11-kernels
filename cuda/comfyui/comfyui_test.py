@@ -7,7 +7,10 @@ from its cache (each run's record says whether the sampler executed). A CUDA err
 server's worker thread is dead (run 2, 2026-10-26: every later prompt waited out the deadline). --cases runs a subset;
 the comparison then covers the cases run. --extended adds df11_extended: the DF11 file through mingyi456's own
 DFloat11ModelLoaderAdvanced, with whatever `dfloat11` package the server imports (the clone, or the official one) and
-without the test node's decoder choice or device guard (added 2026-10-27, run 4).
+without the test node's decoder choice or device guard (added 2026-10-27, run 4). --seeds S1 .. Sk (added
+2026-10-27, run 10b, for a server with its cache on, as ComfyUI is normally run): DF11 v2 with seeds S1 .. Sk-1, then
+the reference with every seed, then DF11 v2 with Sk (loaded again after the reference); each DF11 image is compared
+with the reference of its seed, and the references of different seeds must differ.
 
 Adapted from df11pack's gpu_session/comfyui_load_test.py (2026-09-29): 512 x 512 and 8 steps instead of 768 and 20,
 for a 4 GiB GPU; the loaders differ as above.
@@ -117,6 +120,7 @@ def main():
                     help="with --cpu-offload: the node's cpu_offload_blocks (0: every unit offloaded; -1: auto, test node only)")
     ap.add_argument("--extended", action="store_true", help="add df11_extended (mingyi456's node, unwrapped)")
     ap.add_argument("--cases", nargs="*", help="run only these cases (names as in the results), in plan order")
+    ap.add_argument("--seeds", nargs="+", type=int, help="the cached-server plan above (replaces the cases)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     ref = {"class_type": "WeightLabBF16Loader", "inputs": {"unet_name": a.bf16}}
@@ -133,6 +137,13 @@ def main():
             "dfloat11_model_name": a.df11, "cpu_offload": a.cpu_offload, "cpu_offload_blocks": a.offload_blocks,
             "pin_memory": not a.no_pin_memory, "dynamic_vram_compatibility": "custom_ops"}}, None))
     plan += [(k + "_again", ld, s) for k, ld, s in plan] + [("ref_other_seed", ref, 20260930)]
+    if a.seeds:
+        if len(a.seeds) < 2 or len(set(a.seeds)) < len(a.seeds):
+            sys.exit("--seeds needs at least two different seeds")
+        last = a.seeds[-1]
+        plan = ([(f"df11_v2_s{x}", df11(a.df11, "v2"), x) for x in a.seeds[:-1]]
+                + [(f"ref_s{x}", ref, x) for x in a.seeds] + [(f"df11_v2_s{last}", df11(a.df11, "v2"), last)])
+        a.cases = None
     if a.cases:
         unknown = set(a.cases) - {k for k, _, _ in plan}
         if unknown:
@@ -149,9 +160,16 @@ def main():
     res = {"model": a.model, "runs": {k: {x: y for x, y in v.items() if x != "_px"} for k, v in runs.items()},
            "not_run": [k for k, _, _ in plan if k not in runs], "stopped": stopped}
     ok = all(v["ok"] for v in runs.values()) and stopped is None
-    if "ref" not in runs:
+    if a.seeds:
+        if ok:
+            h = {k: v["pixels_sha256"] for k, v in runs.items()}
+            res["identical_to_ref"] = {f"df11_v2_s{x}": h[f"df11_v2_s{x}"] == h[f"ref_s{x}"] for x in a.seeds}
+            res["references_differ"] = len({h[f"ref_s{x}"] for x in a.seeds}) == len(a.seeds)
+            res["all_executed"] = all(v["sampler_executed"] for v in runs.values())
+            ok = all(res["identical_to_ref"].values()) and res["references_differ"] and res["all_executed"]
+    elif "ref" not in runs:
         res["compare"], ok = "no reference among the cases run: nothing compared", False
-    if ok:
+    if ok and not a.seeds:
         px = {k: v["_px"].astype(int) for k, v in runs.items()}
 
         def cmp(x, y):
