@@ -1,0 +1,84 @@
+[2026-10-27T14:23:26Z] start run6b; df11-kernels e609473; clone 6f3d820; offload 1; flags --disable-pinned-memory; cases all; nopin 1; model lumina; ext 0; dyn 1; blocks 0
+[2026-10-27T14:23:42Z] server up after ~20 s (pid 791)
+[2026-10-27T14:39:54Z] test exit 0
+  },
+  "ref vs ref_again": {
+   "pixels_differing": 0,
+   "max_abs_diff": 0,
+   "same_sha256": true
+  },
+  "ref vs df11_official_again": {
+   "pixels_differing": 0,
+   "max_abs_diff": 0,
+   "same_sha256": true
+  },
+  "ref vs df11_v2_again": {
+   "pixels_differing": 0,
+   "max_abs_diff": 0,
+   "same_sha256": true
+  },
+  "ref vs idx8_again": {
+   "pixels_differing": 0,
+   "max_abs_diff": 0,
+   "same_sha256": true
+  },
+  "ref vs ref_other_seed": {
+   "pixels_differing": 262136,
+   "max_abs_diff": 255,
+   "same_sha256": false
+  }
+ },
+ "other_seed_differs": true,
+ "all_executed": true,
+ "identical_to_ref": {
+  "df11_official": true,
+  "df11_v2": true,
+  "idx8": true,
+  "ref_again": true,
+  "df11_official_again": true,
+  "df11_v2_again": true,
+  "idx8_again": true
+ },
+ "pass": true
+}
+DFloat11: 1 checkpoint tensor(s) not used by NextDiT (every model weight is loaded): norm_final.weight
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ][weightlab] unit 151: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 152: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 153: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 154: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 155: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 156: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 157: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 158: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 159: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 160: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 161: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 162: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 163: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 164: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 165: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 166: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 167: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 168: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 169: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 170: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 171: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 172: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 173: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 174: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 175: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 176: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 177: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 178: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 179: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 180: {'luts': 'cuda:0', 'idx8_lengths': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model AutoencodingEngine prepared for dynamic VRAM loading. 319MB Staged. 0 patches attached. Force pre-loaded 108 weights: 182 KB.
+[32m[INFO][0m [32mPrompt executed in 111.42 seconds[0m
+[32m[INFO][0m Model LuminaTEModel_ prepared for dynamic VRAM loading. 4986MB Staged. 0 patches attached. Force pre-loaded 105 weights: 472 KB.
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model LuminaTEModel_ prepared for dynamic VRAM loading. 4986MB Staged. 0 patches attached. Force pre-loaded 105 weights: 472 KB.
+[32m[INFO][0m loaded partially; 1935.57 MB usable, 1813.76 MB loaded, 3163.98 MB offloaded, 121.50 MB buffer reserved, lowvram patches: 0
+[32m[INFO][0m Model AutoencodingEngine prepared for dynamic VRAM loading. 319MB Staged. 0 patches attached. Force pre-loaded 108 weights: 182 KB.
+[32m[INFO][0m [32mPrompt executed in 104.23 seconds[0m
+[2026-10-27T14:39:55Z] ALL DONE

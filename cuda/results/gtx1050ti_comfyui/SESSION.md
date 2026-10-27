@@ -36,6 +36,8 @@ reference with another seed. Images compared pixel for pixel.
 | 4b | 11:20-11:24 | the clone at 7f8a8ac (device check), otherwise as 4a | DF11: the clone's RuntimeError, no CUDA error; the next prompt ran |
 | 5a | 12:53-13:15 | the clone at 6f3d820 (device check), otherwise as 3c | **pass**: 7/7 images equal the reference |
 | 5b | 13:15-13:18 | `e2e_clone.py`, Qwen3-0.6B, clone 6f3d820 | same tokens as 2026-10-26, 28/28 modules, mutant 0/28 |
+| 6a | 2026-10-27 | ComfyUI's dynamic VRAM on (its default), cpu_offload off | DF11/idx8: every unit on the CPU, refused by the test node's guard; no CUDA error |
+| 6b | 2026-10-27 | dynamic VRAM on, cpu_offload on, pin_memory off | **pass**: 7/7 images equal this run's reference |
 
 ## Results (measured)
 
@@ -81,6 +83,20 @@ Run 5 (2026-10-27), the clone with the device check on the paths that must work:
   28/28 modules the same bits, mutant 0/28; 89.08 ms per token official, 83.20 v2 (2026-10-26: 88.49 and 81.55;
   +0.7% and +2.0%). Peak GPU memory 1.108 GB.
 
+Run 6 (2026-10-27, `comfyui_test_run6a.json`, `comfyui_test_run6b.json`), ComfyUI's dynamic VRAM left on (runs 1-5
+had `--disable-dynamic-vram`); the server logs "DynamicVRAM support detected and enabled" (comfy-aimdo 0.6.0):
+
+- The reference changed: pixel hash 97eaa04d... in 6a and 6b (run 3c: c50fc89a...), and the other seed 0b1cdbb6...
+  (3c: 81440915...). The logs show one difference before sampling: the Gemma text encoder ran on the CPU in run 3c
+  ("CLIP/text encoder model load device: cpu") and on `cuda:0` here. Hypothesis: the conditioning differs in its last
+  bits between the two devices, and so does every image; the diffusion model's own load is the same ("loaded
+  partially", about 1.98 GB on the GPU).
+- 6a, cpu_offload off: Extended's loader, with dynamic VRAM, leaves every DF11 unit on the CPU; the test node's guard
+  refused the 6 DF11/idx8 prompts before the clone's own check could ("[weightlab] DFloat11 unit not on a CUDA
+  device", 6 times); no CUDA error; the 3 BF16 prompts ran.
+- 6b, cpu_offload on: pass; DF11 official, v2 and idx8, first run and repeat, equal this run's reference; the other
+  seed differs. Prompt seconds: ref 94.8, official 114.0 / 95.3, v2 94.0 / 91.5, idx8 140.2 / 123.2.
+
 ## Predictions against the results
 
 | prediction | result | |
@@ -100,6 +116,10 @@ Run 5 (2026-10-27), the clone with the device check on the paths that must work:
 | P2 the clone's check: RuntimeError, no CUDA error, the next prompt runs and differs from ref | as predicted | right |
 | Q1 run 5a as 3c: pass, hashes as 3c, no RuntimeError; guard logs 179 units | pass, same hashes, no RuntimeError; 175 log lines | right, except the count: 179 was not a unit count (see the correction above), so that part was ill-founded |
 | Q2 Qwen3-0.6B: same tokens, 28/28, mutant 0/28, tokens as 2026-10-26, ms per token within 10% | all; +0.7% and +2.0% | right |
+| R1 dynamic VRAM comes up under WSL2 | "DynamicVRAM support detected and enabled" | right |
+| R2 the reference keeps run 3c's hash | 97eaa04d..., not c50fc89a... | wrong: the text encoder moved from the CPU to the GPU (hypothesis for the cause, above) |
+| R3 6a: DF11 images equal the reference; if not, a refusal, never an illegal access | units on the CPU, refused; no CUDA error | wrong in its main part; its fallback right |
+| R4 6b as R3 | pass | right |
 
 ## What this says
 
