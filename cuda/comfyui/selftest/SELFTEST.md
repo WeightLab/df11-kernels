@@ -12,6 +12,7 @@ replaced by `if False:`. Output, transcribed from the terminal (weaker evidence 
 | driver `--cases df11_official idx8` | df11_official run, idx8 not run (stopped), compare: "no reference among the cases run" |
 | driver `--cases nope` | exit 1, "unknown cases: ['nope']" |
 | driver `--extended --cases ref df11_extended ref_other_seed` (2026-10-27, a recording server that fails every prompt with a RuntimeError) | 3 cases run in that order, none stopped; df11_extended sent `DFloat11ModelLoaderAdvanced` with the five inputs of Extended 6bb020e |
+| driver `--cpu-offload --offload-blocks 12 --extended --cases df11_v2 df11_extended`, then `--cases df11_v2` (2026-10-27, recording server) | both loaders sent `cpu_offload_blocks` 12 (and cpu_offload true); without the options, 0 and false |
 | driver `--cases df11_extended` without `--extended` | exit 1, "unknown cases: ['df11_extended']" |
 | guard, unit on the CPU | refused (RuntimeError), the inner decode not called; wrapping twice wraps once |
 | guard mutant | not refused, the inner decode called |

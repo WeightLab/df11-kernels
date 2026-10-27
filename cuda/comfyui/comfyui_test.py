@@ -113,6 +113,8 @@ def main():
     ap.add_argument("--vae", required=True)
     ap.add_argument("--cpu-offload", action="store_true")
     ap.add_argument("--no-pin-memory", action="store_true", help="with --cpu-offload: the node's pin_memory off (WSL2)")
+    ap.add_argument("--offload-blocks", type=int, default=0,
+                    help="with --cpu-offload: the node's cpu_offload_blocks (0: every unit offloaded)")
     ap.add_argument("--extended", action="store_true", help="add df11_extended (mingyi456's node, unwrapped)")
     ap.add_argument("--cases", nargs="*", help="run only these cases (names as in the results), in plan order")
     ap.add_argument("--out", required=True)
@@ -122,13 +124,13 @@ def main():
     def df11(name, decoder):
         return {"class_type": "WeightLabDFloat11Loader",
                 "inputs": {"dfloat11_model_name": name, "decoder": decoder, "cpu_offload": a.cpu_offload,
-                           "pin_memory": not a.no_pin_memory}}
+                           "pin_memory": not a.no_pin_memory, "cpu_offload_blocks": a.offload_blocks}}
     plan = [("ref", ref, None), ("df11_official", df11(a.df11, "official"), None), ("df11_v2", df11(a.df11, "v2"), None)]
     if a.idx8:
         plan.append(("idx8", df11(a.idx8, "v2"), None))
     if a.extended:
         plan.append(("df11_extended", {"class_type": "DFloat11ModelLoaderAdvanced", "inputs": {
-            "dfloat11_model_name": a.df11, "cpu_offload": a.cpu_offload, "cpu_offload_blocks": 0,
+            "dfloat11_model_name": a.df11, "cpu_offload": a.cpu_offload, "cpu_offload_blocks": a.offload_blocks,
             "pin_memory": not a.no_pin_memory, "dynamic_vram_compatibility": "custom_ops"}}, None))
     plan += [(k + "_again", ld, s) for k, ld, s in plan] + [("ref_other_seed", ref, 20260930)]
     if a.cases:

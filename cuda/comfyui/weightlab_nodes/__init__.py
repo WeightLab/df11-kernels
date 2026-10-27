@@ -8,7 +8,8 @@
 - WeightLabDFloat11Loader: Extended's DFloat11ModelLoaderAdvanced with the decoder of the WeightLab/dfloat11 clone
   chosen first ("official" decode.ptx or "v2"); an idx8 file (clone branch idx8) decodes with the idx8 kernel
   whatever the choice. pin_memory (with cpu_offload; added 2026-10-26 after run 3b) is the node's own option: under
-  WSL2 pinning fails and CUDA reports it as "out of memory".
+  WSL2 pinning fails and CUDA reports it as "out of memory". cpu_offload_blocks (added 2026-10-27) is passed through:
+  with cpu_offload, only that many units are offloaded (0: all).
 
 Device guard (added 2026-10-26 after run 2's illegal memory access, a diagnostic): the clone's `_decode_unit` is
 wrapped so that each call logs, once per unit, the devices of the unit's tensors, and raises before the launch when
@@ -78,20 +79,21 @@ class WeightLabDFloat11Loader:
             "decoder": (["v2", "official"],),
             "cpu_offload": ("BOOLEAN", {"default": False}),
             "pin_memory": ("BOOLEAN", {"default": True}),
+            "cpu_offload_blocks": ("INT", {"default": 0, "min": 0, "max": 999}),
         }}
 
     RETURN_TYPES = ("MODEL",)
     FUNCTION = "load"
     CATEGORY = "WeightLab"
 
-    def load(self, dfloat11_model_name, decoder, cpu_offload, pin_memory=True):
+    def load(self, dfloat11_model_name, decoder, cpu_offload, pin_memory=True, cpu_offload_blocks=0):
         import nodes
         from dfloat11 import dfloat11 as dfl
         dfl.set_decoder(decoder)
         _guard(dfl)
         print(f"[weightlab] dfloat11 decoder {dfl.get_decoder()}, package {dfl.__file__.rsplit('/', 3)[-3]}", flush=True)
         return nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
-            dfloat11_model_name, cpu_offload, 0, pin_memory, "custom_ops")
+            dfloat11_model_name, cpu_offload, cpu_offload_blocks, pin_memory, "custom_ops")
 
 
 NODE_CLASS_MAPPINGS = {"WeightLabBF16Loader": WeightLabBF16Loader, "WeightLabDFloat11Loader": WeightLabDFloat11Loader}
