@@ -40,6 +40,7 @@ reference with another seed. Images compared pixel for pixel.
 | 6b | 2026-10-27 | dynamic VRAM on, cpu_offload on, pin_memory off | **pass**: 7/7 images equal this run's reference |
 | 7 | 2026-10-27 | as 6b, DF11 v2 only, cpu_offload_blocks 24, 18, 12, 6, 3 | 24 and 18: both prompts equal the reference; 12: the first; 6 and 3: none (units left on the CPU, refused) |
 | 8 | 2026-10-27 | as 7 at cpu_offload_blocks 18, 12, 6, with the test node's memory log | as run 7 at each N; a prompt runs exactly when ComfyUI makes the DF11 load full |
+| 9 | 2026-10-27 | as 8 with the test node's automatic split (cpu_offload_blocks -1) | **pass**: both prompts equal the reference, 16 of 30 units whole each time |
 
 ## Results (measured)
 
@@ -145,6 +146,20 @@ measured.
   So the first prompt is budgeted without the buffer and later ones with it.
 - Peak GPU memory (nvidia-smi, 2 s samples): 3466 MiB (N = 18), 3756 (12), 3531 (6).
 
+Run 9 (2026-10-27, `comfyui_test_run9_bauto.json`, server log of the same name; test node fbceb3f, df11-kernels
+d67e579): as run 8 with cpu_offload_blocks -1. Bytes, measured.
+
+| prompt | budget | reserve (decode buffer missing) | units whole | model_size | full load | outcome |
+|---|---|---|---|---|---|---|
+| 1 | 2,206,282,507 | 174,587,904 | 16 of 30 | 1,926,250,779 | yes | equal, sampler 79 s |
+| 2 | 2,029,597,451 | 0 | 16 of 30 | 1,926,250,779 | yes | equal, 84 s |
+
+- The split leaves 105,443,824 and 103,346,672 bytes of the budget unused (less than one unit's streams); prompt 1's
+  budget equals run 8's at N = 12 and 6, so reporting the all-whole size first got the largest budget seen here.
+- No refusal, no "out of memory", no error line in the server log. Peak GPU memory 3503 MiB (nvidia-smi, 2 s).
+- Speed: 79 and 84 s against 80 and 83 s at N = 18 (run 8): no difference these whole-second, two-prompt timings
+  resolve. On this GPU the gain of the automatic split is that no value has to be found by hand, not speed.
+
 ## Predictions against the results
 
 | prediction | result | |
@@ -176,6 +191,10 @@ measured.
 | T3 model_size falls 100-110 MB per offloaded unit | 116.4 MB per unit (698,250,527 for 6) | wrong: the exponent stream is about 3.9-4.0 bits per weight, not 2.3-3.3 (estimate from the per-unit total) |
 | T4 N = 12: budget above model_size in prompt 1, below in prompt 2, lower in prompt 2 | as predicted (by 176,685,056 bytes) | right |
 | T5 every completed prompt has the reference hash | 3 of 3 | right |
+| U1 both prompts complete with the reference hash; no refusal, no out of memory | as predicted | right |
+| U2 prompt 1: budget 2,206,282,507, reserve 174,587,904, 16 units whole (15-17) | exactly these | right |
+| U3 prompt 2: budget about 176.7 MB lower, reserve 0, same number of units | 176,685,056 lower, 0, 16 | right |
+| U4 sampler time 75-83 s per prompt | 79 and 84 s | wrong by 1 s on prompt 2 (N = 18 gave 83 s in run 8: the spread between prompts is larger than the gain) |
 
 ## What this says
 

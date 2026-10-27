@@ -23,6 +23,9 @@ GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
   node (2026-10-27, run 4a); the clone now refuses such a unit with a RuntimeError that ComfyUI survives (run 4b).
   With ComfyUI's dynamic VRAM (its default) the same holds: cpu_offload is needed on this GPU (run 6); keeping 12 of
   Lumina's 30 units whole on the GPU (cpu_offload_blocks 18) is the most that fitted reliably, about 5% faster (run 7).
+  Why: ComfyUI moves the DF11 model to the GPU only when its budget exceeds the model's size, else no unit at all
+  (run 8). The test node's cpu_offload_blocks -1 chooses the split from that budget at each load: 16 units whole,
+  both prompts equal the reference, no value set by hand (run 9; `comfyui/weightlab_nodes`).
   Sampler times do not separate the decoders here.
 
 - **2026-10-26, NVIDIA GTX 1050 Ti (compute capability 6.1), the author's desktop**
