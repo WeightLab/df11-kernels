@@ -135,3 +135,18 @@ kept (WSL2); 6a with cpu_offload off, 6b with cpu_offload on and pin_memory off.
   path was written for this). Refuted if any case fails; if it fails, it fails with the clone's RuntimeError (a unit
   off the GPU), never with an illegal memory access.
 - R4. 6b: as R3.
+
+## Added 2026-10-27, after run 6, before run 7 (how many units can stay on the GPU: cpu_offload_blocks)
+
+Run 7: as run 6b (dynamic VRAM on, cpu_offload on, pin_memory off, clone 6f3d820), DF11 v2 only (cases df11_v2,
+df11_v2_again), with the node's cpu_offload_blocks N = 24, 18, 12, 6, 3 (N units offloaded, in checkpoint order; the
+other 30 - N kept whole on the GPU), one server per N. Run 6b is N = all (0): v2 94.0 s, then 91.5 s per prompt.
+Each of Lumina's 30 units holds 77,856,768 weights, about 107 MB compressed (11 bits per weight, an estimate from
+DF11's ratio).
+
+- S1. Every prompt that completes has run 6's reference hash (97eaa04d...).
+- S2. Prompt time falls as N falls, but by at most about 10% of run 6b's: per prompt the offloaded streams are copied
+  8 times (8 steps, cond and uncond in one batch), about 3.2 GB each time at N = 30, which at the 6-10 GB/s of PCIe
+  3.0 x16 is 0.3-0.5 s per step, roughly 3-4 s of about 92 s per prompt (an estimate).
+- S3. N = 24 and 18 run; the smallest N that runs is 12 or 18 (30 - N units of about 107 MB, next to the about 2 GB
+  ComfyUI reported usable for the model in run 6); N = 6 and 3 fail with "out of memory" (and the driver stops that N).
