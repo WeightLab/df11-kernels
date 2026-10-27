@@ -1,0 +1,29 @@
+dfloat11 from ~/compression/runs/comfyui/code/dfloat11/dfloat11/dfloat11.py
+Loading DFloat11 safetensors:   0%|          | 0/29 [00:00<?, ?it/s]Loading DFloat11 safetensors:   3%|▎         | 1/29 [00:00<00:03,  9.16it/s]Loading DFloat11 safetensors:  10%|█         | 3/29 [00:00<00:02, 10.49it/s]Loading DFloat11 safetensors:  17%|█▋        | 5/29 [00:00<00:02, 10.74it/s]Loading DFloat11 safetensors:  24%|██▍       | 7/29 [00:00<00:02, 10.86it/s]Loading DFloat11 safetensors:  31%|███       | 9/29 [00:01<00:02,  6.87it/s]Loading DFloat11 safetensors:  34%|███▍      | 10/29 [00:01<00:02,  7.04it/s]Loading DFloat11 safetensors:  38%|███▊      | 11/29 [00:01<00:02,  7.28it/s]Loading DFloat11 safetensors:  41%|████▏     | 12/29 [00:03<00:12,  1.39it/s]Loading DFloat11 safetensors:  45%|████▍     | 13/29 [00:04<00:09,  1.72it/s]Loading DFloat11 safetensors:  48%|████▊     | 14/29 [00:04<00:06,  2.22it/s]Loading DFloat11 safetensors:  55%|█████▌    | 16/29 [00:04<00:03,  3.43it/s]Loading DFloat11 safetensors:  62%|██████▏   | 18/29 [00:04<00:02,  4.65it/s]Loading DFloat11 safetensors:  69%|██████▉   | 20/29 [00:04<00:01,  5.84it/s]Loading DFloat11 safetensors:  76%|███████▌  | 22/29 [00:04<00:01,  6.79it/s]Loading DFloat11 safetensors:  79%|███████▉  | 23/29 [00:04<00:00,  7.11it/s]Loading DFloat11 safetensors:  83%|████████▎ | 24/29 [00:05<00:00,  7.48it/s]Loading DFloat11 safetensors:  86%|████████▌ | 25/29 [00:05<00:00,  7.68it/s]Loading DFloat11 safetensors:  93%|█████████▎| 27/29 [00:05<00:00,  8.09it/s]Loading DFloat11 safetensors:  97%|█████████▋| 28/29 [00:05<00:00,  8.09it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:05<00:00,  5.11it/s]
+Total model size: 1.2229 GB
+Allocated 15728640 bf16 on device cuda:0
+official {"prefill_ms": 555.124744000068, "ms_per_token": 89.07761462992097, "gpu_peak_GB": 1.10815232}
+Loading DFloat11 safetensors:   0%|          | 0/29 [00:00<?, ?it/s]Loading DFloat11 safetensors:  14%|█▍        | 4/29 [00:00<00:00, 39.77it/s]Loading DFloat11 safetensors:  31%|███       | 9/29 [00:00<00:00, 40.73it/s]Loading DFloat11 safetensors:  48%|████▊     | 14/29 [00:00<00:00, 31.28it/s]Loading DFloat11 safetensors:  66%|██████▌   | 19/29 [00:00<00:00, 35.46it/s]Loading DFloat11 safetensors:  83%|████████▎ | 24/29 [00:00<00:00, 38.48it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:00<00:00, 40.74it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:00<00:00, 38.38it/s]
+Total model size: 1.2229 GB
+v2 {"prefill_ms": 564.6457549999013, "ms_per_token": 83.19505460630045, "gpu_peak_GB": 1.108163072, "weights": {"modules": 28, "identical": 28, "mutant_identical": 0}}
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-10-27",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.17.0",
+  "dfloat11": "WeightLab clone (commit in the run's conditions.txt)",
+  "python": "3.12.3"
+ },
+ "prompt_tokens": 512,
+ "new_tokens": 128,
+ "same_tokens": true,
+ "weights": {
+  "modules": 28,
+  "identical": 28,
+  "mutant_identical": 0
+ },
+ "official_ms_per_token": 89.07761462992097,
+ "v2_ms_per_token": 83.19505460630045,
+ "official_over_v2": 1.0707080493120444
+}

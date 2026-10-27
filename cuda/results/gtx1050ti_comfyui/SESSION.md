@@ -34,6 +34,8 @@ reference with another seed. Images compared pixel for pixel.
 | anima1 | 22:23-22:45 | Anima setup (to 22:37), then as 3c | **pass**: 7/7 images equal the reference |
 | 4a | 2026-10-27 11:15-11:20 | official `dfloat11` 0.5.0 (PyPI), mingyi456's node directly, cpu_offload off | DF11: illegal memory access, as run 2 |
 | 4b | 11:20-11:24 | the clone at 7f8a8ac (device check), otherwise as 4a | DF11: the clone's RuntimeError, no CUDA error; the next prompt ran |
+| 5a | 12:53-13:15 | the clone at 6f3d820 (device check), otherwise as 3c | **pass**: 7/7 images equal the reference |
+| 5b | 13:15-13:18 | `e2e_clone.py`, Qwen3-0.6B, clone 6f3d820 | same tokens as 2026-10-26, 28/28 modules, mutant 0/28 |
 
 ## Results (measured)
 
@@ -41,6 +43,9 @@ ComfyUI, run 3c (Lumina, `comfyui_test_run3c.json`) and anima1 (`comfyui_test_an
 image, first run and repeat, has the pixel hash of the BF16 reference (0 pixels differ); the other seed differs in
 262,137 of 262,144 pixels in both; the sampler executed in every prompt. The device guard logged 179 (Lumina) and 216
 (Anima) decoded units, all with tables on `cuda:0` and the two streams offloaded; no error in either server log.
+(Corrected 2026-10-27: 179 and 216 are the guard's log lines, not distinct units. The guard keys a unit by `id()`,
+and a unit of a reloaded model can get the address of a freed one from the previous load, so it is not logged
+again: each of run 3c's six DF11/idx8 loads logged 29 or 30 of Lumina's 30 units.)
 
 Sampler time for 8 steps (tqdm totals in `comfyui_server_*.log`, whole seconds):
 
@@ -67,6 +72,15 @@ reference and the other seed:
   output_positions cpu, gaps cpu. ..."; no "CUDA error" in the server log. ref_other_seed ran after it, with the
   pixel hash of run 3c's other seed (81440915...), different from the reference's (c50fc89a..., also in 4a and 4b).
 
+Run 5 (2026-10-27), the clone with the device check on the paths that must work:
+
+- 5a (`comfyui_test_run5.json`): pass; all 7 DF11 and idx8 images and repeats with the reference's pixel hash
+  (c50fc89a...), the other seed with run 3c's (81440915...); no "not on one CUDA device" in the server log; the guard
+  logged 175 lines, all with tables on `cuda:0` (28 to 30 per load, as explained above).
+- 5b (`e2e_clone_qwen3-0.6b_run5.json`): same 128 tokens with official and v2, equal to those of 2026-10-26 for both;
+  28/28 modules the same bits, mutant 0/28; 89.08 ms per token official, 83.20 v2 (2026-10-26: 88.49 and 81.55;
+  +0.7% and +2.0%). Peak GPU memory 1.108 GB.
+
 ## Predictions against the results
 
 | prediction | result | |
@@ -84,6 +98,8 @@ reference and the other seed:
 | N3 Anima v2 within 5% of official | 29 vs 33 s, then 32 vs 33 s | undecided, as C3 |
 | P1 official 0.5.0 in mingyi456's node, no cpu_offload: loads, then illegal memory access after "Allocated ... on device cpu" | as predicted | right |
 | P2 the clone's check: RuntimeError, no CUDA error, the next prompt runs and differs from ref | as predicted | right |
+| Q1 run 5a as 3c: pass, hashes as 3c, no RuntimeError; guard logs 179 units | pass, same hashes, no RuntimeError; 175 log lines | right, except the count: 179 was not a unit count (see the correction above), so that part was ill-founded |
+| Q2 Qwen3-0.6B: same tokens, 28/28, mutant 0/28, tokens as 2026-10-26, ms per token within 10% | all; +0.7% and +2.0% | right |
 
 ## What this says
 
