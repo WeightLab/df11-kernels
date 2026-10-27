@@ -118,3 +118,20 @@ Run 4b exercised only the refusal. Run 5 repeats on the GPU what passed before t
   equal those of 2026-10-26 (`../gtx1050ti/e2e_clone_qwen3-0.6b.json`); ms per token within 10% of that run's
   (88.49 official, 81.55 v2): the check adds a few Python attribute reads per unit, small against about 3 ms per
   unit of decode and matmul at this size (an estimate).
+
+## Added 2026-10-27, after run 5, before run 6 (ComfyUI's dynamic VRAM, its default)
+
+Runs 1-5 started ComfyUI with `--disable-dynamic-vram`. Without it, ComfyUI (cdf272f3) uses comfy-aimdo (0.6.0
+installed) to place weights on demand, and Extended's loader then builds the model with its `custom_ops`
+(`dynamic_vram_compatibility`, the value our test node passes) and does not move it to the offload device first.
+This is the setting most users of the node meet. Run 6: Lumina, all 9 cases, clone 6f3d820, `--disable-pinned-memory`
+kept (WSL2); 6a with cpu_offload off, 6b with cpu_offload on and pin_memory off.
+
+- R1. Dynamic VRAM comes up under WSL2: the server log has no "No working comfy-aimdo install detected" and no
+  "Dynamic vram disabled" line.
+- R2. The BF16 reference has run 3c's pixel hash (c50fc89a...): dynamic VRAM changes where weights live, not the
+  arithmetic (a hypothesis; if the hash differs, the DF11 cases are compared with this run's own reference).
+- R3. 6a: every DF11 and idx8 image and repeat equals the reference, the other seed differs (Extended's dynamic-VRAM
+  path was written for this). Refuted if any case fails; if it fails, it fails with the clone's RuntimeError (a unit
+  off the GPU), never with an illegal memory access.
+- R4. 6b: as R3.
