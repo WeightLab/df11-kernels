@@ -38,6 +38,7 @@ reference with another seed. Images compared pixel for pixel.
 | 5b | 13:15-13:18 | `e2e_clone.py`, Qwen3-0.6B, clone 6f3d820 | same tokens as 2026-10-26, 28/28 modules, mutant 0/28 |
 | 6a | 2026-10-27 | ComfyUI's dynamic VRAM on (its default), cpu_offload off | DF11/idx8: every unit on the CPU, refused by the test node's guard; no CUDA error |
 | 6b | 2026-10-27 | dynamic VRAM on, cpu_offload on, pin_memory off | **pass**: 7/7 images equal this run's reference |
+| 7 | 2026-10-27 | as 6b, DF11 v2 only, cpu_offload_blocks 24, 18, 12, 6, 3 | 24 and 18: both prompts equal the reference; 12: the first; 6 and 3: none (units left on the CPU, refused) |
 
 ## Results (measured)
 
@@ -97,6 +98,26 @@ had `--disable-dynamic-vram`); the server logs "DynamicVRAM support detected and
 - 6b, cpu_offload on: pass; DF11 official, v2 and idx8, first run and repeat, equal this run's reference; the other
   seed differs. Prompt seconds: ref 94.8, official 114.0 / 95.3, v2 94.0 / 91.5, idx8 140.2 / 123.2.
 
+Run 7 (2026-10-27, `comfyui_test_run7_b<N>.json`, server logs and GPU monitors of the same names): as 6b, DF11 v2
+only, two prompts per N, the node's cpu_offload_blocks N (N units offloaded, the other 30 - N whole on the GPU).
+Sampler time is tqdm's total for 8 steps (whole seconds); 6b is N = all.
+
+| N offloaded | units whole on the GPU | prompt 1 | prompt 2 | sampler s (1 / 2) | peak GPU memory MiB |
+|---|---|---|---|---|---|
+| all (6b) | 0 | equal | equal | 84 / 84 | 3733 (whole run 6b) |
+| 24 | 6 | equal | equal | 84 / 82 | 3642 |
+| 18 | 12 | equal | equal | 80 / 80 | 3721 |
+| 12 | 18 | equal | refused | 79 / - | 3407 |
+| 6 | 24 | refused | refused | - | 3407 |
+| 3 | 27 | refused | refused | - | 3279 |
+
+"equal": the reference's pixel hash (97eaa04d...); "refused": the test node's guard found the DF11 units entirely on
+the CPU (`luts` on the CPU) and raised before any launch, as in 6a; no "out of memory" and no CUDA error in any log.
+When the units that stay whole do not fit, the model is not loaded to the GPU at all (as without cpu_offload), rather
+than failing for memory. N = 12 fitted once and not after the first prompt (hypothesis: memory held after the first
+prompt changed ComfyUI's estimate). Keeping 12 units whole on the GPU (N = 18) saved 4 s of 84 per prompt (about
+5%).
+
 ## Predictions against the results
 
 | prediction | result | |
@@ -120,6 +141,9 @@ had `--disable-dynamic-vram`); the server logs "DynamicVRAM support detected and
 | R2 the reference keeps run 3c's hash | 97eaa04d..., not c50fc89a... | wrong: the text encoder moved from the CPU to the GPU (hypothesis for the cause, above) |
 | R3 6a: DF11 images equal the reference; if not, a refusal, never an illegal access | units on the CPU, refused; no CUDA error | wrong in its main part; its fallback right |
 | R4 6b as R3 | pass | right |
+| S1 every completed prompt has run 6's reference hash | 7 of 7 completed prompts | right |
+| S2 time falls as N falls, by at most about 10% (estimate 3-4 s of 92) | 84 to 80 s of sampler time (about 5%) | right |
+| S3 24 and 18 run; smallest N that runs 12 or 18; 6 and 3 fail with out of memory | 24, 18 run; 12 once; 6 and 3 fail, by units left on the CPU, not out of memory | right on which N run; wrong on how the others fail |
 
 ## What this says
 

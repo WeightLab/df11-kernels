@@ -1,0 +1,160 @@
+[32m[INFO][0m setup plugin alembic.autogenerate.schemas
+[32m[INFO][0m setup plugin alembic.autogenerate.tables
+[32m[INFO][0m setup plugin alembic.autogenerate.types
+[32m[INFO][0m setup plugin alembic.autogenerate.constraints
+[32m[INFO][0m setup plugin alembic.autogenerate.defaults
+[32m[INFO][0m setup plugin alembic.autogenerate.comments
+[32m[INFO][0m setup plugin alembic.ext.checkconstraint_byname
+[1m[33m[WARNING][0m WARNING: You need pytorch with cu130 or higher to use optimized CUDA operations.
+WARNING WARNING WARNING
+If you are on nvidia 20 series and above it is required that you update your pytorch to cu130 or higher.
+
+[32m[INFO][0m Found comfy_kitchen backend cuda: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'closest_point_on_mesh', 'connected_components', 'convrot_w4a4_linear', 'delaunay3d', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'edge_collapse_checks', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'mesh_bvh', 'min_cut', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend ascend: {'available': False, 'disabled': False, 'unavailable_reason': "torch-npu is not installed: No module named 'torch_npu'", 'capabilities': []}
+[32m[INFO][0m Found comfy_kitchen backend eager: {'available': True, 'disabled': False, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'convrot_w4a4_linear', 'dequantize_convrot_w4a4_weight', 'dequantize_int8_convrot_weight', 'dequantize_int8_convrot_weight_dtype', 'dequantize_int8_embedding', 'dequantize_int8_simple', 'dequantize_int8_simple_dtype', 'dequantize_mxfp8', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'dequantize_w4a8_int8_weight', 'fp16_conv3d', 'fp16_conv3d_out', 'fp16_linear', 'gemv_awq_w4a16', 'group_norm_silu_pad3d', 'group_norm_silu_pad3d_out', 'group_norm_stats3d', 'int8_linear', 'int8_linear_modulated', 'int8_linear_rms_modulated', 'na3d', 'prepare_int4_weight_for_int8_linear', 'quantize_and_rotate_rowwise', 'quantize_convrot_w4a4_weight', 'quantize_int8_convrot_weight', 'quantize_int8_rowwise', 'quantize_int8_tensorwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'quantize_svdquant_w4a4', 'quantize_w4a8_int8_weight', 'rms_adaln', 'rms_gated_residual', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'rotate_int8_convrot_weight', 'scaled_mm_mxfp8', 'scaled_mm_nvfp4', 'scaled_mm_svdquant_w4a4', 'sol_attn', 'stochastic_rounding_fp8', 'w4a8_int8_linear', 'w4a8_packed_linear']}
+[32m[INFO][0m Found comfy_kitchen backend triton: {'available': True, 'disabled': True, 'unavailable_reason': None, 'capabilities': ['adaln', 'apply_rope', 'apply_rope1', 'apply_rope1_', 'apply_rope_', 'apply_rope_split_half', 'apply_rope_split_half1', 'apply_rope_split_half1_', 'apply_rope_split_half_', 'dequantize_nvfp4', 'dequantize_per_tensor_fp8', 'int8_linear', 'na3d', 'quantize_and_rotate_rowwise', 'quantize_int8_rowwise', 'quantize_mxfp8', 'quantize_nvfp4', 'quantize_per_tensor_fp8', 'rms_adaln', 'rms_rope', 'rms_rope1', 'rms_rope1_', 'rms_rope_', 'rms_rope_split_half', 'rms_rope_split_half1', 'rms_rope_split_half1_', 'rms_rope_split_half_', 'w4a8_int8_linear']}
+[32m[INFO][0m Found comfy_kitchen backend hip: {'available': False, 'disabled': False, 'unavailable_reason': 'PyTorch ROCm/HIP runtime not available', 'capabilities': []}
+[32m[INFO][0m Checkpoint files will always be loaded safely.
+[32m[INFO][0m Total VRAM 4096 MB, total RAM 24037 MB
+[32m[INFO][0m pytorch version: 2.14.1+cu126
+[32m[INFO][0m Set vram state to: NORMAL_VRAM
+[32m[INFO][0m Device: cuda:0 NVIDIA GeForce GTX 1050 Ti : cudaMallocAsync
+[32m[INFO][0m Using async weight offloading with 2 streams
+[32m[INFO][0m Using pytorch attention
+[32m[INFO][0m aimdo: /project/src/control.c:283:INFO:comfy-aimdo inited for GPU: NVIDIA GeForce GTX 1050 Ti (VRAM: 4095 MB)
+[32m[INFO][0m DynamicVRAM support detected and enabled
+[32m[INFO][0m Python version: 3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]
+[32m[INFO][0m ComfyUI version: 0.42.0
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-kitchen version: 0.2.40
+[32m[INFO][0m comfyui-frontend-package version: 1.57.1
+[32m[INFO][0m comfyui-workflow-templates version: 0.11.96
+[32m[INFO][0m comfyui-embedded-docs version: 0.5.14
+[32m[INFO][0m comfy-aimdo version: 0.6.0
+[32m[INFO][0m comfy-kitchen version: 0.2.40
+[32m[INFO][0m [Prompt Server] web root: ~/compression/runs/comfyui/cvenv/lib/python3.12/site-packages/comfyui_frontend_package/static
+[32m[INFO][0m Asset seeder disabled
+[32m[INFO][0m No OpenGL_accelerate module loaded: No module named 'OpenGL_accelerate'
+[32m[INFO][0m 
+Import times for custom nodes:
+[32m[INFO][0m    0.0 seconds: ~/compression/runs/comfyui/ComfyUI/custom_nodes/websocket_image_save.py
+[32m[INFO][0m    0.0 seconds: ~/compression/runs/comfyui/ComfyUI/custom_nodes/weightlab_nodes
+[32m[INFO][0m    0.2 seconds: ~/compression/runs/comfyui/ComfyUI/custom_nodes/ComfyUI-DFloat11-Extended
+[32m[INFO][0m 
+[32m[INFO][0m Disabling intermediate node cache.
+[32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii for more information.
+[32m[INFO][0m Starting server
+
+[32m[INFO][0m To see the GUI go to: http://127.0.0.1:8188
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m Model LuminaTEModel_ prepared for dynamic VRAM loading. 4986MB Staged. 0 patches attached. Force pre-loaded 105 weights: 472 KB.
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model LuminaTEModel_ prepared for dynamic VRAM loading. 4986MB Staged. 0 patches attached. Force pre-loaded 105 weights: 472 KB.
+[weightlab] dfloat11 decoder v2, package dfloat11
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+Loading DFloat11 safetensors (offloaded to CPU):   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors (offloaded to CPU): 100%|██████████| 1/1 [00:01<00:00,  1.21s/it]Loading DFloat11 safetensors (offloaded to CPU): 100%|██████████| 1/1 [00:01<00:00,  1.21s/it]
+DFloat11: 1 checkpoint tensor(s) not used by NextDiT (every model weight is loaded): norm_final.weight
+[32m[INFO][0m [DF11] Unsupported df11_type for LoRA: Lumina2
+[32m[INFO][0m Requested to load Lumina2
+[32m[INFO][0m [DF11] Patches changed, clearing LoRA hooks and resetting weights
+[32m[INFO][0m [DF11] Load complete. LoRA hooks: 0, has_patches: False
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ][weightlab] unit 1: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+Allocated 77856768 bf16 on device cuda:0
+[weightlab] unit 2: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 3: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+Allocated 87293952 bf16 on device cuda:0
+[weightlab] unit 4: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 5: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 6: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 7: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 8: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 9: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 10: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 11: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 12: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 13: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 14: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 15: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 16: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 17: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 18: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 19: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 20: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 21: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 22: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 23: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 24: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 25: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 26: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 27: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 28: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 29: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 30: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+  0%|          | 0/8 [00:09<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:09<01:03,  9.08s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:18<01:03,  9.08s/it]                                    25%|██▌       | 2/8 [00:18<00:56,  9.34s/it] 38%|███▊      | 3/8 [00:30<01:00, 12.10s/it] 50%|█████     | 4/8 [00:40<00:38,  9.54s/it] 62%|██████▎   | 5/8 [00:49<00:28,  9.40s/it] 75%|███████▌  | 6/8 [00:59<00:18,  9.37s/it] 88%|████████▊ | 7/8 [01:11<00:12, 12.28s/it]100%|██████████| 8/8 [01:20<00:00,  9.38s/it]100%|██████████| 8/8 [01:20<00:00, 10.09s/it]
+[32m[INFO][0m Requested to load AutoencodingEngine
+[32m[INFO][0m Model AutoencodingEngine prepared for dynamic VRAM loading. 319MB Staged. 0 patches attached. Force pre-loaded 108 weights: 182 KB.
+[32m[INFO][0m [32mPrompt executed in 84.79 seconds[0m
+[32m[INFO][0m ComfyUI is developed by Comfy Org. We also offer commercial products to deploy ComfyUI as scalable cloud endpoints. Visit platform.comfy.org/ascii-job for more information.
+[32m[INFO][0m got prompt
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/vae/ae.safetensors']
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m Using pytorch attention in VAE
+[32m[INFO][0m VAE load device: cuda:0, offload device: cpu, dtype: torch.float32
+[32m[INFO][0m Model storage policy: fast_disk=False paths=['~/compression/runs/comfyui/ComfyUI/models/text_encoders/gemma_2_2b_fp16.safetensors']
+[32m[INFO][0m CLIP/text encoder model load device: cuda:0, offload device: cpu, current: cpu, dtype: torch.float16
+[32m[INFO][0m Requested to load LuminaTEModel_
+[32m[INFO][0m Model LuminaTEModel_ prepared for dynamic VRAM loading. 4986MB Staged. 0 patches attached. Force pre-loaded 105 weights: 472 KB.
+[32m[INFO][0m 0 models unloaded.
+[32m[INFO][0m Model LuminaTEModel_ prepared for dynamic VRAM loading. 4986MB Staged. 0 patches attached. Force pre-loaded 105 weights: 472 KB.
+[weightlab] dfloat11 decoder v2, package dfloat11
+[32m[INFO][0m model weight dtype torch.bfloat16, manual cast: torch.bfloat16
+[32m[INFO][0m model_type FLOW
+Loading DFloat11 safetensors (offloaded to CPU):   0%|          | 0/1 [00:00<?, ?it/s]Loading DFloat11 safetensors (offloaded to CPU): 100%|██████████| 1/1 [00:01<00:00,  1.21s/it]Loading DFloat11 safetensors (offloaded to CPU): 100%|██████████| 1/1 [00:01<00:00,  1.21s/it]
+DFloat11: 1 checkpoint tensor(s) not used by NextDiT (every model weight is loaded): norm_final.weight
+[32m[INFO][0m [DF11] Unsupported df11_type for LoRA: Lumina2
+[32m[INFO][0m Requested to load Lumina2
+[32m[INFO][0m [DF11] Patches changed, clearing LoRA hooks and resetting weights
+[32m[INFO][0m [DF11] Load complete. LoRA hooks: 0, has_patches: False
+  0%|          | 0/8 [00:00<?, ?it/s]  0%|          | 0/8 [00:00<?, ?it/s,   Model Initializing ...  ][weightlab] unit 31: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 32: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 33: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 34: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 35: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 36: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 37: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 38: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 39: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 40: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 41: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 42: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 43: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 44: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 45: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 46: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 47: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 48: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 49: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 50: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 51: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 52: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 53: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 54: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 55: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 56: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 57: {'luts': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded ['encoded_exponent', 'sign_mantissa']
+[weightlab] unit 58: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 59: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+[weightlab] unit 60: {'luts': 'cuda:0', 'encoded_exponent': 'cuda:0', 'sign_mantissa': 'cuda:0', 'output_positions': 'cuda:0', 'gaps': 'cuda:0'} offloaded []
+  0%|          | 0/8 [00:11<?, ?it/s,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:11<01:22, 11.79s/it,  Model Initialization complete!  ] 12%|█▎        | 1/8 [00:18<01:22, 11.79s/it]                                    25%|██▌       | 2/8 [00:18<00:56,  9.44s/it] 38%|███▊      | 3/8 [00:28<00:46,  9.39s/it] 50%|█████     | 4/8 [00:40<00:47, 11.95s/it] 62%|██████▎   | 5/8 [00:49<00:29,  9.72s/it] 75%|███████▌  | 6/8 [00:59<00:18,  9.42s/it] 88%|████████▊ | 7/8 [01:08<00:09,  9.42s/it]100%|██████████| 8/8 [01:20<00:00, 12.23s/it]100%|██████████| 8/8 [01:20<00:00, 10.12s/it]
+[32m[INFO][0m Potential memory leak detected with model Lumina2, doing a full garbage collect, for maximum performance avoid circular references in the model code.
+[32m[INFO][0m Requested to load AutoencodingEngine
+[32m[INFO][0m Model AutoencodingEngine prepared for dynamic VRAM loading. 319MB Staged. 0 patches attached. Force pre-loaded 108 weights: 182 KB.
+[32m[INFO][0m [32mPrompt executed in 82.05 seconds[0m
