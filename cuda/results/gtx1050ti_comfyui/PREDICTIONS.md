@@ -85,3 +85,22 @@ CLIP type of mingyi456's Anima workflow, seed 20260929. Run as run 3c: cpu_offlo
   reproduce it pixel for pixel; repeats equal their first run; the other seed differs; the device guard passes every
   unit.
 - N3. Sampler time of DF11 v2 within 5% of the official kernel's (as C3).
+
+## Added 2026-10-27, before run 4 (the official `dfloat11` package, and the clone's device check)
+
+Run 2's illegal memory access came from the clone's `_decode_unit`, which LeanModels' `dfloat11` 0.5.0 shares: the
+output buffer is allocated on `module.luts.device` and the kernel launched without checking that device. The clone
+(WeightLab/dfloat11 7f8a8ac, main, 2026-10-27) now checks it (`_check_on_gpu`, tests/test_device.py, CPU only so far).
+Run 4 goes through mingyi456's own DFloat11ModelLoaderAdvanced (`comfyui_test.py --extended`, case df11_extended; no
+test-node wrapper, no guard), Lumina-Image-2.0, cpu_offload off, `--disable-pinned-memory`, cases ref, df11_extended,
+ref_other_seed.
+
+- P1. Run 4a, the official package: `dfloat11` 0.5.0 from PyPI (wheel sha256 85e83fbeeb086549..., installed alone
+  into a folder put first on PYTHONPATH). It loads Lumina's DF11 file (0.5.0 prints "Cannot find module path" for
+  `norm_final.weight` and goes on), then df11_extended fails in the first sampler step with a CUDA error (an illegal
+  memory access, as run 2), after an "Allocated ... bf16 on device cpu" line; the driver stops there. If it runs to an
+  image instead, 0.5.0 places the model differently from the clone in this node, and run 2's cause is the clone's
+  alone.
+- P2. Run 4b, the clone at 7f8a8ac: df11_extended fails with the clone's RuntimeError ("DFloat11 unit not on one
+  CUDA device", `luts cpu`), with no CUDA error in the server log; the worker survives, so ref_other_seed runs after it
+  and its image differs from ref's.
