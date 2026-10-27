@@ -39,6 +39,7 @@ reference with another seed. Images compared pixel for pixel.
 | 6a | 2026-10-27 | ComfyUI's dynamic VRAM on (its default), cpu_offload off | DF11/idx8: every unit on the CPU, refused by the test node's guard; no CUDA error |
 | 6b | 2026-10-27 | dynamic VRAM on, cpu_offload on, pin_memory off | **pass**: 7/7 images equal this run's reference |
 | 7 | 2026-10-27 | as 6b, DF11 v2 only, cpu_offload_blocks 24, 18, 12, 6, 3 | 24 and 18: both prompts equal the reference; 12: the first; 6 and 3: none (units left on the CPU, refused) |
+| 8 | 2026-10-27 | as 7 at cpu_offload_blocks 18, 12, 6, with the test node's memory log | as run 7 at each N; a prompt runs exactly when ComfyUI makes the DF11 load full |
 
 ## Results (measured)
 
@@ -118,6 +119,32 @@ than failing for memory. N = 12 fitted once and not after the first prompt (hypo
 prompt changed ComfyUI's estimate). Keeping 12 units whole on the GPU (N = 18) saved 4 s of 84 per prompt (about
 5%).
 
+Run 8 (2026-10-27, `comfyui_test_run8_b<N>.json`, server logs of the same names, lines `[weightlab] mem`; test node
+943e06f, df11-kernels 5352d21): run 7 repeated at N = 18, 12, 6 with the node's memory log. All numbers in bytes,
+measured.
+
+| N offloaded | model_size | prompt | budget (used + extra) | full load | units' tables on CUDA | outcome |
+|---|---|---|---|---|---|---|
+| 18 | 1,489,082,316 | 1 | 1,668,927,755 | yes | 30 of 30 | equal, sampler 80 s |
+| 18 | | 2 | 1,827,787,019 | yes | 30 of 30 | equal, 83 s |
+| 12 | 2,187,332,843 | 1 | 2,206,282,507 | yes | 30 of 30 | equal, 79 s |
+| 12 | | 2 | 2,029,597,451 | no | 0 of 30 | refused |
+| 6 | 2,883,532,103 | 1 | 2,206,282,507 | no | 0 of 30 | refused |
+| 6 | | 2 | 2,197,185,239 | no | 0 of 30 | refused |
+
+- The mechanism: ComfyUI's budget is the free memory less a fixed 1,278,423,860 (0.8 GiB + 400 MiB,
+  `minimum_inference_memory`; the difference free - extra in all six calls). When `used + extra` exceeds model_size,
+  the load is full and every unit goes to the GPU; otherwise Extended's partial load moves none of the units (they
+  sit in modules its `_load_list` skips), the model stays on the CPU and the clone's check refuses it.
+- model_size is the other weights (18,573,344), the rest of the unit modules (69,672,348) and the streams of the
+  units kept whole: 116.4-116.7 MB per whole unit on average (1,400,836,624 for 12, 2,099,087,151 for 18,
+  2,795,286,411 for 24).
+- N = 12: prompt 1 fitted by 18,949,664 bytes. Before prompt 2 the free memory was 176,685,056 lower, about the
+  clone's decode buffer (87,293,952 bf16 = 174,587,904 bytes, the largest unit, logged "Allocated" in prompt 1),
+  which `TensorManager` keeps between prompts (hypothesis for the cause: the drop exceeds it by exactly 2,097,152, 2 MiB).
+  So the first prompt is budgeted without the buffer and later ones with it.
+- Peak GPU memory (nvidia-smi, 2 s samples): 3466 MiB (N = 18), 3756 (12), 3531 (6).
+
 ## Predictions against the results
 
 | prediction | result | |
@@ -144,6 +171,11 @@ prompt changed ComfyUI's estimate). Keeping 12 units whole on the GPU (N = 18) s
 | S1 every completed prompt has run 6's reference hash | 5 of 5 completed prompts | right |
 | S2 time falls as N falls, by at most about 10% (estimate 3-4 s of 92) | 84 to 80 s of sampler time (about 5%) | right |
 | S3 24 and 18 run; smallest N that runs 12 or 18; 6 and 3 fail with out of memory | 24, 18 run; 12 once; 6 and 3 fail, by units left on the CPU, not out of memory | right on which N run; wrong on how the others fail |
+| T1 a completed prompt had a full load; a refused one a partial load, with no unit's tables on CUDA | 3 of 3 and 3 of 3 | right |
+| T2 full_load exactly when `used + extra > model_size` | 6 of 6 calls | right |
+| T3 model_size falls 100-110 MB per offloaded unit | 116.4 MB per unit (698,250,527 for 6) | wrong: the exponent stream is about 3.9-4.0 bits per weight, not 2.3-3.3 (estimate from the per-unit total) |
+| T4 N = 12: budget above model_size in prompt 1, below in prompt 2, lower in prompt 2 | as predicted (by 176,685,056 bytes) | right |
+| T5 every completed prompt has the reference hash | 3 of 3 | right |
 
 ## What this says
 

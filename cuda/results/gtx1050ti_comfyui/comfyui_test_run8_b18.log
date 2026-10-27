@@ -1,0 +1,9 @@
+df11_v2 {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "df11_v2_00001_.png", "seconds": 190.9, "pixels_sha256": "97eaa04d9b2ffda6d8d3d6c9beb3fe4a225aaf01f7fa3de039173e4a9cc822a6", "shape": [512, 512, 3], "mean": 205.04745737711588}
+df11_v2_again {"ok": true, "sampler_executed": true, "cached_nodes": [], "file": "df11_v2_again_00001_.png", "seconds": 87.4, "pixels_sha256": "97eaa04d9b2ffda6d8d3d6c9beb3fe4a225aaf01f7fa3de039173e4a9cc822a6", "shape": [512, 512, 3], "mean": 205.04745737711588}
+{
+ "model": "lumina",
+ "not_run": [],
+ "stopped": null,
+ "compare": "no reference among the cases run: nothing compared",
+ "pass": false
+}
