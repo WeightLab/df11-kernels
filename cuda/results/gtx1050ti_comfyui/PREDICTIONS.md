@@ -150,3 +150,22 @@ DF11's ratio).
   3.0 x16 is 0.3-0.5 s per step, roughly 3-4 s of about 92 s per prompt (an estimate).
 - S3. N = 24 and 18 run; the smallest N that runs is 12 or 18 (30 - N units of about 107 MB, next to the about 2 GB
   ComfyUI reported usable for the model in run 6); N = 6 and 3 fail with "out of memory" (and the driver stops that N).
+
+## Added 2026-10-27, after run 7, before run 8 (why too few offloaded units leave the model on the CPU)
+
+Reading ComfyUI (cdf272f3) and Extended: `load_models_gpu` gives the DF11 model patcher a budget, the free memory less
+`minimum_memory_required` (model_management.py:1025); `partially_load` makes the load full only when
+`used + extra > model_size()` (model_patcher.py:1296); otherwise Extended's `load` moves only the modules of
+`_load_list` that fit, and that list skips modules whose children hold parameters (dfloat11_custom.py:160-165), which
+is where a unit's tensors are registered. Run 8 repeats run 7 at N = 18, 12, 6 (two prompts each, DF11 v2) with the
+test node's memory log (node commit after a34e2b6), which changes nothing.
+
+- T1. Each prompt that completes had a full load, and each refused prompt had a partial one, after which no unit's
+  tables are on CUDA (0 of 30 or more).
+- T2. In every logged call, full_load is True exactly when `used + extra > model_size`.
+- T3. model_size falls by 100-110 MB per unit offloaded (its two streams: 77,856,768 bytes of sign_mantissa, plus
+  the exponent stream at 2.3-3.3 bits per weight, an estimate), so by 0.60-0.66 GB from N = 12 to N = 18 and again from
+  6 to 12.
+- T4. At N = 12 the budget (`used + extra`) is above model_size in prompt 1 and below it in prompt 2, and lower in
+  prompt 2 than in prompt 1 (run 7's hypothesis: memory held after the first prompt).
+- T5. Every completed prompt has run 6's reference hash (97eaa04d...).
