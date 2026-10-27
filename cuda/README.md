@@ -19,7 +19,9 @@ GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
   and Anima Turbo v1.1, 512 x 512, 8 steps: DF11 with the official kernel, DF11 with v2 and idx8 each give the
   BF16 reference image pixel for pixel (first run and repeat; another seed differs). Only with the node's
   cpu_offload: without it, on this 4 GiB GPU, ComfyUI left the units on the CPU and the clone launched the
-  kernel with host pointers (illegal memory access). Sampler times do not separate the decoders here.
+  kernel with host pointers (illegal memory access). The official `dfloat11` 0.5.0 fails the same way in that
+  node (2026-10-27, run 4a); the clone now refuses such a unit with a RuntimeError that ComfyUI survives (run 4b).
+  Sampler times do not separate the decoders here.
 
 - **2026-10-26, NVIDIA GTX 1050 Ti (compute capability 6.1), the author's desktop**
   (`results/gtx1050ti/SESSION.md`): first run below compute capability 8.0 and first GPU run

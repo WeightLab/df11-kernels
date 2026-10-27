@@ -32,6 +32,8 @@ reference with another seed. Images compared pixel for pixel.
 | 3b | 21:56-22:00 | cpu_offload on, pin_memory on | BF16 ran; DF11 load failed, "out of memory" in `pin_memory()` |
 | 3c | 22:02-22:23 | cpu_offload on, pin_memory off | **pass**: 7/7 images equal the reference |
 | anima1 | 22:23-22:45 | Anima setup (to 22:37), then as 3c | **pass**: 7/7 images equal the reference |
+| 4a | 2026-10-27 11:15-11:20 | official `dfloat11` 0.5.0 (PyPI), mingyi456's node directly, cpu_offload off | DF11: illegal memory access, as run 2 |
+| 4b | 11:20-11:24 | the clone at 7f8a8ac (device check), otherwise as 4a | DF11: the clone's RuntimeError, no CUDA error; the next prompt ran |
 
 ## Results (measured)
 
@@ -52,6 +54,19 @@ Kernels alone on Lumina's units (CUDA_LAUNCH_BLOCKING=1, SM clock 1657-1708 MHz,
 175.33 ms (official / v2 = 1.82), idx8 240.56 ms; all bit for bit against the BF16 file; the idx8 minlen mutant
 differs on all 30 units.
 
+Run 4 (2026-10-27; `comfyui_test_run4a.json`, `comfyui_test_run4b.json`, server logs of the same names), Lumina,
+case df11_extended (mingyi456's DFloat11ModelLoaderAdvanced, no test-node wrapper), cpu_offload off, between the
+reference and the other seed:
+
+- 4a, `dfloat11` 0.5.0 from PyPI (wheel sha256 85e83fbeeb086549..., `run.log`; installed alone, first on PYTHONPATH,
+  no other `dfloat11` in the venv): the model loaded ("Cannot find module path for norm_final.weight", once), then
+  the first sampler step logged "Allocated 77856768 bf16 on device cpu" and failed with "CUDA error: an illegal
+  memory access was encountered" (torch.AcceleratorError in KSampler). The driver stopped; ref_other_seed not run.
+- 4b, the clone at 7f8a8ac: the model loaded (`norm_final.weight` reported as unused), and the first decode raised
+  "RuntimeError: DFloat11 unit not on one CUDA device: luts cpu, encoded_exponent cpu, sign_mantissa cpu,
+  output_positions cpu, gaps cpu. ..."; no "CUDA error" in the server log. ref_other_seed ran after it, with the
+  pixel hash of run 3c's other seed (81440915...), different from the reference's (c50fc89a..., also in 4a and 4b).
+
 ## Predictions against the results
 
 | prediction | result | |
@@ -67,14 +82,19 @@ differs on all 30 units.
 | N1 Anima DF11 file equals mingyi456's release | same sha256 | right |
 | N2 Anima as C1/C2 | all 7 equal, other seed differs | right |
 | N3 Anima v2 within 5% of official | 29 vs 33 s, then 32 vs 33 s | undecided, as C3 |
+| P1 official 0.5.0 in mingyi456's node, no cpu_offload: loads, then illegal memory access after "Allocated ... on device cpu" | as predicted | right |
+| P2 the clone's check: RuntimeError, no CUDA error, the next prompt runs and differs from ref | as predicted | right |
 
 ## What this says
 
 - On this GPU (compute capability 6.1) and these two models, the clone's official kernel, its v2 decoder and its
   idx8 decoder give inside ComfyUI the same image as the BF16 weights, bit for bit at the pixel level.
 - The failures were not in the kernels. On a 4 GiB GPU, without the node's cpu_offload, ComfyUI kept the DF11 model
-  on the CPU, and the clone launched the GPU kernel with host pointers (illegal memory access, run 2). The clone does
-  not check the device of a unit before the launch; our test node now does (`comfyui/weightlab_nodes`). Under WSL2,
+  on the CPU, and the clone launched the GPU kernel with host pointers (illegal memory access, run 2). The official
+  `dfloat11` 0.5.0 does the same in mingyi456's node (run 4a): the fault is in the shared decode path, not in the
+  clone's changes. ~~The clone does not check the device of a unit before the launch; our test node now does
+  (`comfyui/weightlab_nodes`).~~ Since 2026-10-27 the clone checks it and raises a RuntimeError that ComfyUI survives
+  (run 4b). Under WSL2,
   memory pinning fails and CUDA reports it as "out of memory" (runs 1 and 3b).
 - Sampler time: these runs cannot separate the decoders. With cpu_offload, every step copies the compressed streams
   from host memory, and the first DF11 run after a load is slower than its repeat; whole-second totals of two runs do
