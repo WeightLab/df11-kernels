@@ -104,3 +104,17 @@ ref_other_seed.
 - P2. Run 4b, the clone at 7f8a8ac: df11_extended fails with the clone's RuntimeError ("DFloat11 unit not on one
   CUDA device", `luts cpu`), with no CUDA error in the server log; the worker survives, so ref_other_seed runs after it
   and its image differs from ref's.
+
+## Added 2026-10-27, after run 4, before run 5 (the clone with the device check, on the path that must work)
+
+Run 4b exercised only the refusal. Run 5 repeats on the GPU what passed before the check, with the clone at 6f3d820
+(main; the code of 7f8a8ac plus a CHANGELOG line):
+
+- Q1. Run 5a, as run 3c (Lumina, cpu_offload on, pin_memory off, all 9 cases): pass, every DF11 and idx8 image and
+  repeat with the reference's pixel hash (c50fc89a...); the other seed with run 3c's (81440915...); no RuntimeError
+  from `_check_on_gpu`; the test node's guard logs 179 units, all tables on `cuda:0`.
+- Q2. Run 5b, `e2e_clone.py` on Qwen3-0.6B (the files of `../gtx1050ti/`, transformers through `from_pretrained`,
+  no offload): same tokens with official and v2, 28/28 modules the same bits, mutant 0/28; the 128 generated tokens
+  equal those of 2026-10-26 (`../gtx1050ti/e2e_clone_qwen3-0.6b.json`); ms per token within 10% of that run's
+  (88.49 official, 81.55 v2): the check adds a few Python attribute reads per unit, small against about 3 ms per
+  unit of decode and matmul at this size (an estimate).
