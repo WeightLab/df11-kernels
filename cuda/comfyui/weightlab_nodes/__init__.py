@@ -9,7 +9,8 @@
   chosen first ("official" decode.ptx or "v2"); an idx8 file (clone branch idx8) decodes with the idx8 kernel
   whatever the choice. pin_memory (with cpu_offload; added 2026-10-26 after run 3b) is the node's own option: under
   WSL2 pinning fails and CUDA reports it as "out of memory". cpu_offload_blocks (added 2026-10-27) is passed through:
-  with cpu_offload, only that many units are offloaded (0: all).
+  with cpu_offload, only that many units are offloaded (0: all); -1 (auto, added 2026-10-27 after run 8) chooses it
+  at each load from ComfyUI's own budget (below).
 
 Device guard (added 2026-10-26 after run 2's illegal memory access, a diagnostic): the clone's `_decode_unit` is
 wrapped so that each call logs, once per unit, the devices of the unit's tensors, and raises before the launch when
@@ -19,6 +20,18 @@ Memory log (added 2026-10-27 for run 8, a diagnostic): the DF11 model patcher's 
 log, in bytes, the budget ComfyUI passes, the model size it compares it with, the free memory, whether the load is
 full, and afterwards how many units have their tables on a CUDA device; the node logs the model's size split into
 the streams of the units kept whole, the rest of the units, and the other weights. Nothing is changed.
+
+Auto split (cpu_offload_blocks -1, added 2026-10-27; mechanism measured in df11-kernels run 8,
+results/gtx1050ti_comfyui/SESSION.md): ComfyUI moves the DF11 model to the GPU only by a full load, which it makes
+when the budget it passes to partially_load (free memory less its inference reserve) exceeds model_size; otherwise
+Extended's partial load leaves every unit on the CPU. The model is loaded with every unit offloaded; before each load
+of an unloaded model, the units are made whole (streams kept as buffers, moved to the GPU) in module order while
+model_size stays below that budget less the part of the clone's decode buffer not yet allocated on the device (it is
+allocated after the check, and kept: run 8's second prompt had that much less free memory); the others are offloaded.
+The node's patcher first reports the size with every unit whole, since ComfyUI frees memory (unloads the text
+encoder) for the size it is told before the load (run 8: the budget was 1,668,927,755 bytes at N = 18 and
+2,206,282,507 at N = 12 and 6); the patcher that is loaded then reports the size of its split. A patcher reloaded
+later asks for that smaller size and may get a smaller budget and fewer whole units, never a split that does not fit.
 """
 import comfy.model_detection
 import comfy.model_management
@@ -80,12 +93,67 @@ def _units(model):
     return [m for m in model.modules() if isinstance(getattr(m, "luts", None), torch.Tensor)]
 
 
+STREAMS = ("encoded_exponent", "sign_mantissa")   # the tensors a DF11 or idx8 unit offloads (the clone's names)
+
+
+def _stream_bytes(u):
+    src = getattr(u, "offloaded_tensors", None) or {k: getattr(u, k) for k in STREAMS}
+    return sum(src[k].nbytes for k in STREAMS)
+
+
+def _set_whole(u, whole):
+    off = getattr(u, "offloaded_tensors", None)
+    if whole and off:
+        for k in STREAMS:
+            u.register_buffer(k, off[k])
+        del u.offloaded_tensors
+    elif not whole and not off:
+        u.offloaded_tensors = {k: getattr(u, k).to("cpu") for k in STREAMS}
+        for k in STREAMS:
+            delattr(u, k)
+
+
+def _decode_buffer_missing(units, device):
+    """Bytes of the clone's shared decode buffer still to be allocated on device for the largest unit."""
+    from dfloat11 import dfloat11 as dfl
+    need = 2 * max((u.sign_mantissa if not getattr(u, "offloaded_tensors", None) else u.offloaded_tensors["sign_mantissa"]).numel()
+                   for u in units)
+    held = next((t.nbytes for d, t in dfl.TensorManager._tensors.items() if d == torch.device(device)), 0)
+    return max(0, need - held)
+
+
+def _whole_size(model):
+    """model_size with every unit whole."""
+    return comfy.model_management.module_size(model) + sum(_stream_bytes(u) for u in _units(model)
+                                                          if getattr(u, "offloaded_tensors", None))
+
+
+def _auto_split(patcher, device_to, budget):
+    """Makes units whole, in module order, while model_size stays below budget less the missing decode buffer."""
+    units = _units(patcher.model)
+    reserve = _decode_buffer_missing(units, device_to)
+    size = comfy.model_management.module_size(patcher.model) - sum(_stream_bytes(u) for u in units
+                                                                  if not getattr(u, "offloaded_tensors", None))
+    whole = []
+    for u in units:
+        if size + _stream_bytes(u) < budget - reserve:
+            size += _stream_bytes(u)
+            whole.append(u)
+    for u in units:
+        _set_whole(u, u in whole)
+    patcher.size = comfy.model_management.module_size(patcher.model)
+    print(f"[weightlab] auto: budget {int(budget)} reserve {reserve}: {len(whole)} of {len(units)} units whole, "
+          f"model_size {patcher.size}", flush=True)
+
+
 def _memlog(cls):
     if getattr(cls, "_weightlab_memlog", False):
         return
     partially_load, load = cls.partially_load, cls.load
 
     def partially_load_logged(self, device_to, extra_memory=0, force_patch_weights=False):
+        if getattr(self.model, "_weightlab_auto", False) and self.model.model_loaded_weight_memory == 0:
+            _auto_split(self, device_to, extra_memory)
         print(f"[weightlab] mem partially_load: extra {int(extra_memory)} used {self.model.model_loaded_weight_memory} "
               f"model_size {self.model_size()} lowvram {self.model.model_lowvram} "
               f"free {comfy.model_management.get_free_memory(device_to)}", flush=True)
@@ -120,7 +188,7 @@ class WeightLabDFloat11Loader:
             "decoder": (["v2", "official"],),
             "cpu_offload": ("BOOLEAN", {"default": False}),
             "pin_memory": ("BOOLEAN", {"default": True}),
-            "cpu_offload_blocks": ("INT", {"default": 0, "min": 0, "max": 999}),
+            "cpu_offload_blocks": ("INT", {"default": 0, "min": -1, "max": 999}),
         }}
 
     RETURN_TYPES = ("MODEL",)
@@ -133,8 +201,14 @@ class WeightLabDFloat11Loader:
         dfl.set_decoder(decoder)
         _guard(dfl)
         print(f"[weightlab] dfloat11 decoder {dfl.get_decoder()}, package {dfl.__file__.rsplit('/', 3)[-3]}", flush=True)
+        auto = cpu_offload_blocks == -1
+        if auto and not cpu_offload:
+            raise ValueError("cpu_offload_blocks -1 (auto) needs cpu_offload")
         out = nodes.NODE_CLASS_MAPPINGS["DFloat11ModelLoaderAdvanced"]().load_dfloat11_model_advanced(
-            dfloat11_model_name, cpu_offload, cpu_offload_blocks, pin_memory, "custom_ops")
+            dfloat11_model_name, cpu_offload, 0 if auto else cpu_offload_blocks, pin_memory, "custom_ops")
+        out[0].model._weightlab_auto = auto
+        if auto:
+            out[0].size = _whole_size(out[0].model)
         _memlog(type(out[0]))
         _size_split(out[0].model)
         return out

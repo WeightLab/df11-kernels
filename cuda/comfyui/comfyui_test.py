@@ -114,7 +114,7 @@ def main():
     ap.add_argument("--cpu-offload", action="store_true")
     ap.add_argument("--no-pin-memory", action="store_true", help="with --cpu-offload: the node's pin_memory off (WSL2)")
     ap.add_argument("--offload-blocks", type=int, default=0,
-                    help="with --cpu-offload: the node's cpu_offload_blocks (0: every unit offloaded)")
+                    help="with --cpu-offload: the node's cpu_offload_blocks (0: every unit offloaded; -1: auto, test node only)")
     ap.add_argument("--extended", action="store_true", help="add df11_extended (mingyi456's node, unwrapped)")
     ap.add_argument("--cases", nargs="*", help="run only these cases (names as in the results), in plan order")
     ap.add_argument("--out", required=True)

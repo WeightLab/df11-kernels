@@ -17,9 +17,12 @@ replaced by `if False:`. Output, transcribed from the terminal (weaker evidence 
 | guard, unit on the CPU | refused (RuntimeError), the inner decode not called; wrapping twice wraps once |
 | guard mutant | not refused, the inner decode called |
 | memory log (2026-10-27, `memlog_check.py`): size split of a stand-in model, a stand-in patcher wrapped twice | PASS: 466 = 300 + 150 + 16, one line per call |
+| auto split (2026-10-27, `auto_check.py`): 11 checks on a three-unit stand-in model (split for a budget, the strict boundary, decode buffer held / too small / missing, a shrinking budget, the round trip of a unit's streams, the size with every unit whole, the wrapper's conditions) | PASS |
+| auto split mutants: reserve ignored; `<=` for `<`; offloaded dict kept on a whole unit; reserve not reduced by the held buffer; split also on a loaded model; size not updated; stop after the first whole unit; whole size counting the whole units twice | each FAIL (1 to 10 checks) |
 | memory log mutants: every unit counted whole; the wrap-once flag ignored; the unit streams not subtracted from the unit modules | AttributeError (exit 1); FAIL; FAIL |
 
     python3 fake_server.py &   # port 8199
     python3 ../comfyui_test.py --url http://127.0.0.1:8199 --bf16 a --df11 b --idx8 c --clip d --vae e --out o.json
     python guard_check.py ../weightlab_nodes/__init__.py   # needs torch
     python memlog_check.py ../weightlab_nodes              # needs torch
+    python auto_check.py ../weightlab_nodes                # needs torch
