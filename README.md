@@ -18,6 +18,7 @@ repeated here. The measurements of the fused attempt are in idx8-kernels, `cuda/
 Until 2026-10-04, `cuda/` was the repository `df11-new-decoders`; its history is in this
 repository's log. `intel/` came from idx8-kernels on 2026-10-04 as a copy, without its history; the
 commits its docs cite are in idx8-kernels' log.
+Commit hashes from a8ef4c2 to f600916 (2026-10-26/27) cited in docs and logs are old ones: see [REWRITTEN_HASHES.md](REWRITTEN_HASHES.md).
 
 ## How this was made
 
