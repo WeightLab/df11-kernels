@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# MI300X session 4 (2026-11-26), after the s4 chain (waits for S4_DONE, so no timing overlaps): DF11's memory floor
+# (floor.py) on Qwen3-0.6B and Qwen3-8B, compared with the bit sweep of idx8-kernels' run_mi300x3.sh part 4 (same units).
+# A data point for H1 (SPEED_ACROSS_GPUS.md). Predictions: results/mi300x3/PREDICTIONS.md. Run in tmux from
+# df11-kernels/cuda. Ends with FLOOR DONE.
+set -uo pipefail
+W=${W:-/root/w}; PY=${VENV:?VENV}/bin/python; R=results/mi300x3; mkdir -p $R; LOG=$PWD/$R/floor.log
+log() { echo "[$(date -u +%H:%M:%S)] $*" | tee -a "$LOG"; }
+for i in $(seq 720); do grep -q S4_DONE /root/g/out_s4/s4.log 2>/dev/null && break; sleep 10; done
+log "start; df11-kernels $(cat COMMIT 2>/dev/null); $(grep -c S4_DONE /root/g/out_s4/s4.log) S4_DONE"
+(while true; do echo "=== $(date -u +%T)"; amd-smi metric -g 0 -u -p -c 2>&1 | grep -E "GFX_ACTIVITY|SOCKET_POWER|GFX_0:|^ +CLK:" | head -4; sleep 2; done) > $R/gpu_monitor_floor.txt 2>&1 &
+MON=$!
+for m in "0.6b $W/df11_06 bench_qwen3-0.6b.json" "8b $W/df11_8b bench_qwen3-8b_r1.json"; do
+  set -- $m; log "floor qwen3-$1"
+  $PY floor.py --df11 $2 --bench $R/$3 --out $R/floor_qwen3-$1.json < /dev/null >> $LOG 2>&1; rc=$?; log "exit $rc: floor qwen3-$1"
+done
+kill $MON 2>/dev/null; log "FLOOR DONE"
