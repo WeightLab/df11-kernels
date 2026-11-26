@@ -1,6 +1,6 @@
 # Why the speedup differs between GPUs
 
-Status 2026-10-26. The question (the author's): the v2 decoder is 1.57x the official kernel on one GPU and 0.96x on
+Status 2026-10-26 (an MI300X data point added 2026-11-26). The question (the author's): the v2 decoder is 1.57x the official kernel on one GPU and 0.96x on
 another; a faster GPU may be faster in absolute terms, but the ratio between two kernels should not swing like this
 without a known reason. This file holds the hypothesis, the evidence for and against it, and what is still unknown.
 
