@@ -38,11 +38,11 @@ the MI300X the DF11 decoder runs at 2.4x the time memory alone needs: it is limi
 a GPU with little compute per byte (`../../SPEED_ACROSS_GPUS.md`; the official kernel, which H1 compares, cannot run here).
 
 Qwen3-0.6B: `floor.py` stopped at `model.layers.3` on its own read check (write-only 0.012 ms against 0.014 ms for read
-and write, rounded to 3 decimals in the assert message, so the ratio is about 0.86 against the 0.85 limit and its
-margin is unknown; NORMS 1.3). Why the write-only time is so close is not located. Two hypotheses: launch overhead on
+and write, rounded to 3 decimals in the assert message, so the ratio is only known to be above the 0.85 limit
+(0.857 from the rounded values); NORMS 1.3). Why the write-only time is so close is not located. Two hypotheses: launch overhead on
 small units (but layers 0-2 ran at 2,972-3,540 GB/s in `floor.log`, near Qwen3-8B's per-unit rates, so not obviously
 launch-bound), or a unit of about 52 MB fitting in the MI300X's 256 MB Infinity Cache (specification) over floor.py's
-20 repeats of the same buffers, where Qwen3-8B's units (650 MB and more) do not. No 0.6B floor.
+20 repeats of the same buffers, where Qwen3-8B's units (641 MB and more) do not. No 0.6B floor.
 
 ## Check of F1-F3
 
@@ -55,5 +55,6 @@ launch-bound), or a unit of about 52 MB fitting in the MI300X's 256 MB Infinity 
 
 F2 was written for part 4's 8-12 bits; it was checked on the redone 9-12-bit sweep (8 bits cannot run).
 
-Clock and CU count (measured): `gpu_monitor_floor.txt`, GFX_0 2,064-2,105 MHz under load (one of the 8 XCDs); `grid`
+Clock and CU count (measured): `gpu_monitor_floor.txt`, GFX_0 2,017-2,083 MHz in the 16 samples at 50 % activity or more (one of the 8
+XCDs; 2,064-2,105 before the recheck, wrong); `grid`
 2,432 = 8 x 304 in `floor_qwen3-8b.json`, so the VF reports 304 CUs.
