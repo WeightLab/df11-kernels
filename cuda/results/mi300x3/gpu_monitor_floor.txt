@@ -1,0 +1,205 @@
+=== 10:49:36
+        GFX_ACTIVITY: 0 %
+        SOCKET_POWER: 140 W
+        GFX_0:
+            CLK: 132 MHz
+=== 10:49:38
+        GFX_ACTIVITY: 20 %
+        SOCKET_POWER: 194 W
+        GFX_0:
+            CLK: 2105 MHz
+=== 10:49:40
+        GFX_ACTIVITY: 6 %
+        SOCKET_POWER: 167 W
+        GFX_0:
+            CLK: 401 MHz
+=== 10:49:42
+        GFX_ACTIVITY: 95 %
+        SOCKET_POWER: 261 W
+        GFX_0:
+            CLK: 2079 MHz
+=== 10:49:44
+        GFX_ACTIVITY: 1 %
+        SOCKET_POWER: 178 W
+        GFX_0:
+            CLK: 2079 MHz
+=== 10:49:46
+        GFX_ACTIVITY: 45 %
+        SOCKET_POWER: 235 W
+        GFX_0:
+            CLK: 2064 MHz
+=== 10:49:48
+        GFX_ACTIVITY: 93 %
+        SOCKET_POWER: 274 W
+        GFX_0:
+            CLK: 2072 MHz
+=== 10:49:50
+        GFX_ACTIVITY: 8 %
+        SOCKET_POWER: 200 W
+        GFX_0:
+            CLK: 2040 MHz
+=== 10:49:52
+        GFX_ACTIVITY: 89 %
+        SOCKET_POWER: 269 W
+        GFX_0:
+            CLK: 2063 MHz
+=== 10:49:55
+        GFX_ACTIVITY: 11 %
+        SOCKET_POWER: 211 W
+        GFX_0:
+            CLK: 2102 MHz
+=== 10:49:57
+        GFX_ACTIVITY: 70 %
+        SOCKET_POWER: 270 W
+        GFX_0:
+            CLK: 2035 MHz
+=== 10:49:59
+        GFX_ACTIVITY: 46 %
+        SOCKET_POWER: 272 W
+        GFX_0:
+            CLK: 2089 MHz
+=== 10:50:01
+        GFX_ACTIVITY: 27 %
+        SOCKET_POWER: 234 W
+        GFX_0:
+            CLK: 1975 MHz
+=== 10:50:03
+        GFX_ACTIVITY: 93 %
+        SOCKET_POWER: 277 W
+        GFX_0:
+            CLK: 2071 MHz
+=== 10:50:05
+        GFX_ACTIVITY: 6 %
+        SOCKET_POWER: 203 W
+        GFX_0:
+            CLK: 2086 MHz
+=== 10:50:07
+        GFX_ACTIVITY: 92 %
+        SOCKET_POWER: 262 W
+        GFX_0:
+            CLK: 2069 MHz
+=== 10:50:09
+        GFX_ACTIVITY: 9 %
+        SOCKET_POWER: 204 W
+        GFX_0:
+            CLK: 2102 MHz
+=== 10:50:11
+        GFX_ACTIVITY: 80 %
+        SOCKET_POWER: 258 W
+        GFX_0:
+            CLK: 2068 MHz
+=== 10:50:13
+        GFX_ACTIVITY: 34 %
+        SOCKET_POWER: 256 W
+        GFX_0:
+            CLK: 2094 MHz
+=== 10:50:15
+        GFX_ACTIVITY: 25 %
+        SOCKET_POWER: 237 W
+        GFX_0:
+            CLK: 2064 MHz
+=== 10:50:18
+        GFX_ACTIVITY: 0 %
+        SOCKET_POWER: 139 W
+        GFX_0:
+            CLK: 133 MHz
+=== 10:50:20
+        GFX_ACTIVITY: 90 %
+        SOCKET_POWER: 312 W
+        GFX_0:
+            CLK: 2060 MHz
+=== 10:50:22
+        GFX_ACTIVITY: 89 %
+        SOCKET_POWER: 290 W
+        GFX_0:
+            CLK: 2044 MHz
+=== 10:50:24
+        GFX_ACTIVITY: 8 %
+        SOCKET_POWER: 201 W
+        GFX_0:
+            CLK: 2103 MHz
+=== 10:50:26
+        GFX_ACTIVITY: 79 %
+        SOCKET_POWER: 260 W
+        GFX_0:
+            CLK: 2070 MHz
+=== 10:50:28
+        GFX_ACTIVITY: 32 %
+        SOCKET_POWER: N/A
+        GFX_0:
+            CLK: 2094 MHz
+=== 10:50:30
+        GFX_ACTIVITY: 61 %
+        SOCKET_POWER: 235 W
+        GFX_0:
+            CLK: 2054 MHz
+=== 10:50:32
+        GFX_ACTIVITY: 78 %
+        SOCKET_POWER: 305 W
+        GFX_0:
+            CLK: 2080 MHz
+=== 10:50:34
+        GFX_ACTIVITY: 3 %
+        SOCKET_POWER: 205 W
+        GFX_0:
+            CLK: 2101 MHz
+=== 10:50:36
+        GFX_ACTIVITY: 92 %
+        SOCKET_POWER: 265 W
+        GFX_0:
+            CLK: 2078 MHz
+=== 10:50:38
+        GFX_ACTIVITY: 8 %
+        SOCKET_POWER: 200 W
+        GFX_0:
+            CLK: 2103 MHz
+=== 10:50:40
+        GFX_ACTIVITY: 84 %
+        SOCKET_POWER: 256 W
+        GFX_0:
+            CLK: 2077 MHz
+=== 10:50:43
+        GFX_ACTIVITY: 26 %
+        SOCKET_POWER: 247 W
+        GFX_0:
+            CLK: 2097 MHz
+=== 10:50:45
+        GFX_ACTIVITY: 67 %
+        SOCKET_POWER: 276 W
+        GFX_0:
+            CLK: 2017 MHz
+=== 10:50:47
+        GFX_ACTIVITY: 69 %
+        SOCKET_POWER: 296 W
+        GFX_0:
+            CLK: 2083 MHz
+=== 10:50:49
+        GFX_ACTIVITY: 3 %
+        SOCKET_POWER: 207 W
+        GFX_0:
+            CLK: 2105 MHz
+=== 10:50:51
+        GFX_ACTIVITY: 88 %
+        SOCKET_POWER: 305 W
+        GFX_0:
+            CLK: 2042 MHz
+=== 10:50:53
+        GFX_ACTIVITY: 7 %
+        SOCKET_POWER: 195 W
+        GFX_0:
+            CLK: 2104 MHz
+=== 10:50:55
+        GFX_ACTIVITY: 0 %
+        SOCKET_POWER: 170 W
+        GFX_0:
+            CLK: 1965 MHz
+=== 10:50:57
+        GFX_ACTIVITY: 13 %
+        SOCKET_POWER: 263 W
+        GFX_0:
+            CLK: 2061 MHz
+=== 10:50:59
+        GFX_ACTIVITY: 13 %
+        SOCKET_POWER: 264 W
+        GFX_0:
+            CLK: 2071 MHz

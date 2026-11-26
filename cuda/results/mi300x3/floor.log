@@ -1,0 +1,264 @@
+[10:49:36] start; df11-kernels 0b299c5; 1 S4_DONE
+[10:49:36] DF11 v2 9-12 bits, Qwen3-0.6B
+SKIP official DF11 kernel: NVIDIA PTX, no AMD build; Df11Fast timed against a BF16 copy
+model.layers.0           bf16_copy   0.022 ms  2:9   0.046 (x0.49)  2:10   0.042 (x0.54)  2:11   0.047 (x0.47)  2:12   0.069 (x0.32)  1:12   0.065 (x0.34)  ok=True
+model.layers.1           bf16_copy   0.024 ms  2:9   0.044 (x0.54)  2:10   0.043 (x0.55)  2:11   0.047 (x0.50)  2:12   0.068 (x0.35)  1:12   0.065 (x0.36)  ok=True
+model.layers.2           bf16_copy   0.022 ms  2:9   0.045 (x0.48)  2:10   0.044 (x0.50)  2:11   0.050 (x0.44)  2:12   0.069 (x0.32)  1:12   0.065 (x0.33)  ok=True
+model.layers.3           bf16_copy   0.021 ms  2:9   0.045 (x0.46)  2:10   0.042 (x0.49)  2:11   0.047 (x0.45)  2:12   0.068 (x0.31)  1:12   0.066 (x0.32)  ok=True
+model.layers.4           bf16_copy   0.022 ms  2:9   0.047 (x0.47)  2:10   0.043 (x0.52)  2:11   0.049 (x0.46)  2:12   0.068 (x0.33)  1:12   0.065 (x0.35)  ok=True
+model.layers.5           bf16_copy   0.021 ms  2:9   0.045 (x0.47)  2:10   0.043 (x0.49)  2:11   0.047 (x0.45)  2:12   0.068 (x0.31)  1:12   0.066 (x0.32)  ok=True
+model.layers.6           bf16_copy   0.021 ms  2:9   0.044 (x0.48)  2:10   0.044 (x0.48)  2:11   0.048 (x0.43)  2:12   0.068 (x0.31)  1:12   0.066 (x0.32)  ok=True
+model.layers.7           bf16_copy   0.021 ms  2:9   0.044 (x0.48)  2:10   0.043 (x0.49)  2:11   0.048 (x0.44)  2:12   0.068 (x0.31)  1:12   0.066 (x0.32)  ok=True
+model.layers.8           bf16_copy   0.021 ms  2:9   0.043 (x0.49)  2:10   0.046 (x0.46)  2:11   0.048 (x0.44)  2:12   0.068 (x0.31)  1:12   0.065 (x0.33)  ok=True
+model.layers.9           bf16_copy   0.023 ms  2:9   0.045 (x0.51)  2:10   0.043 (x0.53)  2:11   0.048 (x0.48)  2:12   0.068 (x0.34)  1:12   0.065 (x0.35)  ok=True
+model.layers.10          bf16_copy   0.020 ms  2:9   0.044 (x0.46)  2:10   0.043 (x0.47)  2:11   0.049 (x0.42)  2:12   0.069 (x0.29)  1:12   0.065 (x0.31)  ok=True
+model.layers.11          bf16_copy   0.022 ms  2:9   0.046 (x0.48)  2:10   0.041 (x0.53)  2:11   0.049 (x0.45)  2:12   0.069 (x0.32)  1:12   0.065 (x0.34)  ok=True
+model.layers.12          bf16_copy   0.021 ms  2:9   0.045 (x0.47)  2:10   0.043 (x0.49)  2:11   0.048 (x0.45)  2:12   0.069 (x0.31)  1:12   0.065 (x0.33)  ok=True
+model.layers.13          bf16_copy   0.021 ms  2:9   0.044 (x0.47)  2:10   0.043 (x0.48)  2:11   0.049 (x0.42)  2:12   0.068 (x0.30)  1:12   0.066 (x0.31)  ok=True
+model.layers.14          bf16_copy   0.022 ms  2:9   0.043 (x0.50)  2:10   0.041 (x0.52)  2:11   0.048 (x0.45)  2:12   0.066 (x0.33)  1:12   0.063 (x0.34)  ok=True
+model.layers.15          bf16_copy   0.022 ms  2:9   0.044 (x0.50)  2:10   0.044 (x0.50)  2:11   0.049 (x0.45)  2:12   0.069 (x0.32)  1:12   0.066 (x0.34)  ok=True
+model.layers.16          bf16_copy   0.021 ms  2:9   0.044 (x0.48)  2:10   0.041 (x0.52)  2:11   0.048 (x0.45)  2:12   0.067 (x0.31)  1:12   0.065 (x0.33)  ok=True
+model.layers.17          bf16_copy   0.021 ms  2:9   0.046 (x0.47)  2:10   0.044 (x0.49)  2:11   0.048 (x0.44)  2:12   0.069 (x0.31)  1:12   0.066 (x0.33)  ok=True
+model.layers.18          bf16_copy   0.021 ms  2:9   0.046 (x0.46)  2:10   0.043 (x0.50)  2:11   0.049 (x0.43)  2:12   0.069 (x0.31)  1:12   0.065 (x0.33)  ok=True
+model.layers.19          bf16_copy   0.020 ms  2:9   0.046 (x0.45)  2:10   0.042 (x0.48)  2:11   0.047 (x0.43)  2:12   0.068 (x0.30)  1:12   0.065 (x0.32)  ok=True
+model.layers.20          bf16_copy   0.021 ms  2:9   0.047 (x0.45)  2:10   0.043 (x0.49)  2:11   0.049 (x0.43)  2:12   0.069 (x0.31)  1:12   0.066 (x0.32)  ok=True
+model.layers.21          bf16_copy   0.021 ms  2:9   0.046 (x0.45)  2:10   0.043 (x0.48)  2:11   0.047 (x0.45)  2:12   0.068 (x0.31)  1:12   0.065 (x0.32)  ok=True
+model.layers.22          bf16_copy   0.022 ms  2:9   0.050 (x0.44)  2:10   0.041 (x0.53)  2:11   0.048 (x0.45)  2:12   0.068 (x0.32)  1:12   0.066 (x0.33)  ok=True
+model.layers.23          bf16_copy   0.022 ms  2:9   0.045 (x0.49)  2:10   0.041 (x0.53)  2:11   0.047 (x0.46)  2:12   0.068 (x0.32)  1:12   0.067 (x0.33)  ok=True
+model.layers.24          bf16_copy   0.021 ms  2:9   0.046 (x0.45)  2:10   0.042 (x0.50)  2:11   0.047 (x0.45)  2:12   0.068 (x0.31)  1:12   0.064 (x0.33)  ok=True
+model.layers.25          bf16_copy   0.022 ms  2:9   0.044 (x0.50)  2:10   0.042 (x0.53)  2:11   0.047 (x0.47)  2:12   0.070 (x0.32)  1:12   0.064 (x0.35)  ok=True
+model.layers.26          bf16_copy   0.020 ms  2:9   0.045 (x0.45)  2:10   0.042 (x0.48)  2:11   0.048 (x0.42)  2:12   0.069 (x0.29)  1:12   0.067 (x0.30)  ok=True
+model.layers.27          bf16_copy   0.021 ms  2:9   0.045 (x0.48)  2:10   0.042 (x0.51)  2:11   0.047 (x0.46)  2:12   0.068 (x0.31)  1:12   0.066 (x0.33)  ok=True
+{
+ "gpu": "AMD Instinct MI300X VF",
+ "date": "2026-11-26",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "is_hip": true,
+ "baseline": "bf16_copy",
+ "units": 28,
+ "weights": 440401920,
+ "all_bit_identical": true,
+ "total_ms": {
+  "bf16_copy": 0.6010819990187883,
+  "2:9": 1.2652000002563,
+  "2:10": 1.1967179886996746,
+  "2:11": 1.3433319963514805,
+  "2:12": 1.9147550016641617,
+  "1:12": 1.8277540057897568
+ },
+ "bf16_copy_over": {
+  "2:9": 0.47508852268180773,
+  "2:10": 0.5022753937808772,
+  "2:11": 0.4474560277365092,
+  "2:12": 0.31392110139227886,
+  "1:12": 0.32886372953622167
+ }
+}
+[10:49:40] exit 0; CHECK 0.6B bit for bit: True
+SKIP official DF11 kernel: NVIDIA PTX, no AMD build; Df11Fast timed against a BF16 copy
+lm_head                  bf16_copy   0.634 ms  2:9   1.265 (x0.50)  2:10   1.234 (x0.51)  2:11   1.440 (x0.44)  2:12   2.184 (x0.29)  ok=True
+model.embed_tokens       bf16_copy   0.636 ms  2:9   1.237 (x0.51)  2:10   1.235 (x0.52)  2:11   1.448 (x0.44)  2:12   2.179 (x0.29)  ok=True
+model.layers.0           bf16_copy   0.263 ms  2:9   0.423 (x0.62)  2:10   0.419 (x0.63)  2:11   0.487 (x0.54)  2:12   0.711 (x0.37)  ok=True
+model.layers.1           bf16_copy   0.262 ms  2:9   0.422 (x0.62)  2:10   0.430 (x0.61)  2:11   0.515 (x0.51)  2:12   0.759 (x0.35)  ok=True
+model.layers.2           bf16_copy   0.262 ms  2:9   0.439 (x0.60)  2:10   0.464 (x0.56)  2:11   0.529 (x0.49)  2:12   0.786 (x0.33)  ok=True
+model.layers.3           bf16_copy   0.259 ms  2:9   0.425 (x0.61)  2:10   0.454 (x0.57)  2:11   0.517 (x0.50)  2:12   0.782 (x0.33)  ok=True
+model.layers.4           bf16_copy   0.199 ms  2:9   0.436 (x0.46)  2:10   0.434 (x0.46)  2:11   0.493 (x0.40)  2:12   0.707 (x0.28)  ok=True
+model.layers.5           bf16_copy   0.199 ms  2:9   0.441 (x0.45)  2:10   0.427 (x0.47)  2:11   0.497 (x0.40)  2:12   0.706 (x0.28)  ok=True
+model.layers.6           bf16_copy   0.200 ms  2:9   0.427 (x0.47)  2:10   0.423 (x0.47)  2:11   0.495 (x0.40)  2:12   0.704 (x0.28)  ok=True
+model.layers.7           bf16_copy   0.201 ms  2:9   0.426 (x0.47)  2:10   0.418 (x0.48)  2:11   0.482 (x0.42)  2:12   0.711 (x0.28)  ok=True
+model.layers.8           bf16_copy   0.199 ms  2:9   0.425 (x0.47)  2:10   0.419 (x0.47)  2:11   0.474 (x0.42)  2:12   0.702 (x0.28)  ok=True
+model.layers.9           bf16_copy   0.261 ms  2:9   0.428 (x0.61)  2:10   0.409 (x0.64)  2:11   0.491 (x0.53)  2:12   0.717 (x0.36)  ok=True
+model.layers.10          bf16_copy   0.199 ms  2:9   0.422 (x0.47)  2:10   0.414 (x0.48)  2:11   0.485 (x0.41)  2:12   0.715 (x0.28)  ok=True
+model.layers.11          bf16_copy   0.261 ms  2:9   0.420 (x0.62)  2:10   0.421 (x0.62)  2:11   0.483 (x0.54)  2:12   0.712 (x0.37)  ok=True
+model.layers.12          bf16_copy   0.261 ms  2:9   0.441 (x0.59)  2:10   0.416 (x0.63)  2:11   0.482 (x0.54)  2:12   0.720 (x0.36)  ok=True
+model.layers.13          bf16_copy   0.200 ms  2:9   0.424 (x0.47)  2:10   0.415 (x0.48)  2:11   0.483 (x0.41)  2:12   0.715 (x0.28)  ok=True
+model.layers.14          bf16_copy   0.262 ms  2:9   0.428 (x0.61)  2:10   0.426 (x0.61)  2:11   0.486 (x0.54)  2:12   0.718 (x0.36)  ok=True
+model.layers.15          bf16_copy   0.199 ms  2:9   0.437 (x0.46)  2:10   0.421 (x0.47)  2:11   0.477 (x0.42)  2:12   0.716 (x0.28)  ok=True
+model.layers.16          bf16_copy   0.259 ms  2:9   0.435 (x0.60)  2:10   0.423 (x0.61)  2:11   0.488 (x0.53)  2:12   0.721 (x0.36)  ok=True
+model.layers.17          bf16_copy   0.199 ms  2:9   0.434 (x0.46)  2:10   0.422 (x0.47)  2:11   0.483 (x0.41)  2:12   0.717 (x0.28)  ok=True
+model.layers.18          bf16_copy   0.260 ms  2:9   0.440 (x0.59)  2:10   0.429 (x0.61)  2:11   0.485 (x0.54)  2:12   0.725 (x0.36)  ok=True
+model.layers.19          bf16_copy   0.199 ms  2:9   0.430 (x0.46)  2:10   0.427 (x0.47)  2:11   0.489 (x0.41)  2:12   0.702 (x0.28)  ok=True
+model.layers.20          bf16_copy   0.199 ms  2:9   0.436 (x0.46)  2:10   0.417 (x0.48)  2:11   0.495 (x0.40)  2:12   0.706 (x0.28)  ok=True
+model.layers.21          bf16_copy   0.199 ms  2:9   0.431 (x0.46)  2:10   0.425 (x0.47)  2:11   0.494 (x0.40)  2:12   0.707 (x0.28)  ok=True
+model.layers.22          bf16_copy   0.200 ms  2:9   0.436 (x0.46)  2:10   0.419 (x0.48)  2:11   0.492 (x0.41)  2:12   0.706 (x0.28)  ok=True
+model.layers.23          bf16_copy   0.261 ms  2:9   0.427 (x0.61)  2:10   0.418 (x0.63)  2:11   0.490 (x0.53)  2:12   0.697 (x0.37)  ok=True
+model.layers.24          bf16_copy   0.261 ms  2:9   0.422 (x0.62)  2:10   0.422 (x0.62)  2:11   0.485 (x0.54)  2:12   0.697 (x0.38)  ok=True
+model.layers.25          bf16_copy   0.262 ms  2:9   0.434 (x0.60)  2:10   0.411 (x0.64)  2:11   0.478 (x0.55)  2:12   0.714 (x0.37)  ok=True
+model.layers.26          bf16_copy   0.260 ms  2:9   0.428 (x0.61)  2:10   0.417 (x0.62)  2:11   0.474 (x0.55)  2:12   0.712 (x0.37)  ok=True
+model.layers.27          bf16_copy   0.261 ms  2:9   0.430 (x0.61)  2:10   0.417 (x0.63)  2:11   0.474 (x0.55)  2:12   0.713 (x0.37)  ok=True
+model.layers.28          bf16_copy   0.200 ms  2:9   0.430 (x0.47)  2:10   0.403 (x0.50)  2:11   0.483 (x0.41)  2:12   0.718 (x0.28)  ok=True
+model.layers.29          bf16_copy   0.261 ms  2:9   0.428 (x0.61)  2:10   0.418 (x0.62)  2:11   0.477 (x0.55)  2:12   0.710 (x0.37)  ok=True
+model.layers.30          bf16_copy   0.199 ms  2:9   0.426 (x0.47)  2:10   0.406 (x0.49)  2:11   0.485 (x0.41)  2:12   0.710 (x0.28)  ok=True
+model.layers.31          bf16_copy   0.261 ms  2:9   0.430 (x0.61)  2:10   0.411 (x0.64)  2:11   0.476 (x0.55)  2:12   0.716 (x0.37)  ok=True
+model.layers.32          bf16_copy   0.260 ms  2:9   0.421 (x0.62)  2:10   0.414 (x0.63)  2:11   0.477 (x0.55)  2:12   0.710 (x0.37)  ok=True
+model.layers.33          bf16_copy   0.199 ms  2:9   0.427 (x0.47)  2:10   0.428 (x0.47)  2:11   0.481 (x0.41)  2:12   0.712 (x0.28)  ok=True
+model.layers.34          bf16_copy   0.259 ms  2:9   0.433 (x0.60)  2:10   0.427 (x0.61)  2:11   0.492 (x0.53)  2:12   0.719 (x0.36)  ok=True
+model.layers.35          bf16_copy   0.199 ms  2:9   0.429 (x0.46)  2:10   0.421 (x0.47)  2:11   0.488 (x0.41)  2:12   0.721 (x0.28)  ok=True
+{
+ "gpu": "AMD Instinct MI300X VF",
+ "date": "2026-11-26",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "is_hip": true,
+ "baseline": "bf16_copy",
+ "units": 38,
+ "weights": 8190427136,
+ "all_bit_identical": true,
+ "total_ms": {
+  "bf16_copy": 9.615044474601746,
+  "2:9": 17.972851529717445,
+  "2:10": 17.653743878006935,
+  "2:11": 20.453068926930428,
+  "2:12": 30.173990547657013
+ },
+ "bf16_copy_over": {
+  "2:9": 0.5349760141680148,
+  "2:10": 0.5446461974890314,
+  "2:11": 0.4701027757228978,
+  "2:12": 0.3186533932068308
+ }
+}
+[10:50:17] exit 0; TIME DF11 8B r1: {'bf16_copy': 9.615, '2:9': 17.973, '2:10': 17.654, '2:11': 20.453, '2:12': 30.174} True
+SKIP official DF11 kernel: NVIDIA PTX, no AMD build; Df11Fast timed against a BF16 copy
+lm_head                  bf16_copy   0.636 ms  2:9   1.267 (x0.50)  2:10   1.235 (x0.51)  2:11   1.435 (x0.44)  2:12   2.186 (x0.29)  ok=True
+model.embed_tokens       bf16_copy   0.636 ms  2:9   1.254 (x0.51)  2:10   1.235 (x0.52)  2:11   1.438 (x0.44)  2:12   2.180 (x0.29)  ok=True
+model.layers.0           bf16_copy   0.262 ms  2:9   0.423 (x0.62)  2:10   0.416 (x0.63)  2:11   0.476 (x0.55)  2:12   0.717 (x0.37)  ok=True
+model.layers.1           bf16_copy   0.200 ms  2:9   0.431 (x0.46)  2:10   0.445 (x0.45)  2:11   0.512 (x0.39)  2:12   0.762 (x0.26)  ok=True
+model.layers.2           bf16_copy   0.199 ms  2:9   0.447 (x0.44)  2:10   0.468 (x0.42)  2:11   0.525 (x0.38)  2:12   0.787 (x0.25)  ok=True
+model.layers.3           bf16_copy   0.260 ms  2:9   0.424 (x0.61)  2:10   0.458 (x0.57)  2:11   0.528 (x0.49)  2:12   0.783 (x0.33)  ok=True
+model.layers.4           bf16_copy   0.261 ms  2:9   0.443 (x0.59)  2:10   0.429 (x0.61)  2:11   0.507 (x0.51)  2:12   0.708 (x0.37)  ok=True
+model.layers.5           bf16_copy   0.198 ms  2:9   0.438 (x0.45)  2:10   0.441 (x0.45)  2:11   0.498 (x0.40)  2:12   0.710 (x0.28)  ok=True
+model.layers.6           bf16_copy   0.198 ms  2:9   0.432 (x0.46)  2:10   0.416 (x0.48)  2:11   0.488 (x0.41)  2:12   0.706 (x0.28)  ok=True
+model.layers.7           bf16_copy   0.199 ms  2:9   0.425 (x0.47)  2:10   0.426 (x0.47)  2:11   0.481 (x0.41)  2:12   0.711 (x0.28)  ok=True
+model.layers.8           bf16_copy   0.198 ms  2:9   0.428 (x0.46)  2:10   0.410 (x0.48)  2:11   0.473 (x0.42)  2:12   0.710 (x0.28)  ok=True
+model.layers.9           bf16_copy   0.199 ms  2:9   0.435 (x0.46)  2:10   0.412 (x0.48)  2:11   0.480 (x0.41)  2:12   0.722 (x0.28)  ok=True
+model.layers.10          bf16_copy   0.199 ms  2:9   0.423 (x0.47)  2:10   0.417 (x0.48)  2:11   0.480 (x0.41)  2:12   0.715 (x0.28)  ok=True
+model.layers.11          bf16_copy   0.260 ms  2:9   0.428 (x0.61)  2:10   0.415 (x0.63)  2:11   0.478 (x0.54)  2:12   0.713 (x0.36)  ok=True
+model.layers.12          bf16_copy   0.261 ms  2:9   0.423 (x0.62)  2:10   0.415 (x0.63)  2:11   0.484 (x0.54)  2:12   0.720 (x0.36)  ok=True
+model.layers.13          bf16_copy   0.198 ms  2:9   0.432 (x0.46)  2:10   0.423 (x0.47)  2:11   0.479 (x0.41)  2:12   0.714 (x0.28)  ok=True
+model.layers.14          bf16_copy   0.260 ms  2:9   0.428 (x0.61)  2:10   0.417 (x0.62)  2:11   0.480 (x0.54)  2:12   0.715 (x0.36)  ok=True
+model.layers.15          bf16_copy   0.261 ms  2:9   0.423 (x0.62)  2:10   0.405 (x0.64)  2:11   0.485 (x0.54)  2:12   0.716 (x0.36)  ok=True
+model.layers.16          bf16_copy   0.259 ms  2:9   0.424 (x0.61)  2:10   0.421 (x0.62)  2:11   0.490 (x0.53)  2:12   0.722 (x0.36)  ok=True
+model.layers.17          bf16_copy   0.198 ms  2:9   0.429 (x0.46)  2:10   0.415 (x0.48)  2:11   0.481 (x0.41)  2:12   0.715 (x0.28)  ok=True
+model.layers.18          bf16_copy   0.261 ms  2:9   0.425 (x0.61)  2:10   0.427 (x0.61)  2:11   0.486 (x0.54)  2:12   0.728 (x0.36)  ok=True
+model.layers.19          bf16_copy   0.261 ms  2:9   0.442 (x0.59)  2:10   0.430 (x0.61)  2:11   0.493 (x0.53)  2:12   0.703 (x0.37)  ok=True
+model.layers.20          bf16_copy   0.199 ms  2:9   0.429 (x0.46)  2:10   0.417 (x0.48)  2:11   0.491 (x0.41)  2:12   0.708 (x0.28)  ok=True
+model.layers.21          bf16_copy   0.260 ms  2:9   0.434 (x0.60)  2:10   0.420 (x0.62)  2:11   0.492 (x0.53)  2:12   0.706 (x0.37)  ok=True
+model.layers.22          bf16_copy   0.199 ms  2:9   0.430 (x0.46)  2:10   0.426 (x0.47)  2:11   0.497 (x0.40)  2:12   0.705 (x0.28)  ok=True
+model.layers.23          bf16_copy   0.261 ms  2:9   0.429 (x0.61)  2:10   0.414 (x0.63)  2:11   0.494 (x0.53)  2:12   0.696 (x0.37)  ok=True
+model.layers.24          bf16_copy   0.260 ms  2:9   0.426 (x0.61)  2:10   0.420 (x0.62)  2:11   0.486 (x0.54)  2:12   0.699 (x0.37)  ok=True
+model.layers.25          bf16_copy   0.260 ms  2:9   0.428 (x0.61)  2:10   0.418 (x0.62)  2:11   0.481 (x0.54)  2:12   0.712 (x0.37)  ok=True
+model.layers.26          bf16_copy   0.247 ms  2:9   0.435 (x0.57)  2:10   0.415 (x0.60)  2:11   0.479 (x0.52)  2:12   0.712 (x0.35)  ok=True
+model.layers.27          bf16_copy   0.199 ms  2:9   0.426 (x0.47)  2:10   0.413 (x0.48)  2:11   0.483 (x0.41)  2:12   0.713 (x0.28)  ok=True
+model.layers.28          bf16_copy   0.198 ms  2:9   0.436 (x0.45)  2:10   0.414 (x0.48)  2:11   0.482 (x0.41)  2:12   0.721 (x0.27)  ok=True
+model.layers.29          bf16_copy   0.262 ms  2:9   0.424 (x0.62)  2:10   0.413 (x0.64)  2:11   0.475 (x0.55)  2:12   0.717 (x0.37)  ok=True
+model.layers.30          bf16_copy   0.199 ms  2:9   0.425 (x0.47)  2:10   0.421 (x0.47)  2:11   0.486 (x0.41)  2:12   0.710 (x0.28)  ok=True
+model.layers.31          bf16_copy   0.262 ms  2:9   0.430 (x0.61)  2:10   0.408 (x0.64)  2:11   0.481 (x0.54)  2:12   0.711 (x0.37)  ok=True
+model.layers.32          bf16_copy   0.199 ms  2:9   0.414 (x0.48)  2:10   0.417 (x0.48)  2:11   0.479 (x0.42)  2:12   0.709 (x0.28)  ok=True
+model.layers.33          bf16_copy   0.262 ms  2:9   0.431 (x0.61)  2:10   0.417 (x0.63)  2:11   0.482 (x0.54)  2:12   0.713 (x0.37)  ok=True
+model.layers.34          bf16_copy   0.260 ms  2:9   0.429 (x0.61)  2:10   0.424 (x0.61)  2:11   0.488 (x0.53)  2:12   0.719 (x0.36)  ok=True
+model.layers.35          bf16_copy   0.199 ms  2:9   0.420 (x0.47)  2:10   0.420 (x0.48)  2:11   0.485 (x0.41)  2:12   0.722 (x0.28)  ok=True
+{
+ "gpu": "AMD Instinct MI300X VF",
+ "date": "2026-11-26",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "is_hip": true,
+ "baseline": "bf16_copy",
+ "units": 38,
+ "weights": 8190427136,
+ "all_bit_identical": true,
+ "total_ms": {
+  "bf16_copy": 9.591048993170261,
+  "2:9": 17.96874536573887,
+  "2:10": 17.653448522090912,
+  "2:11": 20.435394421219826,
+  "2:12": 30.217458426952362
+ },
+ "bf16_copy_over": {
+  "2:9": 0.5337628642374542,
+  "2:10": 0.5432960580573454,
+  "2:11": 0.4693351542660244,
+  "2:12": 0.3174009163065666
+ }
+}
+[10:50:54] exit 0; TIME DF11 8B r2: {'bf16_copy': 9.591, '2:9': 17.969, '2:10': 17.653, '2:11': 20.435, '2:12': 30.217} True
+[10:50:54] floor qwen3-0.6b
+model.layers.0           floor   0.018 ms  2971.6 GB/s  (copy 3440.8 GB/s)
+model.layers.1           floor   0.015 ms  3540.2 GB/s  (copy 2891.6 GB/s)
+model.layers.2           floor   0.015 ms  3491.8 GB/s  (copy 2999.8 GB/s)
+Traceback (most recent call last):
+  File "/root/k/df11-kernels/cuda/floor.py", line 94, in <module>
+    main()
+  File "/root/k/df11-kernels/cuda/floor.py", line 66, in main
+    assert write_only_ms < 0.85 * ms, f"{u}: reads not counted ({write_only_ms:.3f} vs {ms:.3f} ms)"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: model.layers.3: reads not counted (0.012 vs 0.014 ms)
+[10:50:55] exit 1: floor qwen3-0.6b
+[10:50:55] floor qwen3-8b
+lm_head                  floor   0.500 ms  4146.3 GB/s  (copy 3968.5 GB/s)
+model.embed_tokens       floor   0.496 ms  4181.0 GB/s  (copy 3954.0 GB/s)
+model.layers.0           floor   0.174 ms  3681.4 GB/s  (copy 3846.0 GB/s)
+model.layers.1           floor   0.180 ms  3678.7 GB/s  (copy 3850.4 GB/s)
+model.layers.2           floor   0.180 ms  3685.2 GB/s  (copy 3830.6 GB/s)
+model.layers.3           floor   0.177 ms  3729.8 GB/s  (copy 3828.0 GB/s)
+model.layers.4           floor   0.177 ms  3658.2 GB/s  (copy 3815.4 GB/s)
+model.layers.5           floor   0.173 ms  3703.8 GB/s  (copy 3850.7 GB/s)
+model.layers.6           floor   0.174 ms  3681.8 GB/s  (copy 3852.4 GB/s)
+model.layers.7           floor   0.175 ms  3667.9 GB/s  (copy 3843.6 GB/s)
+model.layers.8           floor   0.174 ms  3682.6 GB/s  (copy 3838.1 GB/s)
+model.layers.9           floor   0.174 ms  3678.7 GB/s  (copy 3864.7 GB/s)
+model.layers.10          floor   0.175 ms  3675.0 GB/s  (copy 3826.6 GB/s)
+model.layers.11          floor   0.174 ms  3690.2 GB/s  (copy 3824.3 GB/s)
+model.layers.12          floor   0.175 ms  3677.7 GB/s  (copy 3832.2 GB/s)
+model.layers.13          floor   0.176 ms  3655.6 GB/s  (copy 3841.1 GB/s)
+model.layers.14          floor   0.175 ms  3659.3 GB/s  (copy 3837.8 GB/s)
+model.layers.15          floor   0.176 ms  3653.7 GB/s  (copy 3853.7 GB/s)
+model.layers.16          floor   0.176 ms  3645.0 GB/s  (copy 3826.1 GB/s)
+model.layers.17          floor   0.176 ms  3653.0 GB/s  (copy 3845.0 GB/s)
+model.layers.18          floor   0.178 ms  3610.9 GB/s  (copy 3819.3 GB/s)
+model.layers.19          floor   0.175 ms  3662.0 GB/s  (copy 3816.4 GB/s)
+model.layers.20          floor   0.175 ms  3670.2 GB/s  (copy 3837.7 GB/s)
+model.layers.21          floor   0.174 ms  3683.3 GB/s  (copy 3822.2 GB/s)
+model.layers.22          floor   0.175 ms  3673.2 GB/s  (copy 3819.4 GB/s)
+model.layers.23          floor   0.176 ms  3655.5 GB/s  (copy 3841.4 GB/s)
+model.layers.24          floor   0.171 ms  3752.8 GB/s  (copy 3907.6 GB/s)
+model.layers.25          floor   0.174 ms  3684.2 GB/s  (copy 3867.6 GB/s)
+model.layers.26          floor   0.173 ms  3711.6 GB/s  (copy 3909.7 GB/s)
+model.layers.27          floor   0.176 ms  3649.6 GB/s  (copy 3880.0 GB/s)
+model.layers.28          floor   0.175 ms  3674.3 GB/s  (copy 3909.5 GB/s)
+model.layers.29          floor   0.173 ms  3711.2 GB/s  (copy 3866.3 GB/s)
+model.layers.30          floor   0.174 ms  3680.3 GB/s  (copy 3907.6 GB/s)
+model.layers.31          floor   0.174 ms  3692.0 GB/s  (copy 3863.5 GB/s)
+model.layers.32          floor   0.174 ms  3687.5 GB/s  (copy 3914.8 GB/s)
+model.layers.33          floor   0.176 ms  3647.6 GB/s  (copy 3891.0 GB/s)
+model.layers.34          floor   0.176 ms  3644.9 GB/s  (copy 3906.8 GB/s)
+model.layers.35          floor   0.175 ms  3676.7 GB/s  (copy 3858.8 GB/s)
+{
+ "gpu": "AMD Instinct MI300X VF",
+ "date": "2026-11-26",
+ "units": 38,
+ "bytes": 27319329893,
+ "floor_ms": 7.300427958369255,
+ "floor_GB_per_s": 3742.154576250691,
+ "grid": 2432,
+ "block": 256,
+ "copy_GB_per_s": 3869.7030972133057,
+ "decoder_over_floor": {
+  "bf16_copy": 1.3170521686443053,
+  "2:9": 2.4618901292099267,
+  "2:10": 2.4181793147850428,
+  "2:11": 2.801626020222952,
+  "2:12": 4.133181057292041
+ },
+ "decoder_GB_per_s": {
+  "bf16_copy": 2841.310819223388,
+  "2:9": 1520.033137080585,
+  "2:10": 1547.5091335744635,
+  "2:11": 1335.7081028084156,
+  "2:12": 905.393333700813
+ }
+}
+[10:51:01] exit 0: floor qwen3-8b
+[10:51:01] FLOOR DONE

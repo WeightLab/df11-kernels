@@ -21,3 +21,8 @@ the same unit, so the comparison is loose.
 - F3. floor.py's read check passes on every unit of both models (write-only time under 0.85x the floor).
 
 Cost: under 5 minutes of droplet inside session 4.
+
+## Check, 2026-11-26
+
+F1 held (7.300 ms), F2 held (2.42x), F3 missed on Qwen3-0.6B (layer 3: write-only 0.012 ms against 0.014); details in
+`README.md`.
