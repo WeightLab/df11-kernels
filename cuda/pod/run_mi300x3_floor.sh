@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # MI300X session 4 (2026-11-26), after the s4 chain (waits for S4_DONE, so no timing overlaps): DF11's memory floor
-# (floor.py) on Qwen3-0.6B and Qwen3-8B, compared with the bit sweep of idx8-kernels' run_mi300x3.sh part 4 (same units).
+# (floor.py) on Qwen3-0.6B and Qwen3-8B, compared with the DF11 bit sweep this script redoes first (part 4 of
+# idx8-kernels' run_mi300x3.sh stopped on 8 bits; same units).
 # A data point for H1 (SPEED_ACROSS_GPUS.md). Predictions: results/mi300x3/PREDICTIONS.md. Run in tmux from
 # df11-kernels/cuda. Ends with FLOOR DONE.
 set -uo pipefail

@@ -25,4 +25,4 @@ Cost: under 5 minutes of droplet inside session 4.
 ## Check, 2026-11-26
 
 F1 held (7.300 ms), F2 held (2.42x), F3 missed on Qwen3-0.6B (layer 3: write-only 0.012 ms against 0.014); details in
-`README.md`.
+`README.md`. Note: F2 was checked on the redone sweep at 9-12 bits (8 bits is outside the code's range), not 8-12.

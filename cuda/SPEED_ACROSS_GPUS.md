@@ -73,6 +73,11 @@ Evidence so far:
   7.300 ms (3,742 GB/s), v2 at its fastest (10 table bits) 2.42x it, 41% of the floor's rate
   (`results/mi300x3/README.md`, predictions F1-F3 there). H1 expects a decoder limited by its own work on such a GPU,
   and v2 is. The official kernel (NVIDIA PTX) cannot run there, so official / v2, the ratio H1 is about, is not measured.
+  Against the ordering of the bullet above: on the table's basis (share of spec bandwidth) v2 reaches 1,547.5 / 5,300 =
+  29 % on the MI300X, below the 1050 Ti's 44 % although its compute per byte is higher (0.12 against 0.09), and far
+  below the 3090's 72 % (0.17). So this point does not follow the simple compute-per-byte order: either weak evidence
+  against it, or a sign that CU-GHz and SM-GHz are not comparable units across vendors. Clock and CU count measured
+  in the run (`results/mi300x3/README.md`): about 2.1 GHz under load, 304 CUs.
 
 The PREDICTIONS.md table written during the run used 3.364 bytes per weight (estimated from file sizes, headers
 included); the measured 3.3367 changes its percentages by at most one point (78% there, 77% here).
