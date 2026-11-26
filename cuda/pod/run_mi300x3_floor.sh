@@ -6,7 +6,7 @@
 set -uo pipefail
 W=${W:-/root/w}; PY=${VENV:?VENV}/bin/python; R=results/mi300x3; mkdir -p $R; LOG=$PWD/$R/floor.log
 log() { echo "[$(date -u +%H:%M:%S)] $*" | tee -a "$LOG"; }
-for i in $(seq 720); do grep -q S4_DONE /root/g/out_s4/s4.log 2>/dev/null && break; sleep 10; done
+for i in $(seq 720); do grep -q S4_DONE /root/g/out_s4/s4.log 2>/dev/null && break; tmux has-session -t =s4 2>/dev/null || break; sleep 10; done
 log "start; df11-kernels $(cat COMMIT 2>/dev/null); $(grep -c S4_DONE /root/g/out_s4/s4.log) S4_DONE"
 (while true; do echo "=== $(date -u +%T)"; amd-smi metric -g 0 -u -p -c 2>&1 | grep -E "GFX_ACTIVITY|SOCKET_POWER|GFX_0:|^ +CLK:" | head -4; sleep 2; done) > $R/gpu_monitor_floor.txt 2>&1 &
 MON=$!
