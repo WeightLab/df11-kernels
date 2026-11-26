@@ -68,6 +68,12 @@ Evidence so far:
   rule it out. The bandwidth shares for the 3090, A40 and L40S are estimates against spec, not against a measured
   floor.
 
+- **Consistent, not a test (2026-11-26, MI300X):** a measured floor on a GPU with little compute per byte (304 CUs x
+  2.1 GHz / 5,300 GB/s = 0.12 CU-GHz per GB/s, specifications; a CU and an SM are not the same unit): Qwen3-8B floor
+  7.300 ms (3,742 GB/s), v2 at its fastest (10 table bits) 2.42x it, 41% of the floor's rate
+  (`results/mi300x3/README.md`, predictions F1-F3 there). H1 expects a decoder limited by its own work on such a GPU,
+  and v2 is. The official kernel (NVIDIA PTX) cannot run there, so official / v2, the ratio H1 is about, is not measured.
+
 The PREDICTIONS.md table written during the run used 3.364 bytes per weight (estimated from file sizes, headers
 included); the measured 3.3367 changes its percentages by at most one point (78% there, 77% here).
 

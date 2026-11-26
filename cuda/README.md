@@ -78,6 +78,7 @@ Only these combinations were tested; each result names its files.
 | inside ComfyUI (Extended node, clone branch idx8, cpu_offload): image equal to the BF16 reference pixel for pixel, official, v2 and idx8 | Lumina-Image-2.0, Anima Turbo v1.1 | GTX 1050 Ti (2026-10-26) |
 | decoder alone on Lumina-Image-2.0's 30 DF11 units: bit for bit, official, v2 and idx8 | Lumina-Image-2.0 | GTX 1050 Ti (2026-10-26) |
 | inside the `dfloat11` package: same tokens as its kernel, every module the same bits | Qwen3-0.6B and Qwen3-8B (dfloat11 0.5.0, transformers 4.57.6); the three models above (with the transformers-compat fix, transformers 5.17) | A40, L40S |
+| decoder alone (versions 1 and 2, HIP), every unit bit for bit; version 2 at 9-12 table bits (`results/mi300x/`, `results/mi300x3/`, 2026-11-25/26) | Qwen3-0.6B, Qwen3-8B | AMD Instinct MI300X (VF) |
 
 Speed, official kernel's time / ours: 1.57x on the RTX 3090 (Qwen3-8B), 1.26x per token
 inside the package on the A40 (Qwen3-8B), 0.96-0.97x on the L40S (the three models above),
@@ -113,7 +114,9 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
   (version 2, the default):
   - both passes (count, then decode) take up to three codes per lookup;
   - lookups of 11 bits (tables of 8 + 4 KiB), keeping only the codes that start inside
-    the window; DF11's own tables for longer codes;
+    the window; DF11's own tables for longer codes (on the MI300X 10 bits is 1.16x faster
+    than 11 on Qwen3-8B, `results/mi300x3/README.md`; the default is unchanged, a per-GPU
+    choice is open);
   - a warp-shuffle prefix sum instead of a scan in shared memory;
   - sign/mantissa bytes read in a coalesced write-out, four weights per 8-byte store,
     instead of by each thread at its own output position.
@@ -167,7 +170,8 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
    `dfloat11` package first (`integration.py`, above).
 2. ~~A fused DF11 decode + matrix-vector product reading standard DF11 files.~~ Tried
    2026-09-28 and set aside: see "A fused kernel, tried" below.
-3. AMD (HIP) and possibly Intel ports; `../../idx8-kernels/cuda/AMD.md` lists what that takes.
+3. ~~AMD (HIP)~~ and possibly Intel ports. AMD done 2026-10-17 (gfx90c iGPU) and 2026-11-25/26 (MI300X: bit for bit,
+   table bits and memory floor in `results/mi300x3/README.md`); `../../idx8-kernels/cuda/AMD.md` has the details.
 
 ## Reproduce
 
