@@ -40,6 +40,8 @@ legacy default stream. Run 2 gave the same result for the official decoder befor
 - The race of the issue's second case did not appear on this GPU in any of the cases tried, before or after the change,
   although the streams do not synchronise with the default one. Something else orders the decode before the matrix
   products here; not located.
-- This check has no positive control: we have not shown it can detect a race on this setup (NORMS 5.1). So it says
-  "not reproduced here", not "absent". The first case of the issue (CUDA graphs) does reproduce
+- ~~This check has no positive control: we have not shown it can detect a race on this setup (NORMS 5.1). So it says
+  "not reproduced here", not "absent".~~ 2026-12-12: the positive control failed (`../gtx1050ti_stream_control/`): a
+  race injected on purpose did not show either, so this check cannot detect the race on this setup and its result
+  carries no information about the issue's second case. The first case of the issue (CUDA graphs) does reproduce
   (`../gtx1050ti_stream/`).

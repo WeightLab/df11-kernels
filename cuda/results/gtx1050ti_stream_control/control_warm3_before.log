@@ -1,0 +1,23 @@
+dfloat11 from <clone-before>/dfloat11/dfloat11.py
+C3 {"sleep_cycles": 400000000, "sleep_ms": 301.41748046875}
+Loading DFloat11 safetensors:   0%|          | 0/29 [00:00<?, ?it/s]Loading DFloat11 safetensors:   3%|▎         | 1/29 [00:01<00:29,  1.07s/it]Loading DFloat11 safetensors:  14%|█▍        | 4/29 [00:01<00:05,  4.19it/s]Loading DFloat11 safetensors:  24%|██▍       | 7/29 [00:01<00:02,  7.77it/s]Loading DFloat11 safetensors:  34%|███▍      | 10/29 [00:01<00:01, 11.40it/s]Loading DFloat11 safetensors:  45%|████▍     | 13/29 [00:01<00:01, 14.93it/s]Loading DFloat11 safetensors:  55%|█████▌    | 16/29 [00:01<00:00, 17.88it/s]Loading DFloat11 safetensors:  66%|██████▌   | 19/29 [00:01<00:00, 20.56it/s]Loading DFloat11 safetensors:  79%|███████▉  | 23/29 [00:01<00:00, 23.94it/s]Loading DFloat11 safetensors:  93%|█████████▎| 27/29 [00:01<00:00, 26.78it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:02<00:00, 14.33it/s]
+Total model size: 1.2229 GB
+Allocated 15728640 bf16 on device cuda:0
+official {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 1.8792449110000007}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4739192500000229}, "C4": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.38412074200002166}}
+Loading DFloat11 safetensors:   0%|          | 0/29 [00:00<?, ?it/s]Loading DFloat11 safetensors:   3%|▎         | 1/29 [00:01<00:31,  1.11s/it]Loading DFloat11 safetensors:  14%|█▍        | 4/29 [00:01<00:06,  4.12it/s]Loading DFloat11 safetensors:  24%|██▍       | 7/29 [00:01<00:02,  7.56it/s]Loading DFloat11 safetensors:  38%|███▊      | 11/29 [00:01<00:01, 12.17it/s]Loading DFloat11 safetensors:  48%|████▊     | 14/29 [00:01<00:00, 15.38it/s]Loading DFloat11 safetensors:  62%|██████▏   | 18/29 [00:01<00:00, 19.29it/s]Loading DFloat11 safetensors:  72%|███████▏  | 21/29 [00:01<00:00, 21.34it/s]Loading DFloat11 safetensors:  83%|████████▎ | 24/29 [00:01<00:00, 22.84it/s]Loading DFloat11 safetensors:  97%|█████████▋| 28/29 [00:02<00:00, 26.01it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:02<00:00, 14.07it/s]
+Total model size: 1.2229 GB
+v2 {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4522075579999978}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4639741189999995}, "C4": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.3699248300000022}}
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-12-12",
+ "tokens": 64,
+ "spin_cycles": 20000000,
+ "warm": 3,
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "cupy": "14.2.0",
+  "transformers": "5.17.0",
+  "python": "3.12.3",
+  "dfloat11": "WeightLab clone (commit in the run's log)"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-12T08:08:25Z",
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "cupy": "14.2.0",
+ "python": "3.12.3",
+ "uname": "6.18.58.1-microsoft-standard-WSL2",
+ "n": 1048576,
+ "spin": 200000000,
+ "rows": [
+  {
+   "copy_saw_ones": 0,
+   "copy_saw_zeros": 1048576,
+   "a_ms": 157.63763427734375,
+   "b_done_after_a_start_ms": 0.09625600278377533
+  },
+  {
+   "copy_saw_ones": 0,
+   "copy_saw_zeros": 1048576,
+   "a_ms": 140.0113983154297,
+   "b_done_after_a_start_ms": 0.09612800180912018
+  },
+  {
+   "copy_saw_ones": 0,
+   "copy_saw_zeros": 1048576,
+   "a_ms": 129.68141174316406,
+   "b_done_after_a_start_ms": 0.0942080020904541
+  },
+  {
+   "copy_saw_ones": 0,
+   "copy_saw_zeros": 1048576,
+   "a_ms": 122.14793395996094,
+   "b_done_after_a_start_ms": 0.09391999989748001
+  },
+  {
+   "copy_saw_ones": 0,
+   "copy_saw_zeros": 1048576,
+   "a_ms": 118.79730987548828,
+   "b_done_after_a_start_ms": 0.09728000313043594
+  }
+ ],
+ "race_seen": true
+}

@@ -1,0 +1,12 @@
+[2026-12-12T08:09:39Z] start; df11-kernels 789b691; clone before 6e8c9d3, after 614f1a4
+[2026-12-12T08:10:55Z] stream_control_check (warm 3), clone before
+[2026-12-12T08:11:46Z] stream_control_check before exit 0
+C3 {"sleep_cycles": 400000000, "sleep_ms": 301.41748046875}
+official {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 1.8792449110000007}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4739192500000229}, "C4": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.38412074200002166}}
+v2 {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4522075579999978}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4639741189999995}, "C4": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.3699248300000022}}
+[2026-12-12T08:11:46Z] stream_control_check (warm 3), clone after
+[2026-12-12T08:12:12Z] stream_control_check after exit 0
+C3 {"sleep_cycles": 400000000, "sleep_ms": 238.02061462402344}
+official {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4783866999999873}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.40055812500000343}, "C4": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.361865349999988}}
+v2 {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.412419701999994}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.41886981799999035}, "C4": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.35650177500002656}}
+[2026-12-12T08:12:12Z] ALL DONE

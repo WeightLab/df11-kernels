@@ -1,0 +1,68 @@
+{
+ "summary": {
+  "gpu": "NVIDIA GeForce GTX 1050 Ti",
+  "date": "2026-12-12",
+  "tokens": 64,
+  "spin_cycles": 20000000,
+  "warm": 3,
+  "versions": {
+   "torch": "2.14.1+cu126",
+   "cupy": "14.2.0",
+   "transformers": "5.17.0",
+   "python": "3.12.3",
+   "dfloat11": "WeightLab clone (commit in the run's log)"
+  }
+ },
+ "rows": {
+  "C3": {
+   "sleep_cycles": 400000000,
+   "sleep_ms": 301.41748046875
+  },
+  "official": {
+   "C1": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 1.8792449110000007
+   },
+   "C2": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 0.4739192500000229
+   },
+   "C4": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 0.38412074200002166
+   }
+  },
+  "v2": {
+   "C1": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 0.4522075579999978
+   },
+   "C2": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 0.4639741189999995
+   },
+   "C4": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 0.3699248300000022
+   }
+  }
+ }
+}

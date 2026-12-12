@@ -1,0 +1,53 @@
+{
+ "summary": {
+  "gpu": "NVIDIA GeForce GTX 1050 Ti",
+  "date": "2026-12-12",
+  "tokens": 64,
+  "spin_cycles": 20000000,
+  "versions": {
+   "torch": "2.14.1+cu126",
+   "cupy": "14.2.0",
+   "transformers": "5.17.0",
+   "python": "3.12.3",
+   "dfloat11": "WeightLab clone (commit in the run's log)"
+  }
+ },
+ "rows": {
+  "C3": {
+   "sleep_cycles": 400000000,
+   "sleep_ms": 300.86553955078125
+  },
+  "official": {
+   "C1": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 2.0044875639999873
+   },
+   "C2": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 0.47796866900000623
+   }
+  },
+  "v2": {
+   "C1": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 0.4440524800000105
+   },
+   "C2": {
+    "equal": true,
+    "max_abs_diff": 0.0,
+    "cosine": 1.0000001192092896,
+    "argmax_equal": true,
+    "seconds": 0.43506475799998157
+   }
+  }
+ }
+}

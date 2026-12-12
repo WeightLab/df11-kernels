@@ -1,0 +1,12 @@
+[2026-12-12T08:04:26Z] start; df11-kernels 90239a0; clone before 6e8c9d3, after 614f1a4
+[2026-12-12T08:05:43Z] stream_control_check, clone before
+[2026-12-12T08:06:37Z] stream_control_check before exit 0
+C3 {"sleep_cycles": 400000000, "sleep_ms": 300.86553955078125}
+official {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 2.0044875639999873}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.47796866900000623}}
+v2 {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4440524800000105}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.43506475799998157}}
+[2026-12-12T08:06:37Z] stream_control_check, clone after
+[2026-12-12T08:07:03Z] stream_control_check after exit 0
+C3 {"sleep_cycles": 400000000, "sleep_ms": 237.91001892089844}
+official {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.5033826250000004}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.42304856100000165}}
+v2 {"C1": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4474828900000034}, "C2": {"equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true, "seconds": 0.4113682159999996}}
+[2026-12-12T08:07:03Z] ALL DONE
