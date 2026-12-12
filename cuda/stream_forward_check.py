@@ -29,8 +29,10 @@ SLEEP_CYCLES = 400_000_000  # about 0.24 s at 1.7 GHz: longer than one forward o
 
 def stream_flags(ptr):
     lib = ctypes.CDLL("libcuda.so.1")
+    lib.cuStreamGetFlags.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint)]  # without them ctypes passes
+    lib.cuStreamGetFlags.restype = ctypes.c_int  # the pointer as a 32-bit int (segfault, first run of 2026-12-12)
     flags = ctypes.c_uint(99)
-    rc = lib.cuStreamGetFlags(ctypes.c_void_p(ptr), ctypes.byref(flags))
+    rc = lib.cuStreamGetFlags(ptr or None, ctypes.byref(flags))
     return int(flags.value) if rc == 0 else f"cuStreamGetFlags error {rc}"
 
 
