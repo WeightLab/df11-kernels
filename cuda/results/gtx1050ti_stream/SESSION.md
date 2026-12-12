@@ -50,3 +50,7 @@ The eager reference is the mode measured bit for bit against the source weights 
   both decoders. Scope: one GPU, one model, 8 units and one 64-token forward; the idx8 path was not run here (CPU
   test only, `tests/test_stream.py` in the clone).
 - The second point (a race on a non-default stream) did not appear in our side-stream check.
+- Not measured: the compression-time correctness check (`check_correctness`), which launches the same way. Left out
+  on purpose, as a cost/benefit decision of the author's (2026-12-12): it needs its own GPU run for a path few people
+  use, and the side-stream result above already points to a harmless outcome. The clone applies the change there too
+  (614f1a4).
