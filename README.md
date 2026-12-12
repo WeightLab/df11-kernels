@@ -3,6 +3,9 @@
 > AI-built, human-directed: Claude Code (Anthropic) did most of the coding, debugging and
 > test runs; the author chose what to build and measure, and decides what is published.
 
+The repository was regenerated on 2026-12-12 to keep small private details (a user name, a local path) out of its
+public history; dates and contents otherwise unchanged, see `REWRITTEN_HASHES.md`.
+
 Decoders for **standard DFloat11 files** (the official compressor's or
 [df11pack](https://github.com/WeightLab/df11pack)'s default output), read unchanged. One
 folder per backend; each holds its own code, tests and results.
