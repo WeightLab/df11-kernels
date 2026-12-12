@@ -45,8 +45,9 @@ def run_case(model, ids, ref, make_stream, busy):
     with torch.inference_mode(), torch.cuda.stream(s):
         out = model(input_ids=ids, use_cache=False).logits.float().clone()
     torch.cuda.synchronize()
-    del keep
-    return {"stream_flags": stream_flags(s.cuda_stream), "equal": bool(torch.equal(out, ref)),
+    flags = stream_flags(s.cuda_stream)  # before the CuPy stream is released (error 201 and a segfault otherwise)
+    del s, keep
+    return {"stream_flags": flags, "equal": bool(torch.equal(out, ref)),
             "max_abs_diff": float((out - ref).abs().max()),
             "cosine": float(torch.nn.functional.cosine_similarity(out.reshape(-1), ref.reshape(-1), dim=0)),
             "argmax_equal": bool(torch.equal(out.argmax(-1), ref.argmax(-1)))}
