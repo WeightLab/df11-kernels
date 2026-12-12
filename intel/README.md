@@ -14,7 +14,7 @@ author's machine reached over the network; Intel's OpenCL driver (NEO 24.35) and
 **Made in idx8-kernels/intel, moved here 2026-10-04.** The kernel was written next to the
 idx8 OpenCL kernels and shared their harness; it was split out with copies of the two pieces
 it used (`device()` and the BF16 copy kernel, in `df11_cl.py`). Its first three GPU sessions
-(raw data) stay in `../../idx8-kernels/intel/results/`; the commits they cite are in
+(raw data) stay in [idx8-kernels/intel/results/](https://github.com/WeightLab/idx8-kernels/tree/main/intel/results); the commits they cite are in
 idx8-kernels' history. `RESULTS.md` here holds their results and the sessions run since.
 
 Status: `RESULTS.md`.
@@ -28,7 +28,8 @@ Status: `RESULTS.md`.
 - `test_df11_cl.py` (tests), `mutants.py` (kernel mutants the tests must catch).
 - `make_testdata.py`, `testdata/`: synthetic units (large exponents; a 1-bit code).
 - `run_gpu_session.sh`: one session on the GPU machine. `results/`: every output.
-- `METHODOLOGY.md`, `PREDICTIONS.md`, `RESULTS.md`.
+- `METHODOLOGY.md`, `RESULTS.md`. The GPU sessions, with their predictions, ran in idx8-kernels/intel; `results/`
+  here holds only CPU (pocl) test and mutant runs, which had no predictions.
 
 Norms: `../NORMS.md`; reporting problems: `../REPORTING.md`.
 

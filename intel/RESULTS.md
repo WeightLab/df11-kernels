@@ -3,7 +3,7 @@
 Sections 1 and 2 were written in idx8-kernels/intel (its RESULTS sections 8 and 9) and moved
 here with the kernel on 2026-10-04, unchanged except for paths and one note in parentheses
 (how many of the 33 mutants were on the idx8 kernels). Their raw data stays there,
-in `../../idx8-kernels/intel/results/`; the commits they cite are in idx8-kernels' history.
+in [idx8-kernels/intel/results/](https://github.com/WeightLab/idx8-kernels/tree/main/intel/results); the commits they cite are in idx8-kernels' history.
 
 ## 1. A decoder for standard DFloat11 files (2026-10-04)
 
@@ -12,7 +12,7 @@ output): a port of `../cuda`'s version 2 to OpenCL, one work-group per group of 
 (the format's), 512 / T windows per work-item, two passes (count, prefix sum, decode into
 place), multi-code tables in global memory. Data: Qwen3-0.6B compressed by df11pack to DF11
 (`results/compress_qwen3-0.6b_df11.log`); session
-`../../idx8-kernels/intel/results/hd500_20261004T071236Z/` (idx8-kernels commit 5ccd7ce).
+[idx8-kernels `intel/results/hd500_20261004T071236Z/`](https://github.com/WeightLab/idx8-kernels/tree/main/intel/results/hd500_20261004T071236Z) (idx8-kernels commit 5ccd7ce).
 
 **Correctness (measured).** df11p, df11m11 and df11m12 decode all 28 units bit for bit
 with Intel's driver and Mesa's (6 checks). 32 of 33 mutants caught on the GPU (23 of them on
@@ -37,8 +37,8 @@ start directly. More work-items per group (fewer windows each) is faster, up to 
 
 ## 2. The tests' reach on this GPU (2026-10-04)
 
-Data: `../../idx8-kernels/intel/results/hd500_20261004T082139Z/`,
-`../../idx8-kernels/intel/results/hd500_20261004T084835Z/`. With the 1-bit-code unit
+Data: [idx8-kernels `intel/results/hd500_20261004T082139Z/`](https://github.com/WeightLab/idx8-kernels/tree/main/intel/results/hd500_20261004T082139Z),
+[idx8-kernels `intel/results/hd500_20261004T084835Z/`](https://github.com/WeightLab/idx8-kernels/tree/main/intel/results/hd500_20261004T084835Z). With the 1-bit-code unit
 (`testdata/dominant`) and a timeout in the mutant runner, 32 of the 33 mutants were caught on
 the GPU in one run (the hang reported by the timeout); the remaining one, a missing barrier
 in the DF11 prefix sum, is a race: caught in the session of section 1, missed in the next. A

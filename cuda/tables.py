@@ -1,6 +1,6 @@
 """Lookup tables built on the host from a unit's DF11 tables (`luts`): one code per lookup of
 `bits` bits (12 by default; fast_lut), up to three (multi_lut), and the lengths inside a
-multi-code entry (multi_lut_prefix). Copied from ../../idx8-kernels/cuda/units.py, where they were tested.
+multi-code entry (multi_lut_prefix). Copied from WeightLab/idx8-kernels, cuda/units.py, where they were tested.
 """
 import numpy as np
 
@@ -12,7 +12,7 @@ def fast_lut(luts, bits=FAST_BITS):
     length << 8 | symbol when the code there is at most `bits` long,
     else 0 (the kernel then walks DF11's tables).
 
-    Corrected 2026-10-04 (found in ../../idx8-kernels/intel, RESULTS section 5): this used to decode x
+    Corrected 2026-10-04 (found in WeightLab/idx8-kernels, intel/, RESULTS section 5): this used to decode x
     followed by zeros, assuming a prefix code decodes the same whatever follows it. DF11's
     tables (official encoder) hold leftover bytes at positions a real stream never reaches;
     after a code longer than `bits` the zero padding can reach them and return a wrong short

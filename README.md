@@ -13,15 +13,15 @@ folder per backend; each holds its own code, tests and results.
 | backend | where | details |
 |---|---|---|
 | NVIDIA GPUs (CUDA) | [`cuda/`](cuda/) | [cuda/README.md](cuda/README.md); also the adapter for the official `dfloat11` package, the fused decode + matvec attempt, and the evidence for the transformers-compatibility fix |
-| Intel GPUs (OpenCL) | [`intel/`](intel/) | [intel/README.md](intel/README.md); made in idx8-kernels/intel and moved here on 2026-10-04 (its first sessions' raw data stays there) |
+| Intel GPUs (OpenCL) | [`intel/`](intel/) | [intel/README.md](intel/README.md); made in [idx8-kernels/intel](https://github.com/WeightLab/idx8-kernels/tree/main/intel) and moved here on 2026-10-04 (its first sessions' raw data stays there) |
 
 Results, with the GPUs and models they cover, are in each folder's README; they are not
-repeated here. The measurements of the fused attempt are in idx8-kernels, `cuda/results/df11_fused/`.
+repeated here. The measurements of the fused attempt are in idx8-kernels, [`cuda/results/df11_fused/`](https://github.com/WeightLab/idx8-kernels/tree/main/cuda/results/df11_fused).
 
 Until 2026-10-04, `cuda/` was the repository `df11-new-decoders`; its history is in this
 repository's log. `intel/` came from idx8-kernels on 2026-10-04 as a copy, without its history; the
-commits its docs cite are in idx8-kernels' log.
-Commit hashes from a8ef4c2 to f600916 (2026-10-26/27) cited in docs and logs are old ones: see [REWRITTEN_HASHES.md](REWRITTEN_HASHES.md).
+commits its docs cite are in [idx8-kernels](https://github.com/WeightLab/idx8-kernels)' log.
+Commit hashes cited in docs and logs written before 2026-12-12 are the old ones: look them up in [REWRITTEN_HASHES.md](REWRITTEN_HASHES.md).
 
 ## How this was made
 

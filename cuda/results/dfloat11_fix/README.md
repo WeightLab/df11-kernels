@@ -1,7 +1,8 @@
 # GPU checks of the DFloat11 transformers-compat fix
 
 The fix is on the local branch fix/transformers-compat of a clone of LeanModels/DFloat11
-(`../../../DFloat11`, not pushed): 33b25b8 (renaming, errors instead of silent skips,
+(~~not pushed~~ pushed on 2026-09-27/28 as branch `fix/transformers-compat` of the author's fork
+ArnauFerma/DFloat11, LeanModels/DFloat11 PR #43; also in [dfloat11-weightlab](https://github.com/WeightLab/dfloat11-weightlab)): 33b25b8 (renaming, errors instead of silent skips,
 imports) and 0b1bfc5 (MoE experts fused by transformers 5). Predictions and their
 checks: `../../dfloat11_fix/PREDICTIONS.md`.
 

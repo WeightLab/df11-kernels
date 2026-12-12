@@ -1,4 +1,4 @@
-"""Copied from ../../idx8-kernels/cuda/hostref.py.
+"""Copied from WeightLab/idx8-kernels, cuda/hostref.py.
 
 BF16 helpers on the host (numpy), for the fused-kernel benches when torch cannot run
 on the GPU (no ROCm torch build for gfx90c, for example): the float64 reference y = W x

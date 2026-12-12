@@ -1,4 +1,4 @@
-"""Copied from ../../idx8-kernels/cuda/test_hostref.py.
+"""Copied from WeightLab/idx8-kernels, cuda/test_hostref.py.
 
 hostref against a brute-force rounding: every finite BF16 value, sorted, nearest one
 chosen in float64, ties to the even bit pattern. CPU only.

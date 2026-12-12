@@ -12,7 +12,7 @@ The numbers quoted so far mix two quantities:
 - **per token** (`e2e_dfloat11.py`, `e2e_clone.py`): generation through the dfloat11 package, where decoding is one
   part of each token's time, next to the matrix products, the rest of the model and the host's Python.
 
-The per-token ratio is always closer to 1 than the kernel ratio, by an amount that depends on the model size (how much
+In the three cases measured both ways, the per-token ratio is closer to 1 than the kernel ratio, by an amount that depends on the model size (how much
 of a token is decoding) and on the host. On the GTX 1050 Ti desktop the host alone sets the pace: the plain BF16
 model, with no decoding at all, needs 72.16 ms per token with the GPU less than half busy, so v2's 1.90x kernel
 ratio shows as 1.085x per token (`results/gtx1050ti/SESSION.md`). The per-token figures (1.26x on an A40 with
@@ -29,7 +29,7 @@ with the GPU's specification bandwidth, not with a measured floor. Only the 1050
 
 | GPU | SMs x SM clock in the run | spec GB/s | SM-GHz per GB/s | model | official: % of bandwidth | v2: % of bandwidth | official / v2 |
 |---|---|---|---|---|---|---|---|
-| GTX 1050 Ti | 6 x 1.70 GHz | 112 | 0.09 | Qwen3-0.6B | 26.6% of the measured copy (23% of spec) | 50.7% of the copy (44% of spec) | **1.90** |
+| GTX 1050 Ti | 6 x 1.70 GHz | 112 | 0.09 | Qwen3-0.6B | 26.7% of the measured copy (23% of spec) | 50.7% of the copy (44% of spec) | **1.90** |
 | RTX 3090 | 82 x 1.95 GHz | 936 | 0.17 | Qwen3-0.6B | 42% (est.) | 61% (est.) | **1.47** |
 | RTX 3090 | 82 x 1.95 GHz | 936 | 0.17 | Qwen3-8B | 46% (est.) | 72% (est.) | **1.57** |
 | A40 | 84 x 1.725 GHz | 696 | 0.21 | Qwen3-8B | 57% (est.) | not measured | |
@@ -37,7 +37,7 @@ with the GPU's specification bandwidth, not with a measured floor. Only the 1050
 
 Sources: `results/gtx1050ti/bench_qwen3-0.6b.json`, `floor_qwen3-0.6b.json`; `results/bench_qwen3-*_GeForce_RTX_3090_v2.json`;
 `results/bench_qwen3-8b_A40.json`; `results/families/bench_*_L40S.json`. Clocks: the most frequent SM clock under
-load in each run's `gpu_monitor*.csv` (`../../idx8-kernels/cuda/results/families/gpu_monitor_L40S.csv` for the
+load in each run's `gpu_monitor*.csv` ([idx8-kernels `cuda/results/families/gpu_monitor_L40S.csv`](https://github.com/WeightLab/idx8-kernels/blob/main/cuda/results/families/gpu_monitor_L40S.csv) for the
 L40S). Spec bandwidths are NVIDIA's published figures.
 
 ## Hypothesis H1: the ratio follows each GPU's compute / bandwidth balance
@@ -56,7 +56,7 @@ Evidence so far:
 
 - **For, predicted before the run:** on the 1050 Ti, H1 predicted the official kernel under 50% of the copy
   bandwidth and official / v2 at least 1.4 (`results/gtx1050ti/PREDICTIONS.md`, committed 13:12:48 UTC, before
-  `bench.py` ran). Measured: 26.6% and 1.90x.
+  `bench.py` ran). Measured: 26.7% and 1.90x.
 - **For, after the fact:** across the four GPUs, the order of SM-GHz per GB/s (0.09, 0.17, 0.21, 0.41) is the order of
   the official kernel's share of the bandwidth (23%, 42-46%, 57%, 77% of spec) and the reverse order of the ratio
   (1.90, 1.47-1.57, not measured, 0.96). Scaling the official kernel's RTX 3090 time on Qwen3-0.6B (3.778 ms) by SM-GHz

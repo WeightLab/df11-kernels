@@ -3,14 +3,15 @@
 > AI-built, human-directed: Claude Code (Anthropic) did most of the coding, debugging and
 > test runs; the author chose what to build and measure, and decides what is published.
 
-**Moved 2026-10-04:** until then this was the repository `df11-new-decoders`; it is now the CUDA folder of df11-kernels. Its history came along, so the commit hashes cited here are in this repository's log. The scripts in `pod/` and `pr43/run_pr43.sh` are kept as they ran: they expect the old layout on the pod (`idx8-decode/`, `df11-new-decoders/`, `mantissa_compression/`, `df11pack/` side by side), so to rerun one, upload this folder under its old name.
+**Moved 2026-10-04:** until then this was the repository `df11-new-decoders`; it is now the CUDA folder of df11-kernels. Its history came along, so the commit hashes cited here are in this repository's log. The scripts in `pod/` and `pr43/run_pr43.sh` are kept as they ran: they expect the old layout on the pod (`idx8-decode/`, `df11-new-decoders/`, `mantissa_compression/`, `df11pack/` side by side), so to rerun one, upload this folder under its old name. A few also call code from repositories that are not public (`mantissa_compression`; gguf-compression for `results/mi300x3/`); those runs cannot be repeated from public code.
 
 New GPU decoders for **standard DFloat11 files**: the files the official DFloat11
 compressor or [df11pack](https://github.com/WeightLab/df11pack) writes, read unchanged.
 The aim is a decoder that is faster than DFloat11's own kernel, gives the same weights
 bit for bit, and can later run on more GPUs than NVIDIA's.
 
-**Status (2026-10-26):** exact on every model and GPU tested; faster than the official
+**Status (2026-12-12):** exact in eager decoding on every model and GPU tested; under CUDA-graph replay only since
+[dfloat11-weightlab](https://github.com/WeightLab/dfloat11-weightlab) 614f1a4 launches on PyTorch's current stream (2026-12-12 entry below). Faster than the official
 kernel on some GPUs and not on others (see "Tested on"). Why the ratio differs between
 GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
 
@@ -38,7 +39,7 @@ GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
 
 - **2026-10-26, NVIDIA GTX 1050 Ti (compute capability 6.1), the author's desktop**
   (`results/gtx1050ti/SESSION.md`): first run below compute capability 8.0 and first GPU run
-  of the WeightLab/dfloat11 clone with v2 integrated. Qwen3-0.6B: every unit bit for bit
+  of the WeightLab/dfloat11 clone (now [dfloat11-weightlab](https://github.com/WeightLab/dfloat11-weightlab)) with v2 integrated. Qwen3-0.6B: every unit bit for bit
   against the source, both kernels; kernel alone 1.90x the official kernel (29.77 against
   56.63 ms); inside the clone the same tokens and all 28 modules the same bits, 1.085x per
   token, a figure set by this desktop's CPU (the BF16 model needs 72.16 ms per token alone).
@@ -74,14 +75,14 @@ GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
   about 15% of it; the rest is not explained, and is within the 2.6% the official
   kernel's time varied between two runs.
 
-## Tested on (2026-09-28, GTX 1050 Ti and ComfyUI added 2026-10-26)
+## Tested on (2026-09-28; GTX 1050 Ti and ComfyUI added 2026-10-26, AMD 2026-10-17 and 2026-11-25/26)
 
 Only these combinations were tested; each result names its files.
 
 | what | models | GPUs |
 |---|---|---|
 | decoder alone (version 2), every unit bit for bit against the source | Qwen3-0.6B, Qwen3-8B, DeepSeek-R1-Distill-Llama-8B, Mistral-Nemo-Instruct-2407, Phi-4-reasoning-plus | RTX 3090, L40S, GTX 1050 Ti (Qwen3-0.6B, 2026-10-26) (version 1 also on an A40) |
-| inside the WeightLab/dfloat11 clone (v2 integrated): same tokens as `decoder="official"`, every module the same bits | Qwen3-0.6B (transformers 5.17.0) | GTX 1050 Ti (2026-10-26) |
+| inside the WeightLab/dfloat11 clone (now dfloat11-weightlab; v2 integrated): same tokens as `decoder="official"`, every module the same bits | Qwen3-0.6B (transformers 5.17.0) | GTX 1050 Ti (2026-10-26) |
 | inside ComfyUI (Extended node, clone branch idx8, cpu_offload): image equal to the BF16 reference pixel for pixel, official, v2 and idx8 | Lumina-Image-2.0, Anima Turbo v1.1 | GTX 1050 Ti (2026-10-26) |
 | decoder alone on Lumina-Image-2.0's 30 DF11 units: bit for bit, official, v2 and idx8 | Lumina-Image-2.0 | GTX 1050 Ti (2026-10-26) |
 | inside the `dfloat11` package: same tokens as its kernel, every module the same bits | Qwen3-0.6B and Qwen3-8B (dfloat11 0.5.0, transformers 4.57.6); the three models above (with the transformers-compat fix, transformers 5.17) | A40, L40S |
@@ -147,7 +148,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 - `df11_kernels.py` was `kernels.py` until 2026-09-27: transformers 5 imports a package
   named `kernels` when it finds one, and picked up this file instead.
 - `df11format.py`, `tables.py`: reading DF11 units from safetensors, and the lookup tables
-  built on the host. Copied from `../../idx8-kernels/cuda`, where they were developed.
+  built on the host. Copied from [idx8-kernels/cuda](https://github.com/WeightLab/idx8-kernels/tree/main/cuda), where they were developed.
 - `bench.py`: both decoders on the same DF11 files, each checked bit for bit against the
   source weights, both timed (CUDA events, median of 20).
 - `pod/run.sh`: that benchmark on a rented GPU, on Qwen3-8B and Qwen3-0.6B compressed by
@@ -155,7 +156,8 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 
 ## Checked so far (CPU)
 
-`test_reference.py` on df11pack's DF11 output of Qwen3-0.6B (`../../idx8-kernels/cuda/work`):
+`test_reference.py` on df11pack's DF11 output of Qwen3-0.6B (revision c1899de, `df11pack compress SRC --arch qwen3-4b
+-o DF11_DIR`; not committed, set `DF11_DIR` and `SOURCE_DIR`):
 
 - DF11 decoding as `decode.cu` does it, window group by window group, gives the source
   weights bit for bit, and each group's count lands on the next group's
@@ -178,7 +180,7 @@ Predictions for both runs, and how they fared: `results/PREDICTIONS.md`.
 2. ~~A fused DF11 decode + matrix-vector product reading standard DF11 files.~~ Tried
    2026-09-28 and set aside: see "A fused kernel, tried" below.
 3. ~~AMD (HIP)~~ and possibly Intel ports. AMD done 2026-10-17 (gfx90c iGPU) and 2026-11-25/26 (MI300X: bit for bit,
-   table bits and memory floor in `results/mi300x3/README.md`); `../../idx8-kernels/cuda/AMD.md` has the details.
+   table bits and memory floor in `results/mi300x3/README.md`); [idx8-kernels/cuda/AMD.md](https://github.com/WeightLab/idx8-kernels/tree/main/cuda/AMD.md) has the details.
 
 ## Reproduce
 
@@ -211,7 +213,7 @@ whose index removes that cost.
 11-bit) was wrong for some DF11 tables. It decoded each window followed by zeros, assuming a
 prefix code decodes the same whatever follows it; after a code longer than the table the
 zeros can reach a position the official encoder fills with a leftover byte, and return a
-wrong short code. Found in ../../idx8-kernels/intel (its RESULTS section 5) on a synthetic unit with
+wrong short code. Found in [idx8-kernels/intel](https://github.com/WeightLab/idx8-kernels/tree/main/intel) (its RESULTS section 5) on a synthetic unit with
 large exponents; fixed the same day (an entry is kept only if every value of the next bits,
 up to 16, gives the same symbol within the first two tables). `testdata/` and
 `test_reference.LargeExponents`, which fail on the old version. No result here is affected:

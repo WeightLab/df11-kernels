@@ -6,7 +6,6 @@ with the source BF16 weights. Exit 1 on any difference.
 
 import argparse
 import json
-import platform
 import time
 
 import numpy as np
@@ -49,7 +48,6 @@ def main():
         "platform": dev.platform.name,
         "driver": dev.driver_version,
         "pyopencl": cl.VERSION_TEXT,
-        "host": platform.node(),
         "threads": a.threads,
         "variant": a.variant,
         "units": len(rows),

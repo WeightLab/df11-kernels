@@ -8,7 +8,6 @@ each configuration's output is checked against the source before it is timed.
 
 import argparse
 import json
-import platform
 import time
 
 import numpy as np
@@ -59,7 +58,6 @@ def main():
         "platform": dev.platform.name,
         "driver": dev.driver_version,
         "pyopencl": cl.VERSION_TEXT,
-        "host": platform.node(),
         "reps": a.reps,
         "units": len(rows),
         "weights": W,
