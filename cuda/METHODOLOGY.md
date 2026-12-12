@@ -41,7 +41,7 @@ cupy compiles the kernels at run time (NVRTC; hiprtc on AMD). The official kerne
   BF16 reference built the same way (`comfyui/comfyui_test.py`), plus a repeat and another seed that must differ.
 - Token comparisons are made on one GPU: greedy tokens can differ between GPUs with byte-identical weights
   (`RESULTS.md` section 4).
-- Fused kernels: within 2^-8 of a float64 product, the same bits on a rerun, a sign-flip mutant caught.
+- Fused kernels: the largest error within 2^-8 of the largest |y| of a float64 product, the same bits on a rerun, a sign-flip mutant caught.
 - CPU tests (`test_reference.py`, `test_integration.py`, `test_hostref.py`, `test_fused.py`) and one-line mutants the
   tests must fail on (`run_mutants.py`, `dfloat11_fix/run_mutants.py`).
 - GPU checks that only show a difference when something goes wrong carry a positive control where one could be made

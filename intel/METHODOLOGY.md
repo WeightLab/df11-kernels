@@ -11,7 +11,7 @@ same number of BF16 weights on that GPU?
 Qwen/Qwen3-0.6B at c1899de (`model.safetensors` SHA-256 f47f7117...874b), compressed by
 df11pack 0.1.1 to standard DF11 (`--safe`): 28 units (one per layer, 7 matrices each).
 Command, version and output: `results/compress_qwen3-0.6b_df11.log`. The embedding is not
-compressed (tied, stored as is). Synthetic units in `testdata/` (README there).
+compressed (tied, stored as is). Synthetic units in `testdata/` (made by `make_testdata.py`).
 
 ## Hardware and software
 

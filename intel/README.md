@@ -15,7 +15,8 @@ author's machine reached over the network; Intel's OpenCL driver (NEO 24.35) and
 idx8 OpenCL kernels and shared their harness; it was split out with copies of the two pieces
 it used (`device()` and the BF16 copy kernel, in `df11_cl.py`). Its first three GPU sessions
 (raw data) stay in [idx8-kernels/intel/results/](https://github.com/WeightLab/idx8-kernels/tree/main/intel/results); the commits they cite are in
-idx8-kernels' history. `RESULTS.md` here holds their results and the sessions run since.
+idx8-kernels' history under new hashes (its [REWRITTEN_HASHES.md](https://github.com/WeightLab/idx8-kernels/blob/main/REWRITTEN_HASHES.md), rewrite of 2026-10-07: 5ccd7ce is 58ebf97,
+383ec6f is 6bea762). `RESULTS.md` here holds their results and the sessions run since.
 
 Status: `RESULTS.md`.
 

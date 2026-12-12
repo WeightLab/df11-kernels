@@ -37,7 +37,8 @@ Data: `results/mutants.txt`. `test_reference.py` on df11pack's DF11 output of Qw
   past the last weight (28 extra codes in the unit checked), which the kernel cuts at `n_elements` as `decode.cu` does.
 - The new window logic (three codes per lookup, cut at the window's end) gives the same codes as the plain decoding
   on 1,200 windows, over 100 of them with a lookup that crosses the window's end.
-- The tests fail on every one of 19 one-line mutants (`run_mutants.py`, run of 2026-09-28 at 2177a13, which replaced
+- The tests fail on every one of 19 one-line mutants (`run_mutants.py`, run of 2026-09-28 at 8dc779b, 2177a13 before
+  the regeneration, plus the then uncommitted launch-argument cache; it replaced
   the first run's 13): eleven in `reference.py` (the gap's bit offset, the window's end, the mantissa mask, the end tests
   of the 2nd and 3rd codes, the end-of-window cut, and five in the row and segment logic) and eight in `integration.py`
   (the launch-argument cache's key, argument order, gap count, module cleared after a hook, the fallback outside a hook,
@@ -89,8 +90,9 @@ against 40.31 ms on the Llama model), where on the RTX 3090 (section 1) it took 
 (with the fix of section 4, transformers 5.17): same tokens as the official kernel and every module the same bits on
 all three; 2-3% slower per token. On Mistral-Nemo this run found a read past the end of `gaps` in the official kernel
 that can fault ("illegal memory access") depending on where the buffer lands in memory
-(`results/families/gaps_overread_nemo12b_L40S.json`; the module was located with
-`dfloat11_fix/find_faulting_module.py`); our decoder guards that read.
+(`results/families/gaps_overread_nemo12b_L40S.json`; the faulting module, model.layers.21, was located with
+`dfloat11_fix/find_faulting_module.py`, recorded in idx8-kernels
+[`cuda/results/families/SESSION.md`](https://github.com/WeightLab/idx8-kernels/blob/main/cuda/results/families/SESSION.md)); our decoder guards that read.
 
 ## 6. A fused decode + matrix-vector kernel, tried (2026-09-28; variant 4 2026-10-19 and 2026-11-25)
 
@@ -129,7 +131,7 @@ Data: `results/ryzen5500u_gfx90c/`; session record and predictions in idx8-kerne
 [`cuda/results/ryzen5500u_gfx90c/README.md`](https://github.com/WeightLab/idx8-kernels/blob/main/cuda/results/ryzen5500u_gfx90c/README.md).
 
 Qwen3-0.6B, 28 units: v2 at 10, 11 and 12 table bits and v1 at 12 bit for bit; a wave64 mutant (lanes and shuffles 64
-wide) caught on 3 units; fused variants 1-3 within 2^-8 of float64 (largest 2.86e-3), the same bits on a rerun, mutant
+wide) caught on 3 units; fused variants 1-3 within 2^-8 of the largest |y| of a float64 product (largest 2.86e-3), the same bits on a rerun, mutant
 caught. Correctness only; the official kernel (PTX) cannot run on AMD.
 
 ## 9. GTX 1050 Ti, the author's desktop (2026-10-26)

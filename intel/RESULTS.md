@@ -3,7 +3,8 @@
 Sections 1 and 2 were written in idx8-kernels/intel (its RESULTS sections 8 and 9) and moved
 here with the kernel on 2026-10-04, unchanged except for paths and one note in parentheses
 (how many of the 33 mutants were on the idx8 kernels). Their raw data stays there,
-in [idx8-kernels/intel/results/](https://github.com/WeightLab/idx8-kernels/tree/main/intel/results); the commits they cite are in idx8-kernels' history.
+in [idx8-kernels/intel/results/](https://github.com/WeightLab/idx8-kernels/tree/main/intel/results); the commits they cite are in idx8-kernels' history
+under new hashes ([REWRITTEN_HASHES.md](https://github.com/WeightLab/idx8-kernels/blob/main/REWRITTEN_HASHES.md): 5ccd7ce is 58ebf97, 383ec6f is 6bea762).
 
 ## 1. A decoder for standard DFloat11 files (2026-10-04)
 

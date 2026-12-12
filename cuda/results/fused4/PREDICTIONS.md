@@ -26,6 +26,6 @@ All hypotheses, for the GPUs named:
 ## Check (added 2026-12-12, at the pre-public recheck)
 
 Variant 4 ran only on an AMD MI300X (2026-11-25, Qwen3-0.6B, `../mi300x/fused4_qwen3-0.6b_MI300X_VF.json`): F1 hit
-(identical to variant 3 on all 28 units, mutants caught, at least 99.97% of outputs equal to the rounded float64
+(identical to variant 3 on all 28 units, mutants caught, at least 99.967% of outputs equal to the rounded float64
 result). F2-F4 name NVIDIA GPUs and were not run; on the MI300X variant 4 took 6.74 ms against variant 3's 6.50 in a
 separate run of the same session (variant 4 without torch), which tests none of them.
