@@ -9,8 +9,13 @@ cycles) enqueued just before it:
   C2  spin and decode on the legacy default stream (CuPy's null stream): the setting of the issue's second case, with
       the default stream held by a GPU kernel instead of torch.cuda._sleep.
   C3  torch.cuda._sleep(N) on the default stream timed with CUDA events: does the "busy" of stream_forward_check last?
+  C4  no spin; torch.cuda._sleep on the default stream before the forward, the decode where the clone puts it: the
+      issue's second case as stream_forward_check ran it.
+With --warm W, W forwards run on s (undelayed) before the measured one, so PyTorch's allocator has blocks cached for s
+and allocates without cudaMalloc (which may synchronise the device): hypothesis of 2026-12-12 for why a fresh stream
+showed no race.
 
-    PYTHONPATH=CLONE python stream_control_check.py --df11 DIR [--tokens 64] [--spin 20000000] [--out X.json]
+    PYTHONPATH=CLONE python stream_control_check.py --df11 DIR [--tokens 64] [--spin 20000000] [--warm 0] [--out X.json]
 """
 import argparse
 import gc
@@ -39,6 +44,7 @@ def main():
     ap.add_argument("--df11", required=True)
     ap.add_argument("--tokens", type=int, default=64)
     ap.add_argument("--spin", type=int, default=20_000_000)  # about 12 ms at 1.7 GHz, per decode
+    ap.add_argument("--warm", type=int, default=0)
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     import cupy as cp
@@ -65,7 +71,7 @@ def main():
             ref = model(input_ids=ids, use_cache=False).logits.float().clone()
         torch.cuda.synchronize()
         rows[mode] = {}
-        for case in ("C1", "C2"):
+        for case in ("C1", "C2", "C4"):
             delay_stream = cp.cuda.Stream(non_blocking=True) if case == "C1" else cp.cuda.Stream.null
 
             def delayed(module, tpb, bpt, _ds=delay_stream):
@@ -76,8 +82,14 @@ def main():
             cs = cp.cuda.Stream(non_blocking=True)
             s = torch.cuda.ExternalStream(cs.ptr)
             s.wait_stream(torch.cuda.current_stream())
+            with torch.inference_mode(), torch.cuda.stream(s):
+                for _ in range(a.warm):
+                    model(input_ids=ids, use_cache=False)
             torch.cuda.synchronize()
-            dfl._decode_unit = delayed  # the hooks look the name up at call time
+            if case == "C4":
+                torch.cuda._sleep(SLEEP_CYCLES)  # on the default stream
+            else:
+                dfl._decode_unit = delayed  # the hooks look the name up at call time
             try:
                 tic = time.perf_counter()
                 with torch.inference_mode(), torch.cuda.stream(s):
@@ -94,7 +106,7 @@ def main():
         gc.collect()
         torch.cuda.empty_cache()
     summary = {"gpu": torch.cuda.get_device_name(), "date": time.strftime("%Y-%m-%d"), "tokens": a.tokens,
-               "spin_cycles": a.spin,
+               "spin_cycles": a.spin, "warm": a.warm,
                "versions": {"torch": torch.__version__, "cupy": cp.__version__,
                             "transformers": transformers.__version__, "python": platform.python_version(),
                             "dfloat11": "WeightLab clone (commit in the run's log)"}}

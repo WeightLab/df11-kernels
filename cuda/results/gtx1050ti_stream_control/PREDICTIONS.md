@@ -19,3 +19,13 @@ The control C1 gave the eager logits: the check saw no race even where nothing o
 
 - K5 (hypothesis): on this WSL2 setup work from different streams runs in submission order, so the probe's copy on
   stream B sees the ones written after the spin on stream A, in every repeat, and B finishes after A.
+
+## Added 2026-12-12 after the probe (K5 refuted: the probe saw a race in 5 of 5), before the warm runs
+
+Hypothesis: each case ran a single forward on a fresh stream; PyTorch's allocator caches blocks per stream, so every
+allocation called cudaMalloc, which may synchronise the device and so wait for the decode. Same script with `--warm 3`
+(three undelayed forwards on s before the measured one) and a case C4 (no spin, torch.cuda._sleep on the default
+stream, the decode where the clone launches it):
+
+- K6 (before, warm): C1, C2 and C4 differ from the eager logits, for both decoders.
+- K7 (after, warm): C1, C2 and C4 equal, for both decoders.

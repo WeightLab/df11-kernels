@@ -19,11 +19,11 @@ PY=$V/bin/python
 (cd $W/df11_06 && sha256sum *) > $R/inputs_sha256.txt
 for side in before after; do
     D=$D_OLD; [ $side = after ] && D=$D_NEW
-    log "stream_control_check, clone $side"
-    PYTHONPATH=$D $PY stream_control_check.py --df11 $W/df11_06 --out $R/control_$side.json > $R/control_$side.log 2>&1
+    log "stream_control_check (warm ${WARM:-0}), clone $side"
+    PYTHONPATH=$D $PY stream_control_check.py --df11 $W/df11_06 --warm ${WARM:-0} --out $R/control${TAG:-}_$side.json > $R/control${TAG:-}_$side.log 2>&1
     rc=$?
     log "stream_control_check $side exit $rc"
-    grep -E "^(official|v2|C3) " $R/control_$side.log | tee -a "$LOG"
+    grep -E "^(official|v2|C3) " $R/control${TAG:-}_$side.log | tee -a "$LOG"
 done
 kill $MON
 log "ALL DONE"
