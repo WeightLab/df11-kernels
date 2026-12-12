@@ -1,0 +1,29 @@
+dfloat11 from /home/<wsl-user>/head/d/dfloat11/dfloat11.py
+Loading DFloat11 safetensors:   0%|          | 0/29 [00:00<?, ?it/s]Loading DFloat11 safetensors:  17%|█▋        | 5/29 [00:00<00:00, 45.52it/s]Loading DFloat11 safetensors:  34%|███▍      | 10/29 [00:00<00:00, 45.93it/s]Loading DFloat11 safetensors:  52%|█████▏    | 15/29 [00:00<00:00, 34.11it/s]Loading DFloat11 safetensors:  69%|██████▉   | 20/29 [00:00<00:00, 38.90it/s]Loading DFloat11 safetensors:  90%|████████▉ | 26/29 [00:00<00:00, 43.55it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:00<00:00, 42.27it/s]
+Total model size: 1.2229 GB
+Allocated 15728640 bf16 on device cuda:0
+official {"prefill_ms": 553.732814, "ms_per_token": 89.65579219685016, "gpu_peak_GB": 1.10815232}
+Loading DFloat11 safetensors:   0%|          | 0/29 [00:00<?, ?it/s]Loading DFloat11 safetensors:  17%|█▋        | 5/29 [00:00<00:00, 44.33it/s]Loading DFloat11 safetensors:  34%|███▍      | 10/29 [00:00<00:00, 44.53it/s]Loading DFloat11 safetensors:  52%|█████▏    | 15/29 [00:00<00:00, 35.37it/s]Loading DFloat11 safetensors:  69%|██████▉   | 20/29 [00:00<00:00, 39.32it/s]Loading DFloat11 safetensors:  86%|████████▌ | 25/29 [00:00<00:00, 42.40it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:00<00:00, 42.36it/s]
+Total model size: 1.2229 GB
+v2 {"prefill_ms": 532.5983330000099, "ms_per_token": 85.29418483464552, "gpu_peak_GB": 1.108163072, "weights": {"modules": 28, "identical": 28, "mutant_identical": 0}}
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-12-12",
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "transformers": "5.17.0",
+  "dfloat11": "WeightLab clone (commit in the run's conditions.txt)",
+  "python": "3.12.3"
+ },
+ "prompt_tokens": 512,
+ "new_tokens": 128,
+ "same_tokens": true,
+ "weights": {
+  "modules": 28,
+  "identical": 28,
+  "mutant_identical": 0
+ },
+ "official_ms_per_token": 89.65579219685016,
+ "v2_ms_per_token": 85.29418483464552,
+ "official_over_v2": 1.0511360460347936
+}

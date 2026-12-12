@@ -1,0 +1,210 @@
+{
+ "summary": {
+  "gpu": "NVIDIA GeForce GTX 1050 Ti",
+  "date": "2026-12-12",
+  "units": 28,
+  "weights": 440401920,
+  "all_bit_identical": true,
+  "mutant_identical_units": 0,
+  "total_ms": 41.59534394741058,
+  "threads": 256
+ },
+ "units": [
+  {
+   "unit": "model.layers.0",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.7417120337486267
+  },
+  {
+   "unit": "model.layers.1",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.7526559829711914
+  },
+  {
+   "unit": "model.layers.2",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.7408000230789185
+  },
+  {
+   "unit": "model.layers.3",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.6414719820022583
+  },
+  {
+   "unit": "model.layers.4",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.5338720083236694
+  },
+  {
+   "unit": "model.layers.5",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.5446400046348572
+  },
+  {
+   "unit": "model.layers.6",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.434719979763031
+  },
+  {
+   "unit": "model.layers.7",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4421759843826294
+  },
+  {
+   "unit": "model.layers.8",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4442880153656006
+  },
+  {
+   "unit": "model.layers.9",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4319040179252625
+  },
+  {
+   "unit": "model.layers.10",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4515199661254883
+  },
+  {
+   "unit": "model.layers.11",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4361599683761597
+  },
+  {
+   "unit": "model.layers.12",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4474080204963684
+  },
+  {
+   "unit": "model.layers.13",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4428160190582275
+  },
+  {
+   "unit": "model.layers.14",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4140320420265198
+  },
+  {
+   "unit": "model.layers.15",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4479360580444336
+  },
+  {
+   "unit": "model.layers.16",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4305280447006226
+  },
+  {
+   "unit": "model.layers.17",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4499839544296265
+  },
+  {
+   "unit": "model.layers.18",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4371839761734009
+  },
+  {
+   "unit": "model.layers.19",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.447488009929657
+  },
+  {
+   "unit": "model.layers.20",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.452351987361908
+  },
+  {
+   "unit": "model.layers.21",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4335999488830566
+  },
+  {
+   "unit": "model.layers.22",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4293599724769592
+  },
+  {
+   "unit": "model.layers.23",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.435487985610962
+  },
+  {
+   "unit": "model.layers.24",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4325760006904602
+  },
+  {
+   "unit": "model.layers.25",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4311360120773315
+  },
+  {
+   "unit": "model.layers.26",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.447759985923767
+  },
+  {
+   "unit": "model.layers.27",
+   "weights": 15728640,
+   "bit_identical": true,
+   "mutant_identical": false,
+   "ms": 1.4197759628295898
+  }
+ ]
+}

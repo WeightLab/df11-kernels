@@ -195,6 +195,15 @@ current stream) graph replay equals eager bit for bit, official and v2. The issu
 non-default stream) cannot be tested here: no case tried differed, before or after the change, and a race injected on
 purpose did not show inside the forward either, though streams overlap on this machine (WSL2). Qwen3-0.6B, one GPU.
 
+## 13. dfloat11-weightlab after its review fixes, GTX 1050 Ti (2026-12-12)
+
+Data: `results/gtx1050ti_head/SESSION.md`; predictions `results/gtx1050ti_head/PREDICTIONS.md`.
+
+dfloat11-weightlab 2b738b0 (kernels loaded once per GPU, v2's tables copied on PyTorch's stream), Qwen3-0.6B: stream
+checks as in section 12 all equal (8 of 8 units, whole-model graph logits bit for bit, official and v2); the same 128
+tokens with v2 and the official kernel, 28 of 28 modules the same bits; the idx8 path, 28 units bit for bit against
+the source. All four predictions hit. One GPU, one model.
+
 ## Corrections
 
 *2026-10-04:* `tables.fast_lut` (behind `multi_lut` and the new kernel's lookups, 12- and 11-bit) was wrong for some

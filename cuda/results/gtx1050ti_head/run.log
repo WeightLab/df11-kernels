@@ -1,0 +1,25 @@
+[2026-12-12T16:32:37Z] start; df11-kernels dca7973; clone 2b738b0
+  reads: device reports rotational=1, so reads are serialised to avoid seeks
+  wrote 29 safetensors files + config.json + generation_config.json -> /home/<wsl-user>/headw/df11_06
+  reads: device reports rotational=1, so reads are serialised to avoid seeks
+  wrote 29 safetensors files + config.json + generation_config.json -> /home/<wsl-user>/headw/idx8_06
+[2026-12-12T16:34:31Z] stream_check
+[2026-12-12T16:35:12Z] stream_check exit 0
+official {"units": {"units": 8, "graph_equal": 8, "side_equal": 8, "errors": []}, "model": {"tokens": 64, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+v2 {"units": {"units": 8, "graph_equal": 8, "side_equal": 8, "errors": []}, "model": {"tokens": 64, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+ "all_pass": true,
+[2026-12-12T16:35:12Z] e2e_clone
+[2026-12-12T16:36:45Z] e2e_clone exit 0
+  "mutant_identical": 0
+ },
+ "official_ms_per_token": 89.65579219685016,
+ "v2_ms_per_token": 85.29418483464552,
+ "official_over_v2": 1.0511360460347936
+}
+[2026-12-12T16:36:45Z] check_idx8_clone
+[2026-12-12T16:36:50Z] check_idx8_clone exit 0
+ "mutant_identical_units": 0,
+ "total_ms": 41.59534394741058,
+ "threads": 256
+}
+[2026-12-12T16:36:50Z] ALL DONE
