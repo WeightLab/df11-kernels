@@ -34,8 +34,10 @@ The eager reference is the mode measured bit for bit against the source weights 
 ## Against the predictions
 
 - P1 (before, side stream fails on 8 of 8): **miss**, 8 of 8 equal. The race of the issue's second point did not
-  occur here. Hypothesis, not tested: the side stream PyTorch created synchronises implicitly with the legacy default
-  stream, so a decode left there is still ordered.
+  occur here. ~~Hypothesis, not tested: the side stream PyTorch created synchronises implicitly with the legacy default
+  stream, so a decode left there is still ordered.~~ Refuted the same day: `torch.cuda.Stream()` has flags 1
+  (non-blocking) on this setup, and a whole forward on such a stream did not race either
+  (`../gtx1050ti_stream_forward/SESSION.md`).
 - P2 (before, unit graph fails on 8 of 8): hit, 0 of 8 equal.
 - P3 (before, whole-model graph differs): hit, cosine 0.3256.
 - P4 (after, 8 of 8 in both checks): hit.

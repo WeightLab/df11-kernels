@@ -1,0 +1,7 @@
+[2026-12-12T07:39:26Z] start; df11-kernels 07f85e9; clone before 6e8c9d3, after 614f1a4
+[2026-12-12T07:40:44Z] stream_forward_check, clone before
+[2026-12-12T07:41:45Z] stream_forward_check before exit 139
+official {"default_stream_flags": 0, "torch_idle": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "torch_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "nonblock_busy": {"stream_flags": "cuStreamGetFlags error 201", "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+[2026-12-12T07:41:45Z] stream_forward_check, clone after
+[2026-12-12T07:42:07Z] stream_forward_check after exit 139
+[2026-12-12T07:42:07Z] ALL DONE

@@ -1,0 +1,12 @@
+[2026-12-12T07:42:51Z] start; df11-kernels 7aa04d3; clone before 6e8c9d3, after 614f1a4
+[2026-12-12T07:44:02Z] stream_forward_check, clone before
+[2026-12-12T07:44:49Z] stream_forward_check before exit 0
+official {"default_stream_flags": 0, "torch_idle": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "torch_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "nonblock_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+v2 {"default_stream_flags": 0, "torch_idle": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "torch_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "nonblock_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+ "all_equal": true,
+[2026-12-12T07:44:49Z] stream_forward_check, clone after
+[2026-12-12T07:45:14Z] stream_forward_check after exit 0
+official {"default_stream_flags": 0, "torch_idle": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "torch_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "nonblock_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+v2 {"default_stream_flags": 0, "torch_idle": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "torch_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}, "nonblock_busy": {"stream_flags": 1, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+ "all_equal": true,
+[2026-12-12T07:45:14Z] ALL DONE
