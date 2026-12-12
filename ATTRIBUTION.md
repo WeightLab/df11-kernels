@@ -15,8 +15,13 @@ Outside work this repository uses, as code, data, format or idea. Our code is MI
   found on 2026-12-12): the test node in `cuda/comfyui/weightlab_nodes/` calls its `DFloat11ModelLoaderAdvanced` at
   run time and builds the BF16 reference the way its `DFloat11ModelLoader` does; none of its code is copied.
 - **ComfyUI** (GPL-3.0, https://github.com/comfyanonymous/ComfyUI): the test node runs inside it and imports its
-  modules (`comfy.*`, `folder_paths`). ComfyUI is not redistributed here. Whether a node that imports ComfyUI must
-  itself be distributed under GPL-3.0 is the author's decision (noted 2026-12-12).
+  modules (`comfy.*`, `folder_paths`). ComfyUI is not redistributed here and none of its code is copied: the BF16
+  loader calls ComfyUI's API in the order its `comfy.sd.load_diffusion_model_state_dict` does (checked against
+  ComfyUI master on 2026-12-12). Licence of the node (checked 2026-12-12, the FSF's reading, not legal advice): a
+  plug-in that makes function calls into the main program and shares its data structures forms one combined program
+  with it (GPL FAQ #GPLPlugins), and such a plug-in must be licensed "under the GPL or a GPL-compatible free software
+  license" (#GPLAndPlugins); the FSF lists the Expat (MIT) licence as GPL-compatible (license list, #Expat). The node
+  therefore stays MIT; anyone who distributes it together with ComfyUI distributes the combination under GPL-3.0.
 - **Model outputs** in `cuda/results/gtx1050ti_comfyui/png_*`: images generated with Lumina-Image-2.0 (Alpha-VLLM,
   Apache-2.0, https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0) and Anima Turbo (circlestone-labs/Anima, CircleStone
   Labs Non-Commercial License v1.2, https://huggingface.co/circlestone-labs/Anima; its §2(e): outputs "may be used for
