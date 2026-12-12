@@ -92,7 +92,8 @@ what helps.
 - `bench_fused.py`, `test_fused.py`, `time_fused_floor.py`, `window_counts.py`: the fused kernel (`RESULTS.md`
   section 6).
 - `transformers5_names.py`, `transformers5_check.py`, `dfloat11_fix/`: dfloat11 0.5.0 on newer transformers and the
-  checks of its fix; `pr43/`: the checks for LeanModels/DFloat11 PR #43 (`RESULTS.md` sections 4 and 7).
+  checks of its fix; `pr43/`: the checks for LeanModels/DFloat11 PR #43 (`RESULTS.md` sections 4 and 7), and
+  `pr43/CLAIMS.md`, each of mingyi456's review points checked against them.
 - `stream_check.py`, `stream_forward_check.py`, `stream_control_check.py`, `race_probe.py`: the decode launch stream
   (`RESULTS.md` section 12).
 - `comfyui/`: the ComfyUI test (`comfyui_test.py`) and its node (`weightlab_nodes/`), with CPU self-tests.
