@@ -21,7 +21,7 @@ BIN=$W/bin/df11pack
 [ -x $BIN ] || { mkdir -p $W/bin && tar -C $W/bin -xzf <(curl -sSfL https://github.com/WeightLab/df11pack/releases/download/v0.1.2/df11pack-v0.1.2-x86_64-unknown-linux-musl.tar.gz); }
 [ -x $BIN ] || BIN=$(find $W/bin -name df11pack -type f | head -1)
 REV=c1899de289a04d12100db370d81485cdf75e47ca
-[ -f $W/src06/config.json ] || $PY -c "
+[ -f $W/src06/model.safetensors ] || $PY -c "
 from huggingface_hub import snapshot_download
 snapshot_download('Qwen/Qwen3-0.6B', revision='$REV', local_dir='$W/src06')" 2>&1 | tail -1
 [ -d $W/df11_06 ] || $BIN compress $W/src06 --arch qwen3-4b -o $W/df11_06 2>&1 | grep -v -i warn | tail -2 | tee -a "$LOG"
