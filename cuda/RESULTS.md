@@ -2,7 +2,8 @@
 
 Every result of `cuda/`, by date. Measured unless marked. Each section names its data; a session folder's own
 `SESSION.md` or `README.md` is the full record, and where the two disagree the session folder is right. Sections 1-3, 5,
-6, 9, 10, 12 and the Corrections were moved here from `README.md` on 2026-12-12 with their numbers unchanged; the
+9, 10, 12 and the Corrections were moved here from `README.md` on 2026-12-12 with their numbers unchanged (section 2
+then corrected to the mutant run its file holds); section 6 was rewritten from the idx8-kernels data it cites; the
 others summarise session folders that the README did not cover. How the measurements were made: `METHODOLOGY.md`.
 
 ## 1. The decoder alone, A40 and RTX 3090 (2026-09-27)
@@ -24,7 +25,7 @@ kernel's.
 | **version 2, 11-bit tables (default)** | **40.42** | **1.57x** |
 | version 2, 10-bit tables | 40.74 | 1.56x |
 
-Table run at commit 0823fe0 (`VARIANTS="1:12 2:12 2:11 2:10" TAG=_v2 bash pod/run.sh`).
+Table run at commit d69bb65 (0823fe0 before the 2026-12-12 regeneration; `VARIANTS="1:12 2:12 2:11 2:10" TAG=_v2 bash pod/run.sh`).
 
 ## 2. CPU checks and mutants (2026-09-27)
 
@@ -36,21 +37,24 @@ Data: `results/mutants.txt`. `test_reference.py` on df11pack's DF11 output of Qw
   past the last weight (28 extra codes in the unit checked), which the kernel cuts at `n_elements` as `decode.cu` does.
 - The new window logic (three codes per lookup, cut at the window's end) gives the same codes as the plain decoding
   on 1,200 windows, over 100 of them with a lookup that crosses the window's end.
-- The tests fail on every one of 13 one-line mutants (`run_mutants.py`): six in `reference.py` (the gap's bit offset,
-  the window's end, the mantissa mask, the two end-of-window conditions, the end-of-window test itself) and seven in
-  `integration.py` (argument order, gap count, which module's tables, the fallback outside a hook, patch and unpatch).
+- The tests fail on every one of 19 one-line mutants (`run_mutants.py`, run of 2026-09-28 at 2177a13, which replaced
+  the first run's 13): eleven in `reference.py` (the gap's bit offset, the window's end, the mantissa mask, the end tests
+  of the 2nd and 3rd codes, the end-of-window cut, and five in the row and segment logic) and eight in `integration.py`
+  (the launch-argument cache's key, argument order, gap count, module cleared after a hook, the fallback outside a hook,
+  unpatch, a second patch, which object's tables).
 
 ## 3. Inside the official `dfloat11` package, A40 (2026-09-27, adapter 2026-09-28)
 
 Data: `results/e2e/` (`SESSION.md`), `results/adapter/`; predictions `results/PREDICTIONS.md`,
 `results/adapter/PREDICTIONS.md`.
 
-dfloat11 0.5.0 on transformers 4.57.6 (`integration.py`), greedy generation, 512-token prompt, 128 new tokens: Qwen3-8B 85.0 ms per token
+dfloat11 0.5.0 on transformers 4.57.6 (`integration.py`, 2026-09-27), greedy generation, 512-token prompt, 128 new tokens: Qwen3-8B 85.0 ms per token
 against 107.1 with the package's own kernel (official / patched 1.26x); same tokens, and all 38 compressed modules
 decoded bit for bit as the package's kernel decodes them; same peak GPU memory (12.5 GB). Qwen3-0.6B: 0.98x, the
 patched package 2% slower (26.8 against 26.2 ms per token), same tokens.
 
-~~Our hypothesis: the adapter adds Python per launch.~~ Measured 2026-09-28 on an A40 (`results/adapter/`): the
+~~Our hypothesis: the adapter adds Python per launch.~~ Measured 2026-09-28 on an A40 (`results/adapter/`; transformers
+5.17.0 with the fix of section 4, so not the setting of the paragraph above): the
 adapter takes 14.1 µs of host time per launch against the package's 5.9; with a per-module cache of the launch
 arguments (now the default), 8.6 µs. That is 0.075 ms per token of the 0.51 ms gap that remains with the cache (27.57
 against 28.08 ms, 0.98x), so the launch call explains at most about 15% of it; the rest is not explained, and is
@@ -85,7 +89,8 @@ against 40.31 ms on the Llama model), where on the RTX 3090 (section 1) it took 
 (with the fix of section 4, transformers 5.17): same tokens as the official kernel and every module the same bits on
 all three; 2-3% slower per token. On Mistral-Nemo this run found a read past the end of `gaps` in the official kernel
 that can fault ("illegal memory access") depending on where the buffer lands in memory
-(`results/families/gaps_overread_nemo12b_L40S.json`); our decoder guards that read.
+(`results/families/gaps_overread_nemo12b_L40S.json`; the module was located with
+`dfloat11_fix/find_faulting_module.py`); our decoder guards that read.
 
 ## 6. A fused decode + matrix-vector kernel, tried (2026-09-28; variant 4 2026-10-19 and 2026-11-25)
 
@@ -93,9 +98,9 @@ Data: idx8-kernels [`cuda/results/df11_fused/`](https://github.com/WeightLab/idx
 (RTX A5000, Qwen3-8B); variant 4: `results/fused4/PREDICTIONS.md`, `results/mi300x/fused4_qwen3-0.6b_MI300X_VF.json`.
 
 A fused kernel for standard DF11 files (`df11_kernels.py` `Df11FusedMatvec`, `bench_fused.py`, `test_fused.py`)
-decodes each window group in shared memory and multiplies without writing the weights. It gave the right results
-(within 2^-8 of a float64 product) but the best variant took 3.07x the time of cuBLAS's BF16 matvec: the two decode
-passes the DF11 format needs took 1.85x on their own. Set aside; idx8's index removes that cost.
+decodes each window group in shared memory and multiplies without writing the weights (run by `pod/run_fused.sh`). It gave the right results
+(the largest error within 2^-8 of the largest |y| of a float64 product) but the best variant took 3.07x the time of
+cuBLAS's BF16 matvec: the two decode passes the DF11 format needs took 1.85x cuBLAS's matvec time on their own. Set aside; idx8's index removes that cost.
 
 Variant 4 (one decode pass into a per-thread buffer; predictions F1-F4 written 2026-10-19 before the code) ran only on
 the MI300X (2026-11-25, Qwen3-0.6B): output identical to variant 3 on all 28 units, mutants caught (F1 hit); 6.74 ms
@@ -109,6 +114,8 @@ Data: `results/pr43/SESSION.md` (the full table), scripts in `pr43/`, prediction
 - The official kernel reads `gaps` one byte past its end, by the grid's last thread (compute-sanitizer, Qwen3-4B-DF11
   unit 0; also with a plain `from_pretrained` and one forward, allocator pool off). Padding `gaps` with 8 bytes (0x00
   or 0xFF) removes the report; the output is the same SHA-256 in every mode.
+- From the headers and the launch arithmetic alone (CPU, no GPU, 2026-09-29, `results/dfloat11_fix/gaps_bound.txt`): in all 973 units of 20 official
+  releases the official kernel's last thread reads exactly 1 byte past the end of `gaps`.
 - The import fix alone (a version check) gives Qwen3-8B-DF11 units, parameters and tokens identical to 0.5.0 on
   4.51.3, on transformers 4.51.3, 4.57.6, 5.0.0 and 5.17.0.
 - Failing loudly: on 5.17.0, Gemma 3 x3 and OmniGen2-mllm raise the new error instead of loading partially; the 16

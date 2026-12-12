@@ -23,6 +23,9 @@ repository's log. `intel/` came from idx8-kernels on 2026-10-04 as a copy, witho
 commits its docs cite are in [idx8-kernels](https://github.com/WeightLab/idx8-kernels)' log.
 Commit hashes cited in docs and logs written before 2026-12-12 are the old ones: look them up in [REWRITTEN_HASHES.md](REWRITTEN_HASHES.md).
 
+Outside work used, with licences: [ATTRIBUTION.md](ATTRIBUTION.md). The review before publication:
+[REVIEW_2026-12-12.md](REVIEW_2026-12-12.md); the history checks (regeneration, secrets and names): `history/`.
+
 ## How this was made
 
 Written with Claude Code (Anthropic), under the author's direction. Claude Code wrote most of
@@ -32,3 +35,7 @@ chose what to build and measure, and decides what to publish. Every commit carri
 
 The rules the work follows are in [NORMS.md](NORMS.md); how to report a problem is in
 [REPORTING.md](REPORTING.md).
+
+## Licence
+
+MIT (`LICENSE`). Outside work keeps its own licence (`ATTRIBUTION.md`).

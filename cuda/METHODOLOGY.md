@@ -13,9 +13,10 @@ written on?
 
 ## Data
 
-- Models: Qwen3-0.6B (revision c1899de) and Qwen3-8B compressed by df11pack (0.1.0 default mode for the first runs;
+- Models: Qwen3-0.6B (revision c1899de where a session records it; the 2026-09-27 pod runs fetched
+  `main`) and Qwen3-8B compressed by df11pack (0.1.0 default mode for the first runs;
   each session names its version and command); the official DF11 releases of DeepSeek-R1-Distill-Llama-8B,
-  Mistral-Nemo-Instruct-2407, Phi-4-reasoning-plus, Qwen3-4B, Qwen3-8B, Qwen3-30B-A3B and Gemma-3-4B-it; Lumina-Image-2.0
+  Mistral-Nemo-Instruct-2407, Phi-4-reasoning-plus, Qwen3-4B, Qwen3-8B and Gemma-3-4B-it; Qwen3-30B-A3B compressed with df11pack during the PR #43 session; Lumina-Image-2.0
   and Anima Turbo v1.1 for ComfyUI. Revisions and checksums in each session's log or `inputs_sha256.txt`.
 - The configs of the 45 repositories at huggingface.co/DFloat11 (`results/transformers5/df11_configs/`, 2026-09-27).
 - Synthetic units in `testdata/` (large exponents) and small random-weight MoE models built by the scripts in

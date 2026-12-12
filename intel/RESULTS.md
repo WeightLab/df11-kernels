@@ -22,7 +22,7 @@ which no input had; a unit with one (`testdata/dominant`) catches it (idx8-kerne
 
 **Speed (measured; Intel's driver; BF16 copy 0.352 s).**
 
-| configuration | time for the 28 units | weights per second | vs BF16 copy |
+| configuration | time for the 28 units | weights per second | decode / BF16 copy time |
 |---|---|---|---|
 | df11p (DF11's tables only), 128 | 3.245 s | 136 M | 9.2x |
 | df11m11, 64 / 128 / 256 | 3.448 / 1.933 / **1.299** s | 128 / 228 / **339** M | 9.8 / 5.5 / **3.7x** |

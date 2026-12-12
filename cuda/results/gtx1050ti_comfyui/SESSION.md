@@ -276,7 +276,7 @@ case has no other seed to compare with (the driver's rule); its hash is the chec
 - Sampler time: these runs cannot separate the decoders. With cpu_offload, every step copies the compressed streams
   from host memory, and the first DF11 run after a load is slower than its repeat; whole-second totals of two runs do
   not resolve a few percent.
-- idx8 is slower than v2 here as a kernel (240.56 vs 175.33 ms), as on Qwen3-0.6B (`../../../../idx8-kernels/cuda/results/gtx1050ti/SESSION.md`).
+- idx8 is slower than v2 here as a kernel (240.56 vs 175.33 ms), as on Qwen3-0.6B ([idx8-kernels `cuda/results/gtx1050ti/SESSION.md`](https://github.com/WeightLab/idx8-kernels/blob/main/cuda/results/gtx1050ti/SESSION.md)).
 
 Scripts as they ran: `pod/setup_comfyui_gtx1050ti.sh`, `pod/setup_anima_gtx1050ti.sh`, `pod/run_comfyui_gtx1050ti.sh`
 (variables in `run.log`'s start lines), `pod/lumina_kernels_gtx1050ti.sh`; the outer logs in `outer_logs/`.

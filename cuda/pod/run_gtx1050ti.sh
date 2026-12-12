@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# First GPU run of the WeightLab/dfloat11 clone, on the author's desktop (GTX 1050 Ti, WSL2), 2026-10-26.
+# First GPU run of the WeightLab/dfloat11 clone (now WeightLab/dfloat11-weightlab), on the author's desktop (GTX 1050 Ti, WSL2), 2026-10-26.
 # Predictions: results/gtx1050ti/PREDICTIONS.md. Expects this folder at $C, the clone at $D, and a venv at $V with
 # torch (CUDA). Output: results/gtx1050ti/.
 set -uo pipefail

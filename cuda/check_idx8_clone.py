@@ -1,4 +1,5 @@
-"""The idx8 decoder of the WeightLab/dfloat11 clone (branch idx8, dfloat11/decoder_idx8.py) on a GPU: every idx8 unit
+"""The idx8 decoder of the WeightLab/dfloat11 clone
+(now dfloat11-weightlab) (branch idx8, dfloat11/decoder_idx8.py) on a GPU: every idx8 unit
 of a df11pack `--index idx8` directory, loaded as the package loads it (prepare_unit, then decode_unit), compared bit
 for bit with the source weights; then once more with a mutant (minlen + 1), which must differ on every unit, so the
 check can fail. Times each unit's decode (CUDA events, median of 20).

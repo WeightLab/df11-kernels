@@ -3,7 +3,7 @@
 > AI-built, human-directed: Claude Code (Anthropic) did most of the coding, debugging and
 > test runs; the author chose what to build and measure, and decides what is published.
 
-**Moved 2026-10-04:** until then this was the repository `df11-new-decoders`; it is now the CUDA folder of df11-kernels. Its history came along, so the commit hashes cited here are in this repository's log. The scripts in `pod/` and `pr43/run_pr43.sh` are kept as they ran: they expect the old layout on the pod (`idx8-decode/`, `df11-new-decoders/`, `mantissa_compression/`, `df11pack/` side by side), so to rerun one, upload this folder under its old name. A few also call code from repositories that are not public (`mantissa_compression`; gguf-compression for `results/mi300x3/`); those runs cannot be repeated from public code.
+**Moved 2026-10-04:** until then this was the repository `df11-new-decoders`; it is now the CUDA folder of df11-kernels. Its history came along; commit hashes cited here from before 2026-12-12 are mapped to this repository's in `../REWRITTEN_HASHES.md`. The scripts in `pod/` and `pr43/run_pr43.sh` are kept as they ran: they expect the old layout on the pod (`idx8-decode/`, `df11-new-decoders/`, `mantissa_compression/`, `df11pack/` side by side), so to rerun one, upload this folder under its old name. One run also needed a repository that is not public (gguf-compression, for `results/mi300x3/`); it cannot be repeated from public code.
 
 New GPU decoders for **standard DFloat11 files**: the files the official DFloat11
 compressor or [df11pack](https://github.com/WeightLab/df11pack) writes, read unchanged.
@@ -96,16 +96,18 @@ what helps.
   (`RESULTS.md` section 12).
 - `comfyui/`: the ComfyUI test (`comfyui_test.py`) and its node (`weightlab_nodes/`), with CPU self-tests.
 - `pod/`: the session scripts (rented GPUs and the author's desktop). `results/`: every session's data, one folder
-  per session from 2026-09-27 on (the first runs' files lie in `results/` itself), with its predictions.
+  per session from 2026-09-27 on (the first runs' files lie in `results/` itself), with its predictions, or a pointer
+  to them where the session ran from idx8-kernels (families, mi300x, ryzen5500u_gfx90c) or from another folder
+  (`dfloat11_fix2/`: `../dfloat11_fix/PREDICTIONS.md`; `e2e/`: `results/PREDICTIONS.md`).
 - `METHODOLOGY.md`, `RESULTS.md`, `SPEED_ACROSS_GPUS.md`.
 
 ## Planned
 
-1. More GPUs (A100, H100, an A40 again) and the decoder in a runtime: the official
-   `dfloat11` package first (`integration.py`, above).
+1. More GPUs (A100, H100, an A40 again) and ~~the decoder in a runtime: the official
+   `dfloat11` package first~~ (done 2026-09-27, `integration.py`; the clone 2026-10-26).
 2. ~~A fused DF11 decode + matrix-vector product reading standard DF11 files.~~ Tried
    2026-09-28 and set aside: `RESULTS.md` section 6.
-3. ~~AMD (HIP)~~ and possibly Intel ports. AMD done 2026-10-17 (gfx90c iGPU) and 2026-11-25/26 (MI300X: bit for bit,
+3. ~~AMD (HIP) and possibly Intel ports.~~ Intel done 2026-10-04 (`../intel/`). AMD done 2026-10-17 (gfx90c iGPU) and 2026-11-25/26 (MI300X: bit for bit,
    table bits and memory floor in `results/mi300x3/README.md`); [idx8-kernels/cuda/AMD.md](https://github.com/WeightLab/idx8-kernels/tree/main/cuda/AMD.md) has the details.
 
 ## Reproduce
@@ -117,7 +119,7 @@ what helps.
     W=/root/w X=/root/x bash pod/run.sh                                  # on a rented GPU
     python e2e_dfloat11.py --df11 DIR --tokenizer SOURCE_DIR --out results/e2e/X.json   # dfloat11 package, patched and not
     W=/root/w X=/root/x bash pod/run_e2e.sh                              # the same, on a rented GPU
-    VARIANTS="1:12 2:12 2:11 2:10" TAG=_v2 W=/root/w X=/root/x bash pod/run.sh   # RESULTS.md section 1's table (commit 0823fe0)
+    VARIANTS="1:12 2:12 2:11 2:10" TAG=_v2 W=/root/w X=/root/x bash pod/run.sh   # RESULTS.md section 1's table (commit d69bb65)
 
 Needs numpy; the GPU parts need cupy, and `dfloat11` 0.5.0 (`--no-deps`) for the official
 kernel; `e2e_dfloat11.py` needs `dfloat11` 0.5.0 with its dependencies (torch,

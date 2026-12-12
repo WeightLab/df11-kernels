@@ -88,7 +88,7 @@ included); the measured 3.3367 changes its percentages by at most one point (78%
    SM-GHz per GB/s) with Qwen3-8B, the model the 3090 ran. H1 predicts: the official kernel within about 15% of the
    floor, v2 no faster. About 10 minutes of GPU time; needs a rental (the author's decision).
 2. **The same on an RTX 3090 or A40,** to replace the spec estimates with measured floors, and to get the A40's
-   kernel-alone v2 ratio, never measured (H1 predicts about 1.3: 57% of spec against v2's typical 72-75%).
+   kernel-alone v2 ratio, which we have not measured (only version 1 ran alone on an A40) (H1 predicts about 1.3: 57% of spec against v2's typical 72-75%).
 3. **Counters:** Nsight Compute's "compute vs memory throughput" would show the limit directly. Not possible on the
    1050 Ti: Nsight Compute 2020.1 removed Pascal support (its release notes, read 2026-10-26 in the CUDA 12.6
    install); the run under ncu 2024.3.2 ended with error code 11 (`results/gtx1050ti/ncu_sol.log`). It works on the

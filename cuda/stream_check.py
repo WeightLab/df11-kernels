@@ -1,4 +1,5 @@
-"""Does the WeightLab/dfloat11 clone launch every DF11 decode on PyTorch's current CUDA stream? Question raised by
+"""Does the WeightLab/dfloat11 clone
+(now dfloat11-weightlab) launch every DF11 decode on PyTorch's current CUDA stream? Question raised by
 LeanModels/DFloat11 issue #44 (2026-12-09): dfloat11 0.5.0 launches on CuPy's default stream, so a decode is left out
 of a captured CUDA graph and is not ordered with work on a non-default stream.
 

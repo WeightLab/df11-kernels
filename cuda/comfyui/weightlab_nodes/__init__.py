@@ -7,7 +7,8 @@
   first, as ComfyUI's loader does (added 2026-10-26 for Anima, whose keys start with "net."; Lumina's have none).
   Weights are placed as ComfyUI's loader places them (2026-10-27, after run 10a failed for Anima under dynamic VRAM).
 - WeightLabDFloat11Loader: Extended's DFloat11ModelLoaderAdvanced with the decoder of the WeightLab/dfloat11 clone
-  chosen first ("official" decode.ptx or "v2"); an idx8 file (clone branch idx8) decodes with the idx8 kernel
+  (now dfloat11-weightlab) chosen first ("official" decode.ptx or "v2"); an idx8 file (clone branch idx8, since merged)
+  decodes with the idx8 kernel
   whatever the choice. pin_memory (with cpu_offload; added 2026-10-26 after run 3b) is the node's own option: under
   WSL2 pinning fails and CUDA reports it as "out of memory". cpu_offload_blocks (added 2026-10-27) is passed through:
   with cpu_offload, only that many units are offloaded (0: all); -1 (auto, added 2026-10-27 after run 8) chooses it

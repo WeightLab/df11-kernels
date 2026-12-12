@@ -8,7 +8,9 @@ replaced by `<work>/`; the `Claude-Session:` line removed from every commit mess
 stays); `cuda/pr43/CLAIMS.md` (earlier `pr43/CLAIMS.md`) left out until the author's reply to the PR it answers, so
 the two commits that only changed it are dropped. Authors, dates and every other file are unchanged, checked commit
 by commit by `history/verify_regen.py` (output `history/verify_2026-12-12.log`: 125 commits, 37,185 files, 37,010
-identical, 175 differing only by the two replacements, 0 errors; controls that must fail did). Its replacement list
+identical, 175 differing only by the two replacements, 0 errors; run on 2026-12-12 against the old repository before it was
+removed, with filter-repo's commit map; ~~controls that must fail did~~: no run of the script on a deliberately broken
+history was recorded, so that claim is withdrawn (2026-12-12 recheck)). Its replacement list
 is kept out of the repository, since its left side is what was removed. Quoted hashes inside commit messages were
 mapped to the new ones; docs and logs still cite the old hashes (NORMS 3.2): look them up in the tables below
 (2026-12-12 first, then 2026-10-28).

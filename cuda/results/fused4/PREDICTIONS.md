@@ -22,3 +22,10 @@ All hypotheses, for the GPUs named:
   (the decode saving may be eaten by the occupancy loss).
 - F3. A100 / H100 class (164 / 228 KB per SM, 2,048 threads): variant 4 / variant 3 between 0.70 and 0.90.
 - F4. The decode passes alone (decode_only, as `fused_floor/`): variant 4 / variant 1 between 0.55 and 0.80 on any of them.
+
+## Check (added 2026-12-12, at the pre-public recheck)
+
+Variant 4 ran only on an AMD MI300X (2026-11-25, Qwen3-0.6B, `../mi300x/fused4_qwen3-0.6b_MI300X_VF.json`): F1 hit
+(identical to variant 3 on all 28 units, mutants caught, at least 99.97% of outputs equal to the rounded float64
+result). F2-F4 name NVIDIA GPUs and were not run; on the MI300X variant 4 took 6.74 ms against variant 3's 6.50 in a
+separate run of the same session (variant 4 without torch), which tests none of them.

@@ -1,6 +1,6 @@
 """Lookup tables built on the host from a unit's DF11 tables: one code per lookup (fast_lut),
 up to three (multi_lut), and the lengths inside a multi-code entry (multi_lut_prefix). A copy of
-../../df11-kernels/cuda/tables.py at commit 8fcf9be (fast_lut with the 2026-10-04 correction)."""
+../../df11-kernels/cuda/tables.py at commit 0eb3d79 (8fcf9be before the 2026-12-12 regeneration) (fast_lut with the 2026-10-04 correction)."""
 
 import numpy as np
 

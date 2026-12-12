@@ -1,5 +1,5 @@
 """Read standard DF11 units (df11pack's default output, the official format) and their source
-weights. A copy of ../../df11-kernels/cuda/df11format.py at commit 8fcf9be, kept in sync by hand."""
+weights. A copy of ../../df11-kernels/cuda/df11format.py at commit 0eb3d79 (8fcf9be before the 2026-12-12 regeneration), kept in sync by hand."""
 
 import json
 import struct

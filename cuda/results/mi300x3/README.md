@@ -4,7 +4,7 @@ Names: "session 4" is the fourth MI300X droplet chain of 2026-11-25/26 (gguf-com
 before it was destroyed before anything ran); the folder is `mi300x3` because it is idx8-kernels' third MI300X session
 ([idx8-kernels/cuda/results/mi300x3/SESSION.md](https://github.com/WeightLab/idx8-kernels/blob/main/cuda/results/mi300x3/SESSION.md)), whose run this one followed on the same droplet.
 
-Measured unless marked. Droplet 623607727, one MI300X VF, the software of `idx8-kernels/cuda/results/mi300x3/SESSION.md`.
+Measured unless marked. One droplet, one MI300X VF, the software of `idx8-kernels/cuda/results/mi300x3/SESSION.md`.
 Script `pod/run_mi300x3_floor.sh` (commit 0b299c5): it redid the table-bit sweep of idx8-kernels' `pod/run_mi300x3.sh`
 part 4 (which asked for 8 bits, outside `fast_lut`'s 9-16, and stopped), then ran `floor.py`. Log `floor.log`;
 predictions F1-F3 in `PREDICTIONS.md` (commit 7641c8f, before the run).

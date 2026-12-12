@@ -1,4 +1,5 @@
-"""End to end through the WeightLab/dfloat11 clone, which has the version 2 decoder integrated (decoder_v2.py):
+"""End to end through the WeightLab/dfloat11 clone
+(now dfloat11-weightlab), which has the version 2 decoder integrated (decoder_v2.py):
 the same DF11 model loaded with DFloat11Model.from_pretrained(decoder="official") and then decoder="v2", generating
 greedily. The tokens must be the same; every compressed module is also decoded by both kernels and compared bit for
 bit, then once more with a mutant of v2 (every gap read as 0), which must differ, so the check can fail. The time per

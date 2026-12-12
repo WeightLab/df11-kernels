@@ -1,6 +1,7 @@
 set -u
 B=$HOME/compression/runs/df11_gtx1050ti; C=$B/code/df11k/cuda; R=$C/results/gtx1050ti
-cp <work>/bf16_token.py $C/; echo e819c68 > $C/COMMIT
+cp <work>/bf16_token.py $C/;  # <work>: the author's working copy (path removed 2026-12-12); not runnable as written
+ echo e819c68 > $C/COMMIT
 cd $C
 nvidia-smi --query-gpu=timestamp,clocks.sm,clocks.mem,temperature.gpu,power.draw,utilization.gpu,memory.used --format=csv -l 1 > $R/gpu_monitor_bf16.csv 2>&1 &
 M=$!

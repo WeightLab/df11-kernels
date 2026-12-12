@@ -57,7 +57,7 @@ every gap read as 0) differed on all 28. Peak GPU memory 1.11 GB with either dec
 | P5 10 and 11 bits within 3%; 12 bits slower | 10 bits 4.5% faster than 11; 12 bits slower | half |
 | P6 same tokens, every module the same bits, mutant differs on every module | yes, 28/28, mutant 0/28 | right |
 | P7 per token between 0.95 and the kernel ratio | 1.085x | right |
-| H1 official under 50% of the copy bandwidth, official / v2 at least 1.4 | 26.6% (25.9 of 97.3 GB/s), 1.90x | right |
+| H1 official under 50% of the copy bandwidth, official / v2 at least 1.4 | 26.6% (25.9 of 97.3 GB/s; 26.7% from the unrounded 25.947 / 97.286, corrected 2026-12-12), 1.90x | right |
 | H2 BF16 model at least 73 ms per token, GPU utilization under 80% | 72.16 ms, 41-50% | half: 1.2 ms under the threshold; the refutation case (under 60 ms) did not occur |
 
 ## What this says
