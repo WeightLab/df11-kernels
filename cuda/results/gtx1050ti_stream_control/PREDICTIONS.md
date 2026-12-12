@@ -11,3 +11,11 @@ and clones. Forward of 64 tokens on a non-blocking stream, each decode delayed b
   result with torch.cuda._sleep was equal, unexplained.
 - K3: torch.cuda._sleep(400,000,000) holds the default stream at least 200 ms (C3).
 - K4 (after): C1 and C2 equal to the eager logits for both decoders (the decode goes to the forward's own stream).
+
+## Added 2026-12-12 after the first run (K1 missed), before the probe
+
+The control C1 gave the eager logits: the check saw no race even where nothing orders the decode. `race_probe.py`
+(no DFloat11) asks whether two non-blocking streams overlap on this machine at all.
+
+- K5 (hypothesis): on this WSL2 setup work from different streams runs in submission order, so the probe's copy on
+  stream B sees the ones written after the spin on stream A, in every repeat, and B finishes after A.
