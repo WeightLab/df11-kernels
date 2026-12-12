@@ -1,0 +1,20 @@
+dfloat11 from <clone-after>/dfloat11/dfloat11.py
+Loading DFloat11 safetensors:   0%|          | 0/29 [00:00<?, ?it/s]Loading DFloat11 safetensors:   3%|▎         | 1/29 [00:01<00:30,  1.08s/it]Loading DFloat11 safetensors:  14%|█▍        | 4/29 [00:01<00:05,  4.19it/s]Loading DFloat11 safetensors:  24%|██▍       | 7/29 [00:01<00:02,  7.74it/s]Loading DFloat11 safetensors:  38%|███▊      | 11/29 [00:01<00:01, 12.48it/s]Loading DFloat11 safetensors:  52%|█████▏    | 15/29 [00:01<00:00, 16.63it/s]Loading DFloat11 safetensors:  66%|██████▌   | 19/29 [00:01<00:00, 20.54it/s]Loading DFloat11 safetensors:  79%|███████▉  | 23/29 [00:01<00:00, 23.63it/s]Loading DFloat11 safetensors:  93%|█████████▎| 27/29 [00:01<00:00, 26.62it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:01<00:00, 14.69it/s]
+Total model size: 1.2229 GB
+Allocated 15728640 bf16 on device cuda:0
+official {"units": {"units": 8, "graph_equal": 8, "side_equal": 8, "errors": []}, "model": {"tokens": 64, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+Loading DFloat11 safetensors:   0%|          | 0/29 [00:00<?, ?it/s]Loading DFloat11 safetensors:   3%|▎         | 1/29 [00:01<00:32,  1.18s/it]Loading DFloat11 safetensors:  14%|█▍        | 4/29 [00:01<00:06,  3.88it/s]Loading DFloat11 safetensors:  21%|██        | 6/29 [00:02<00:07,  2.91it/s]Loading DFloat11 safetensors:  34%|███▍      | 10/29 [00:02<00:03,  5.85it/s]Loading DFloat11 safetensors:  48%|████▊     | 14/29 [00:02<00:01,  9.18it/s]Loading DFloat11 safetensors:  62%|██████▏   | 18/29 [00:02<00:00, 12.68it/s]Loading DFloat11 safetensors:  76%|███████▌  | 22/29 [00:02<00:00, 16.08it/s]Loading DFloat11 safetensors:  90%|████████▉ | 26/29 [00:02<00:00, 19.13it/s]Loading DFloat11 safetensors: 100%|██████████| 29/29 [00:02<00:00,  9.87it/s]
+Total model size: 1.2229 GB
+v2 {"units": {"units": 8, "graph_equal": 8, "side_equal": 8, "errors": []}, "model": {"tokens": 64, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+{
+ "gpu": "NVIDIA GeForce GTX 1050 Ti",
+ "date": "2026-12-12",
+ "all_pass": true,
+ "versions": {
+  "torch": "2.14.1+cu126",
+  "cupy": "14.2.0",
+  "transformers": "5.17.0",
+  "python": "3.12.3",
+  "dfloat11": "WeightLab clone (commit in the run's log)"
+ }
+}

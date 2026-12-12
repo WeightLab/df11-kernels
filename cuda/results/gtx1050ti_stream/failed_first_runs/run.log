@@ -1,0 +1,7 @@
+[2026-12-12T06:40:10Z] start; df11-kernels 2771d3b; clone before 6e8c9d3, after 614f1a4
+df11pack: <work>/stream_w/src06: malformed safetensors: no .safetensors files in <work>/stream_w/src06
+[2026-12-12T06:41:04Z] stream_check, clone before
+[2026-12-12T06:41:09Z] stream_check before exit 1
+[2026-12-12T06:41:09Z] stream_check, clone after
+[2026-12-12T06:41:13Z] stream_check after exit 1
+[2026-12-12T06:41:13Z] ALL DONE

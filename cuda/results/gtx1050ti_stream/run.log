@@ -1,0 +1,14 @@
+[2026-12-12T06:43:26Z] start; df11-kernels afbfbd7; clone before 6e8c9d3, after 614f1a4
+  reads: device type unknown; defaulting to concurrent
+  wrote 29 safetensors files + config.json + generation_config.json -> <work>/stream_w/df11_06
+[2026-12-12T06:45:53Z] stream_check, clone before
+[2026-12-12T06:46:47Z] stream_check before exit 1
+official {"units": {"units": 8, "graph_equal": 0, "side_equal": 8, "errors": []}, "model": {"tokens": 64, "equal": false, "max_abs_diff": 133.4375, "cosine": 0.3255758285522461, "argmax_equal": false}}
+v2 {"units": {"units": 8, "graph_equal": 0, "side_equal": 8, "errors": []}, "model": {"tokens": 64, "equal": false, "max_abs_diff": 133.4375, "cosine": 0.3255758285522461, "argmax_equal": false}}
+ "all_pass": false,
+[2026-12-12T06:46:47Z] stream_check, clone after
+[2026-12-12T06:47:13Z] stream_check after exit 0
+official {"units": {"units": 8, "graph_equal": 8, "side_equal": 8, "errors": []}, "model": {"tokens": 64, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+v2 {"units": {"units": 8, "graph_equal": 8, "side_equal": 8, "errors": []}, "model": {"tokens": 64, "equal": true, "max_abs_diff": 0.0, "cosine": 1.0000001192092896, "argmax_equal": true}}
+ "all_pass": true,
+[2026-12-12T06:47:13Z] ALL DONE

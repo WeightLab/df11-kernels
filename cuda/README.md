@@ -14,6 +14,11 @@ bit for bit, and can later run on more GPUs than NVIDIA's.
 kernel on some GPUs and not on others (see "Tested on"). Why the ratio differs between
 GPUs: `SPEED_ACROSS_GPUS.md` (hypothesis, evidence, what is still open).
 
+- **2026-12-12, decode launch stream, GTX 1050 Ti** (`results/gtx1050ti_stream/SESSION.md`): after
+  LeanModels/DFloat11 issue #44, the clone before its stream change replays a captured CUDA graph without the
+  decode (8 units: 0 of 8 equal to eager; whole-model logits cosine 0.3256), silently; after it (614f1a4) graph replay
+  equals eager bit for bit, official and v2. The issue's side-stream race did not occur here. Qwen3-0.6B, one GPU.
+
 - **2026-10-26, ComfyUI on the same GTX 1050 Ti** (`results/gtx1050ti_comfyui/SESSION.md`): through
   mingyi456's ComfyUI-DFloat11-Extended with the clone (branch idx8) in place of `dfloat11`, Lumina-Image-2.0
   and Anima Turbo v1.1, 512 x 512, 8 steps: DF11 with the official kernel, DF11 with v2 and idx8 each give the

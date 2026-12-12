@@ -1,0 +1,8 @@
+2026-12-12T06:43:26Z
+6.18.58.1-microsoft-standard-WSL2
+name, driver_version, compute_cap, memory.total [MiB]
+NVIDIA GeForce GTX 1050 Ti, 560.94, 6.1, 4096 MiB
+torch 2.14.1+cu126 cuda 12.6 cupy 14.2.0 transformers 5.17.0
+df11-kernels afbfbd7
+clone before 6e8c9d3
+clone after 614f1a4

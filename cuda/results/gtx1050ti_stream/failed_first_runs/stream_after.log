@@ -1,0 +1,14 @@
+dfloat11 from <clone-after>/dfloat11/dfloat11.py
+Traceback (most recent call last):
+  File "<home>/...", line 136, in <module>
+    main()
+  File "<home>/...", line 114, in main
+    model = DFloat11Model.from_pretrained(a.df11, device="cuda", decoder=mode).eval()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<clone-after>/dfloat11/dfloat11.py", line 806, in from_pretrained
+    snapshot_download(dfloat11_model_name_or_path, local_dir=dfloat11_model_path)
+  File "<venv>/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 85, in _inner_fn
+    validate_repo_id(arg_value)
+  File "<venv>/lib/python3.12/site-packages/huggingface_hub/utils/_validators.py", line 133, in validate_repo_id
+    raise HFValidationError(
+huggingface_hub.errors.HFValidationError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '<work>/stream_w/df11_06'. Use `repo_type` argument if needed.
