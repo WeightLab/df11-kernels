@@ -4,7 +4,7 @@
 > test runs; the author chose what to build and measure, and decides what is published.
 
 **Moved 2026-10-04:** until then this was the repository `df11-new-decoders` (its sibling `idx8-decode` is now
-idx8-kernels/cuda); it is now the CUDA folder of df11-kernels. Its history came along; commit hashes cited here from before 2026-12-12 are mapped to this repository's in `../REWRITTEN_HASHES.md`. The scripts in `pod/` and `pr43/run_pr43.sh` are kept as they ran: they expect the old layout on the pod (`idx8-decode/`, `df11-new-decoders/`, `df11pack/` side by side), so to rerun one, upload this folder under its old name. One run also needed a repository that is not public (gguf-compression, for `results/mi300x3/`); it cannot be repeated from public code.
+idx8-kernels/cuda); it is now the CUDA folder of df11-kernels. Its history came along; commit hashes cited here from before 2026-12-12 are mapped to this repository's in `../REWRITTEN_HASHES.md`. The scripts in `pod/` and `pr43/run_pr43.sh` are kept as they ran: they expect the old layout on the pod (`idx8-decode/`, `df11-new-decoders/`, `df11pack/` side by side), so to rerun one, upload this folder under its old name. One run (`results/mi300x3/`) was started from [gguf-compression](https://github.com/WeightLab/gguf-compression)'s `results/amd/run_s4.sh` (that repository is public since 2026-12-12; this line said it was not until then).
 
 New GPU decoders for **standard DFloat11 files**: the files the official DFloat11
 compressor or [df11pack](https://github.com/WeightLab/df11pack) writes, read unchanged.
